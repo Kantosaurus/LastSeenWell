@@ -1,0 +1,1061 @@
+# Game World Entity Registry
+#
+# PURPOSE: Single source of truth for all named game-world facts that appear
+# in more than one document. Skills check this before writing new content to
+# detect cross-doc inconsistencies at authoring time.
+#
+# RULES:
+#   - Only register facts that cross system boundaries. Internal-only facts
+#     (a formula used in one GDD only) do NOT need to be registered.
+#   - Never delete entries — set status: deprecated instead.
+#   - When a value changes: update the value, set revised: to today's date,
+#     and add a comment with the old value and which GDD changed it.
+#   - source: is the authoritative GDD — the one that "owns" this fact.
+#     Other GDDs that reference it list themselves in referenced_by.
+#   - When a new GDD references an existing entry, append its path to
+#     referenced_by. Do not create a duplicate entry.
+#
+# WRITTEN BY: /design-system (Phase 5 — after GDD sections are approved)
+#             /consistency-check (when resolving conflicts)
+#             economy-designer, systems-designer (new cross-system entries,
+#               after asking)
+# READ BY:    /design-system (Phase 2 — before authoring begins, and after
+#               Section C/D writes to conflict-check new entities/formulas)
+#             /consistency-check (primary input — grep-first, GDD-second)
+#             /review-all-gdds (Phase 1 — baseline for Phase 2 checks)
+#             /design-review (Phase 1 — cross-doc facts, in place of sibling GDDs)
+#             /content-audit (Step 2 — planned named-content count)
+#             /balance-check (Phase 3 — intended constant/formula values)
+#             /propagate-design-change (Step 3 — downstream GDD impact via referenced_by)
+#             /asset-spec (named entities to write specs for)
+#             economy-designer, systems-designer (before authoring items,
+#               loot tables and formulas)
+#
+# SEARCH PATTERNS (for skills using Grep):
+#   All entity names:        Grep pattern="^  - name:" path="design/registry/entities.yaml"
+#   Specific entity:         Grep pattern="  - name: goblin" path="design/registry/entities.yaml"
+#   All items:               Grep pattern="^  - name:" path="design/registry/entities.yaml" (items section)
+#   What combat.md owns:     Grep pattern="source: design/gdd/combat.md"
+#   What inventory.md uses:  Grep pattern="design/gdd/inventory.md" -B 8
+#                            (referenced_by is a block list, so match the
+#                            path; referenced_by.*inventory never matches)
+#   All gold values:          Grep pattern="value_gold:"
+#   Deprecated entries:      Grep pattern="status: deprecated"
+#
+# FORMAT: YAML. Consistent indentation is critical for grep reliability.
+#   Sections: entities | items | formulas | constants
+#   Each entry: name, status, source, referenced_by[], attributes{}, added, revised
+#
+# LAYOUT: the one shape .claude/scripts/registry.sh reads. Each section is a
+#   key at column 0 holding a block list, or [] while it is empty. Each entry
+#   starts "- name: <name>" with the dash at column 2 (or 0, the same for every
+#   entry of a section); its fields sit two columns past the dash, and a deeper
+#   line belongs to the field above it. Quote a value that holds ": ". A line
+#   in any other shape is reported as unsupported layout, with its number.
+
+version: 1
+last_updated: "2026-11-08"
+
+# ─── ENTITIES ────────────────────────────────────────────────────────────────
+# Named game-world objects: enemies, NPCs, characters, factions, bosses.
+# Register an entity here when it appears in more than one GDD — e.g., an
+# enemy defined in combat.md that also drops items listed in inventory.md.
+#
+# Required fields: name, status, source, referenced_by, added
+# Attribute fields: any key stats that could appear in another GDD
+#   (health, damage, drops, faction, etc.)
+
+entities: []
+
+# Example (remove when first real entry is added):
+#
+# entities:
+#   - name: goblin
+#     status: active              # active | deprecated
+#     source: design/gdd/combat.md
+#     referenced_by:
+#       - design/gdd/combat.md
+#       - design/gdd/inventory.md
+#     health: 40
+#     damage: 8
+#     drops:
+#       - item: goblin_arm        # must match an entry in items section
+#         qty: 1
+#         drop_rate: 0.8          # 0.0–1.0
+#     added: 2026-03-26
+#     revised: ""
+
+
+# ─── ITEMS ───────────────────────────────────────────────────────────────────
+# Named collectables, equipment, consumables, crafting materials, currency.
+# Register an item when its name or value appears in more than one GDD.
+#
+# Required fields: name, status, source, referenced_by, added
+# Attribute fields: value_gold, weight, stackable, category, and any stat
+#   modifiers that another system (e.g., economy, crafting) might reference.
+
+items: []
+
+# Example:
+#
+# items:
+#   - name: goblin_arm
+#     status: active
+#     source: design/gdd/combat.md   # drop defined in combat GDD
+#     referenced_by:
+#       - design/gdd/combat.md
+#       - design/gdd/inventory.md    # inventory GDD lists its weight/stack rules
+#       - design/gdd/economy.md      # economy GDD references its sell price
+#     value_gold: 5
+#     weight: 1
+#     stackable: true
+#     category: crafting_material
+#     added: 2026-03-26
+#     revised: ""
+
+
+# ─── FORMULAS ────────────────────────────────────────────────────────────────
+# Named calculations with defined variables and output ranges.
+# Register a formula when its output feeds into another system's input,
+# or when another GDD references it by name.
+#
+# Required fields: name, status, source, referenced_by, variables[],
+#   output_range[min, max], added
+# Optional: expression (the actual formula), notes
+
+formulas:
+  - name: held_duration
+    status: active
+    source: design/gdd/input.md
+    referenced_by:
+      - design/gdd/input.md
+    variables:
+      - t_now
+      - t_down
+      - HoldThreshold
+      - HoldScale
+    output_range: [0.35, null]
+    expression: "t_now - t_down; Held reported only while >= HoldThreshold * HoldScale"
+    notes: "Seconds of real time. Small-Hands Interactions reads Held/Released durations (stamp, pour); Released can be below threshold."
+    added: 2026-11-08
+    revised: ""
+  - name: mouse_look
+    status: active
+    source: design/gdd/input.md
+    referenced_by:
+      - design/gdd/input.md
+      - design/gdd/camera.md
+    variables:
+      - Counts
+      - MouseSensitivity
+      - InvertSign
+    output_range: [null, null]
+    expression: "Counts * MouseSensitivity * InvertSign"
+    notes: "Degrees per frame delivered to Camera, which clamps pitch once after summing all Look sources."
+    added: 2026-11-08
+    revised: ""
+  - name: stick_look
+    status: active
+    source: design/gdd/input.md
+    referenced_by:
+      - design/gdd/input.md
+      - design/gdd/camera.md
+    variables:
+      - Dir
+      - Mag
+      - CurveExp
+      - StickLookRate
+      - dt
+      - InvertSign
+    output_range: [0, 24]
+    expression: "Dir * Mag^CurveExp * StickLookRate * min(dt, 0.1) * InvertSign"
+    notes: "Degrees per frame delivered to Camera; max is StickLookRate(240 safe max) * 0.1."
+    added: 2026-11-08
+    revised: ""
+  - name: face_budget
+    status: active
+    source: design/gdd/character-performance.md
+    referenced_by:
+      - design/gdd/character-performance.md
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/ambient-npc-behaviour.md
+    variables:
+      - Hero
+      - Supporting
+      - Background
+    output_range: [0, 12]
+    expression: "4 * Hero + 2 * Supporting + 1 * Background; a beat is valid only while <= 12 and Hero <= 2"
+    notes: "Per-beat face cost (Character Performance Formula 1), checked by Chapter & Scene Flow. Ambient NPC asks for animals to count as Background (cost 1); Formula 1 has no animal tier yet."
+    added: 2026-11-08
+    revised: ""
+  - name: droop_intensity
+    status: active
+    source: design/gdd/character-performance.md
+    referenced_by:
+      - design/gdd/character-performance.md
+      - design/gdd/scripted-sequences.md
+      - design/gdd/phone-ui.md
+    variables:
+      - P
+    output_range: [0.15, 1.0]
+    expression: "0.15 + 0.85 * P, eased toward its target at 2.5 per second"
+    notes: "P is the 0-1 drive Scripted Sequences supplies during the stroke."
+    added: 2026-11-08
+    revised: ""
+  - name: shown_reflection
+    status: active
+    source: design/gdd/reflections-and-black-glass.md
+    referenced_by:
+      - design/gdd/reflections-and-black-glass.md
+      - design/gdd/phone-ui.md
+    variables:
+      - Captured
+      - Reflectance
+      - Tint
+      - t
+    output_range: [0, null]
+    expression: "Captured * Reflectance * Tint * min(t / 0.3, 1)"
+    notes: "Linear colour of the black glass that Phone UI draws; t is seconds since capture. Reflectance (glass brightness) is unresolved, 0.08 in quick spec and code vs 0.14 in Reflections, so it is not registered."
+    added: 2026-11-08
+    revised: ""
+  - name: look_accumulate
+    status: active
+    source: design/gdd/camera.md
+    referenced_by:
+      - design/gdd/camera.md
+      - design/gdd/input.md
+    variables:
+      - Yaw
+      - Pitch
+      - dyaw
+      - dpitch
+      - PitchMin
+      - PitchMax
+    output_range: [-180, 180]
+    expression: "Yaw = wrap180(Yaw + sum(dyaw)); Pitch = clamp(Pitch + sum(dpitch), PitchMin, PitchMax)"
+    notes: "Degrees. Sums every Look source (mouse_look, stick_look) once per frame. output_range is yaw; pitch is bounded by PitchMin and PitchMax."
+    added: 2026-11-08
+    revised: ""
+  - name: metric_write
+    status: active
+    source: design/gdd/game-state-and-flags.md
+    referenced_by:
+      - design/gdd/game-state-and-flags.md
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/resonance-triggers.md
+      - design/gdd/hidden-metric-bands.md
+    variables:
+      - before
+      - delta
+    output_range: [0, 100]
+    expression: "clamp(before + sum(delta), 0, 100)"
+    notes: "Raw metric value for PTL, FMS, CD and RS (per Echo)."
+    added: 2026-11-08
+    revised: ""
+  - name: live_band
+    status: active
+    source: design/gdd/game-state-and-flags.md
+    referenced_by:
+      - design/gdd/game-state-and-flags.md
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/dialogue-and-choices.md
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/hidden-metric-bands.md
+    variables:
+      - value
+      - Edge_i
+    output_range: [0, 3]
+    expression: "max{ i | Edge_i <= value }, with Edge_0 = 0"
+    notes: "Band index from metric_band_edges, computed live and fixed once at band_fix_time. 0-2 for PTL, FMS and CD; 0-3 for RS."
+    added: 2026-11-08
+    revised: ""
+  - name: line_time
+    status: active
+    source: design/gdd/dialogue-and-choices.md
+    referenced_by:
+      - design/gdd/dialogue-and-choices.md
+      - design/gdd/subtitles.md
+      - design/gdd/voice.md
+    variables:
+      - Chars
+      - LineScale
+    output_range: [1.5, null]
+    expression: "clamp(1.2 + 0.05 * Chars, 1.5, 8.0) * LineScale"
+    notes: "Seconds an unvoiced line stays up; 1.5-8.0 s at LineScale 1.0. Subtitles reuses it as caption_time. Voiced line timing is unresolved across Dialogue, Subtitles and Voice."
+    added: 2026-11-08
+    revised: ""
+  - name: frozen_span
+    status: active
+    source: design/gdd/menus-and-settings.md
+    referenced_by:
+      - design/gdd/menus-and-settings.md
+      - design/gdd/scripted-sequences.md
+      - design/gdd/dialogue-and-choices.md
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/audio.md
+    variables:
+      - t_open
+      - t_close
+      - MenuFadeOut
+    output_range: [0, null]
+    expression: "(t_close + MenuFadeOut) - t_open"
+    notes: "Seconds the game clock stays frozen under the Menu overlay; sequence clocks, timed choices and the Flow watchdog add it. MenuFadeOut is unresolved (Menus 0.20 s vs Audio MenuFade 0.15 s), so it is not registered."
+    added: 2026-11-08
+    revised: ""
+  - name: sensitivity_step
+    status: active
+    source: design/gdd/menus-and-settings.md
+    referenced_by:
+      - design/gdd/menus-and-settings.md
+      - design/gdd/input.md
+    variables:
+      - Default
+      - Step
+      - StepsPerDoubling
+    output_range: [0.25, 4.0]
+    expression: "Default * 2^((Step - 10) / StepsPerDoubling)"
+    notes: "Step 0-20, 10 gives Default. StepsPerDoubling 5 for mouse (0.25x-4x Default), 9 for stick (about 0.46x-2.16x). output_range is the multiple of Default."
+    added: 2026-11-08
+    revised: ""
+  - name: glance
+    status: active
+    source: design/gdd/ambient-npc-behaviour.md
+    referenced_by:
+      - design/gdd/ambient-npc-behaviour.md
+      - design/gdd/character-performance.md
+    variables:
+      - d
+      - NoticeRadius
+      - LineClear
+      - t
+      - t_last
+      - GlanceCooldown
+    output_range: [0, 1]
+    expression: "d <= NoticeRadius AND LineClear AND (t - t_last) >= GlanceCooldown"
+    notes: "Boolean; true asks Character Performance for a look-at. NoticeRadius is notice_radius."
+    added: 2026-11-08
+    revised: ""
+  - name: hold_progress
+    status: active
+    source: design/gdd/small-hands-interactions.md
+    referenced_by:
+      - design/gdd/small-hands-interactions.md
+      - design/gdd/character-performance.md
+      - design/gdd/ambient-npc-behaviour.md
+    variables:
+      - P0
+      - D
+      - VerbHoldTime
+    output_range: [0, 1]
+    expression: "clamp(P0 + D / VerbHoldTime, 0, 1)"
+    notes: "Fraction of a held verb complete; drives press poses and NPC reactions."
+    added: 2026-11-08
+    revised: ""
+  - name: clip_length
+    status: active
+    source: design/gdd/voice.md
+    referenced_by:
+      - design/gdd/voice.md
+      - design/gdd/subtitles.md
+      - design/gdd/dialogue-and-choices.md
+    variables:
+      - HeadPad
+      - SpokenLength
+      - TailPad
+    output_range: [0.25, null]
+    expression: "HeadPad + SpokenLength + TailPad, with HeadPad 0.10 s and TailPad 0.15 s"
+    notes: "Seconds per voiced clip, keyed by voice_line_key."
+    added: 2026-11-08
+    revised: ""
+  - name: phone_scale
+    status: active
+    source: design/gdd/phone-ui.md
+    referenced_by:
+      - design/gdd/phone-ui.md
+      - design/gdd/subtitles.md
+    variables:
+      - H
+      - W
+    output_range: [0, null]
+    expression: "min(H * 0.86 / 760, W * 0.9 / 360)"
+    notes: "Viewport pixels per phone unit; 1.2221 at 1920x1080. Uses phone_screen_size."
+    added: 2026-11-08
+    revised: ""
+  - name: phone_darkness
+    status: active
+    source: design/gdd/phone-ui.md
+    referenced_by:
+      - design/gdd/phone-ui.md
+      - design/gdd/scripted-sequences.md
+    variables:
+      - ScreenLight
+    output_range: [0, 1]
+    expression: "1 - ScreenLight"
+    added: 2026-11-08
+    revised: ""
+
+# Example:
+#
+# formulas:
+#   - name: damage_formula
+#     status: active
+#     source: design/gdd/combat.md
+#     referenced_by:
+#       - design/gdd/combat.md
+#       - design/gdd/progression.md   # progression GDD scales attack variable
+#     variables:
+#       - attack
+#       - defense
+#       - crit_chance
+#       - crit_multiplier
+#     output_range: [0, 999]
+#     expression: "max(0, attack - defense) * (1 + crit_chance * crit_multiplier)"
+#     notes: "Output feeds into health-system damage intake. Min is 0 (armour
+#       can absorb all damage). Max is uncapped in formula but tuning knob
+#       damage_cap in combat.md clamps at 999."
+#     added: 2026-03-26
+#     revised: ""
+
+
+# ─── CONSTANTS ───────────────────────────────────────────────────────────────
+# Named numerical values referenced across multiple systems.
+# Register a constant when it is defined in one GDD but another GDD must
+# agree with it (e.g., gold carry limit defined in economy but checked in
+# inventory, or base inventory slots defined in inventory but displayed in HUD).
+#
+# Required fields: name, status, source, referenced_by, value, unit, added
+
+constants:
+  - name: hold_threshold
+    status: active
+    source: design/gdd/input.md
+    referenced_by:
+      - design/gdd/input.md
+    value: 0.35
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: max_unique_metahumans
+    status: active
+    source: design/gdd/character-performance.md
+    referenced_by:
+      - design/gdd/character-performance.md
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/ambient-npc-behaviour.md
+      - design/gdd/scripted-sequences.md
+    value: 8
+    unit: unique MetaHuman faces (MVP uses 4)
+    added: 2026-11-08
+    revised: ""
+  - name: contact_tolerance
+    status: active
+    source: design/gdd/character-performance.md
+    referenced_by:
+      - design/gdd/character-performance.md
+      - design/gdd/small-hands-interactions.md
+      - design/gdd/scripted-sequences.md
+    value: 0.3
+    unit: cm
+    added: 2026-11-08
+    revised: ""
+  - name: glass_eye_height
+    status: active
+    source: design/gdd/reflections-and-black-glass.md
+    referenced_by:
+      - design/gdd/reflections-and-black-glass.md
+      - design/gdd/scripted-sequences.md
+      - design/gdd/phone-ui.md
+    value: 30
+    unit: cm
+    added: 2026-11-08
+    revised: ""
+  - name: live_capture_limit
+    status: active
+    source: design/gdd/reflections-and-black-glass.md
+    referenced_by:
+      - design/gdd/reflections-and-black-glass.md
+      - design/gdd/scripted-sequences.md
+    value: 1
+    unit: live scene captures at once
+    added: 2026-11-08
+    revised: ""
+  - name: curtain_out_time
+    status: active
+    source: design/gdd/chapter-and-scene-flow.md
+    referenced_by:
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/audio.md
+    value: 1.0
+    unit: seconds
+    notes: "2.5 s in the prologue."
+    added: 2026-11-08
+    revised: ""
+  - name: curtain_in_time
+    status: active
+    source: design/gdd/chapter-and-scene-flow.md
+    referenced_by:
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/audio.md
+    value: 1.5
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: cut_out_time
+    status: active
+    source: design/gdd/chapter-and-scene-flow.md
+    referenced_by:
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/audio.md
+    value: 0.6
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: cut_in_time
+    status: active
+    source: design/gdd/chapter-and-scene-flow.md
+    referenced_by:
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/audio.md
+    value: 0.8
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: watchdog_grace
+    status: active
+    source: design/gdd/chapter-and-scene-flow.md
+    referenced_by:
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/scripted-sequences.md
+    value: 10
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: default_pitch
+    status: active
+    source: design/gdd/camera.md
+    referenced_by:
+      - design/gdd/camera.md
+      - design/gdd/scripted-sequences.md
+    value: -10
+    unit: degrees
+    added: 2026-11-08
+    revised: ""
+  - name: teleport_cut_distance
+    status: active
+    source: design/gdd/camera.md
+    referenced_by:
+      - design/gdd/camera.md
+      - design/gdd/exploration-and-interaction.md
+      - design/gdd/scripted-sequences.md
+    value: 150
+    unit: cm
+    added: 2026-11-08
+    revised: ""
+  - name: metric_start_values
+    status: active
+    source: design/gdd/game-state-and-flags.md
+    referenced_by:
+      - design/gdd/game-state-and-flags.md
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/resonance-triggers.md
+      - design/gdd/hidden-metric-bands.md
+    value: {PTL: 10, FMS: 45, CD: 15, RS_Julian: 72, RS_Maya: 48}
+    unit: metric points (0-100)
+    notes: "RS Julian 72 is 2 from its 70 edge. Hidden Metric Bands exempts it from start_clearance; Game State's safe range does not (unresolved rule)."
+    added: 2026-11-08
+    revised: ""
+  - name: metric_band_edges
+    status: active
+    source: design/gdd/game-state-and-flags.md
+    referenced_by:
+      - design/gdd/game-state-and-flags.md
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/dialogue-and-choices.md
+      - design/gdd/chapter-and-scene-flow.md
+      - design/gdd/hidden-metric-bands.md
+    value: {PTL: [30, 60], FMS: [30, 60], CD: [30, 60], RS: [50, 70, 90]}
+    unit: metric points
+    added: 2026-11-08
+    revised: ""
+  - name: band_fix_time
+    status: active
+    source: design/gdd/game-state-and-flags.md
+    referenced_by:
+      - design/gdd/game-state-and-flags.md
+      - design/gdd/hidden-metric-bands.md
+      - design/gdd/chapter-and-scene-flow.md
+    value: "Day 29 20:00"
+    unit: in-game time
+    notes: "Who requests the fix is unresolved (Chapter Flow rule 11 vs Game State rule 10)."
+    added: 2026-11-08
+    revised: ""
+  - name: save_format_version
+    status: active
+    source: design/gdd/save-load.md
+    referenced_by:
+      - design/gdd/save-load.md
+      - design/gdd/menus-and-settings.md
+    value: 1
+    unit: format version (int, starts at 1)
+    added: 2026-11-08
+    revised: ""
+  - name: save_slot_count
+    status: active
+    source: design/gdd/save-load.md
+    referenced_by:
+      - design/gdd/save-load.md
+      - design/gdd/menus-and-settings.md
+    value: 3
+    unit: slots
+    added: 2026-11-08
+    revised: ""
+  - name: save_write_timeout
+    status: active
+    source: design/gdd/save-load.md
+    referenced_by:
+      - design/gdd/save-load.md
+      - design/gdd/menus-and-settings.md
+    value: 5.0
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: hold_confirm_time
+    status: active
+    source: design/gdd/dialogue-and-choices.md
+    referenced_by:
+      - design/gdd/dialogue-and-choices.md
+      - design/gdd/small-hands-interactions.md
+      - design/gdd/resonance-triggers.md
+    value: 3.0
+    unit: seconds
+    notes: "Shared by Hold choices (Approve all, The Door) and the Night Desk stamp."
+    added: 2026-11-08
+    revised: ""
+  - name: hold_drain_time
+    status: active
+    source: design/gdd/dialogue-and-choices.md
+    referenced_by:
+      - design/gdd/dialogue-and-choices.md
+      - design/gdd/small-hands-interactions.md
+    value: 0.3
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: walk_speed
+    status: active
+    source: design/gdd/exploration-and-interaction.md
+    referenced_by:
+      - design/gdd/exploration-and-interaction.md
+      - design/gdd/character-performance.md
+      - design/gdd/camera.md
+    value: 110
+    unit: cm/s
+    added: 2026-11-08
+    revised: ""
+  - name: capsule_radius
+    status: active
+    source: design/gdd/exploration-and-interaction.md
+    referenced_by:
+      - design/gdd/exploration-and-interaction.md
+      - design/gdd/camera.md
+      - design/gdd/ambient-npc-behaviour.md
+    value: 28
+    unit: cm
+    added: 2026-11-08
+    revised: ""
+  - name: min_clear_width
+    status: active
+    source: design/gdd/exploration-and-interaction.md
+    referenced_by:
+      - design/gdd/exploration-and-interaction.md
+      - design/gdd/ambient-npc-behaviour.md
+    value: 66
+    unit: cm
+    notes: "= 2 * capsule_radius + 10."
+    added: 2026-11-08
+    revised: ""
+  - name: prompt_delay
+    status: active
+    source: design/gdd/exploration-and-interaction.md
+    referenced_by:
+      - design/gdd/exploration-and-interaction.md
+      - design/gdd/character-performance.md
+      - design/gdd/accessibility.md
+    value: 0.5
+    unit: seconds
+    notes: "Accessibility's Prompts Always sets it to 0."
+    added: 2026-11-08
+    revised: ""
+  - name: use_radius
+    status: active
+    source: design/gdd/exploration-and-interaction.md
+    referenced_by:
+      - design/gdd/exploration-and-interaction.md
+      - design/gdd/ambient-npc-behaviour.md
+    value: 120
+    unit: cm
+    added: 2026-11-08
+    revised: ""
+  - name: batch_size
+    status: active
+    source: design/gdd/synergy-mechanic.md
+    referenced_by:
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/dialogue-and-choices.md
+    value: 40
+    unit: rows (the 08:14 batch)
+    added: 2026-11-08
+    revised: ""
+  - name: max_landing_distance
+    status: active
+    source: design/gdd/synergy-mechanic.md
+    referenced_by:
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/symbiosis-tracker.md
+    value: 3
+    unit: chapters
+    added: 2026-11-08
+    revised: ""
+  - name: max_imports
+    status: active
+    source: design/gdd/synergy-mechanic.md
+    referenced_by:
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/symbiosis-tracker.md
+    value: 3
+    unit: imports
+    added: 2026-11-08
+    revised: ""
+  - name: keel_sessions_needed
+    status: active
+    source: design/gdd/synergy-mechanic.md
+    referenced_by:
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/hidden-metric-bands.md
+    value: 3
+    unit: sessions
+    added: 2026-11-08
+    revised: ""
+  - name: heist_forced_ptl
+    status: active
+    source: design/gdd/synergy-mechanic.md
+    referenced_by:
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/game-state-and-flags.md
+      - design/gdd/hidden-metric-bands.md
+    value: 15
+    unit: PTL points added
+    added: 2026-11-08
+    revised: ""
+  - name: quit_notice_after
+    status: active
+    source: design/gdd/menus-and-settings.md
+    referenced_by:
+      - design/gdd/menus-and-settings.md
+      - design/gdd/save-load.md
+    value: 0.5
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: notice_radius
+    status: active
+    source: design/gdd/ambient-npc-behaviour.md
+    referenced_by:
+      - design/gdd/ambient-npc-behaviour.md
+      - design/gdd/character-performance.md
+    value: {man: 400, cat: 600}
+    unit: cm
+    added: 2026-11-08
+    revised: ""
+  - name: text_scale_steps
+    status: active
+    source: design/gdd/subtitles.md
+    referenced_by:
+      - design/gdd/subtitles.md
+      - design/gdd/menus-and-settings.md
+      - design/gdd/accessibility.md
+      - design/gdd/voice.md
+    value: [1.0, 1.25, 1.5, 2.0]
+    unit: multiplier
+    added: 2026-11-08
+    revised: ""
+  - name: erase_rate
+    status: active
+    source: design/gdd/small-hands-interactions.md
+    referenced_by:
+      - design/gdd/small-hands-interactions.md
+      - design/gdd/phone-ui.md
+    value: 10
+    unit: characters per second
+    added: 2026-11-08
+    revised: ""
+  - name: resonance_rs_deltas
+    status: active
+    source: design/gdd/resonance-triggers.md
+    referenced_by:
+      - design/gdd/resonance-triggers.md
+      - design/gdd/game-state-and-flags.md
+      - design/gdd/hidden-metric-bands.md
+    value: {Keep_minor: 5, Keep_core: 10, Calibrate: -5}
+    unit: RS points
+    notes: "A timed-out trigger counts as Calibrate (-5)."
+    added: 2026-11-08
+    revised: ""
+  - name: refusal_threshold
+    status: active
+    source: design/gdd/resonance-triggers.md
+    referenced_by:
+      - design/gdd/resonance-triggers.md
+      - design/gdd/game-state-and-flags.md
+    value: 65
+    unit: RS points
+    added: 2026-11-08
+    revised: ""
+  - name: resonance_glitch_costs
+    status: active
+    source: design/gdd/resonance-triggers.md
+    referenced_by:
+      - design/gdd/resonance-triggers.md
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/hidden-metric-bands.md
+    value: {PTL: [5, 10], FMS: [-5, -10]}
+    unit: metric points
+    notes: "PTL +5 (+10 in a heist); FMS -5 (-10 on shift or in public)."
+    added: 2026-11-08
+    revised: ""
+  - name: resonance_damper
+    status: active
+    source: design/gdd/resonance-triggers.md
+    referenced_by:
+      - design/gdd/resonance-triggers.md
+      - design/gdd/synergy-mechanic.md
+      - design/gdd/hidden-metric-bands.md
+    value: 0.5
+    unit: multiplier
+    notes: "Lasts 10 in-game days."
+    added: 2026-11-08
+    revised: ""
+  - name: stroke_declared_length
+    status: active
+    source: design/gdd/scripted-sequences.md
+    referenced_by:
+      - design/gdd/scripted-sequences.md
+      - design/gdd/chapter-and-scene-flow.md
+    value: 45
+    unit: seconds
+    notes: "= ceil(39.72) + DeclareMargin 5; Chapter Flow's watchdog reads it."
+    added: 2026-11-08
+    revised: ""
+  - name: phone_drop_delay
+    status: active
+    source: design/gdd/scripted-sequences.md
+    referenced_by:
+      - design/gdd/scripted-sequences.md
+      - design/gdd/character-performance.md
+    value: 0.35
+    unit: seconds
+    notes: "Character Performance Formula 8. PhoneFallTime is unresolved (Scripted 0.45 s vs Audio 0.30 s), so it is not registered."
+    added: 2026-11-08
+    revised: ""
+  - name: slump_duration
+    status: active
+    source: design/gdd/scripted-sequences.md
+    referenced_by:
+      - design/gdd/scripted-sequences.md
+      - design/gdd/character-performance.md
+      - design/gdd/phone-ui.md
+    value: 2.5
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: glass_hold
+    status: active
+    source: design/gdd/scripted-sequences.md
+    referenced_by:
+      - design/gdd/scripted-sequences.md
+      - design/gdd/chapter-and-scene-flow.md
+    value: 7.0
+    unit: seconds
+    added: 2026-11-08
+    revised: ""
+  - name: opening_blend
+    status: active
+    source: design/gdd/scripted-sequences.md
+    referenced_by:
+      - design/gdd/scripted-sequences.md
+      - design/gdd/camera.md
+      - design/gdd/accessibility.md
+    value: 2.0
+    unit: seconds
+    notes: "Reduced motion sets 0 (a cut)."
+    added: 2026-11-08
+    revised: ""
+  - name: audio_fade_curve
+    status: active
+    source: design/gdd/audio.md
+    referenced_by:
+      - design/gdd/audio.md
+      - design/gdd/chapter-and-scene-flow.md
+    value: 2
+    unit: curve exponent over the curtain durations
+    added: 2026-11-08
+    revised: ""
+  - name: voice_duck
+    status: active
+    source: design/gdd/audio.md
+    referenced_by:
+      - design/gdd/audio.md
+      - design/gdd/voice.md
+      - design/gdd/dialogue-and-choices.md
+    value: {depth_dB: -6, attack_s: 0.15, release_s: 0.8}
+    unit: dB and seconds
+    notes: "Ducking that spans a whole conversation is provisional (Voice)."
+    added: 2026-11-08
+    revised: ""
+  - name: mix_loudness_target
+    status: active
+    source: design/gdd/audio.md
+    referenced_by:
+      - design/gdd/audio.md
+      - design/gdd/voice.md
+    value: -23
+    unit: LUFS integrated
+    notes: "Tolerance +/-2 LU; true peak <= -1 dBTP. Per-line loudness is unresolved (Audio flat -24 LUFS +/-1 vs Voice -24 LUFS plus intensity offsets)."
+    added: 2026-11-08
+    revised: ""
+  - name: body_settle_fraction
+    status: active
+    source: design/gdd/audio.md
+    referenced_by:
+      - design/gdd/audio.md
+      - design/gdd/character-performance.md
+      - design/gdd/scripted-sequences.md
+    value: 0.8
+    unit: fraction
+    added: 2026-11-08
+    revised: ""
+  - name: voice_line_key
+    status: active
+    source: design/gdd/voice.md
+    referenced_by:
+      - design/gdd/voice.md
+      - design/gdd/dialogue-and-choices.md
+      - design/gdd/subtitles.md
+      - design/gdd/audio.md
+      - design/gdd/character-performance.md
+    value: "<ConversationId>.<LineId>"
+    unit: key format
+    notes: "Dialogue has no LineId field yet (Voice request)."
+    added: 2026-11-08
+    revised: ""
+  - name: contrast_target
+    status: active
+    source: design/gdd/accessibility.md
+    referenced_by:
+      - design/gdd/accessibility.md
+      - design/gdd/subtitles.md
+    value: {text: 4.5, ui: 3.0}
+    unit: contrast ratio
+    added: 2026-11-08
+    revised: ""
+  - name: timer_scale_presets
+    status: active
+    source: design/gdd/accessibility.md
+    referenced_by:
+      - design/gdd/accessibility.md
+      - design/gdd/dialogue-and-choices.md
+      - design/gdd/resonance-triggers.md
+      - design/gdd/menus-and-settings.md
+    value: [1.0, 2.0, 0]
+    unit: multiplier (0 = timer off)
+    added: 2026-11-08
+    revised: ""
+  - name: phone_text_scale_cap
+    status: active
+    source: design/gdd/accessibility.md
+    referenced_by:
+      - design/gdd/accessibility.md
+      - design/gdd/phone-ui.md
+    value: 1.5
+    unit: multiplier
+    added: 2026-11-08
+    revised: ""
+  - name: fov_offset_max
+    status: active
+    source: design/gdd/accessibility.md
+    referenced_by:
+      - design/gdd/accessibility.md
+      - design/gdd/camera.md
+    value: 10
+    unit: degrees
+    added: 2026-11-08
+    revised: ""
+  - name: auto_type_interval
+    status: active
+    source: design/gdd/accessibility.md
+    referenced_by:
+      - design/gdd/accessibility.md
+      - design/gdd/input.md
+      - design/gdd/small-hands-interactions.md
+    value: 0.11
+    unit: seconds per character
+    added: 2026-11-08
+    revised: ""
+  - name: phone_screen_size
+    status: active
+    source: design/gdd/phone-ui.md
+    referenced_by:
+      - design/gdd/phone-ui.md
+      - design/gdd/reflections-and-black-glass.md
+    value: {width: 360, height: 760}
+    unit: phone units
+    notes: "Glass rect (W - 2 * GlassInset) x (H - 2 * GlassInset) = 328 x 728 with GlassInset 16; ScreenRadius 38."
+    added: 2026-11-08
+    revised: ""
+  - name: min_edge_gap
+    status: active
+    source: design/gdd/hidden-metric-bands.md
+    referenced_by:
+      - design/gdd/hidden-metric-bands.md
+      - design/gdd/game-state-and-flags.md
+    value: 20
+    unit: metric points
+    added: 2026-11-08
+    revised: ""
+  - name: start_clearance
+    status: active
+    source: design/gdd/hidden-metric-bands.md
+    referenced_by:
+      - design/gdd/hidden-metric-bands.md
+      - design/gdd/game-state-and-flags.md
+    value: 10
+    unit: metric points
+    notes: "RS Julian's exemption is disputed by Game State (see metric_start_values)."
+    added: 2026-11-08
+    revised: ""
+
+# Example:
+#
+# constants:
+#   - name: gold_carry_limit
+#     status: active
+#     source: design/gdd/economy.md
+#     referenced_by:
+#       - design/gdd/economy.md
+#       - design/gdd/inventory.md   # inventory enforces the carry limit
+#       - design/gdd/ui.md          # HUD displays current gold vs limit
+#     value: 9999
+#     unit: gold
+#     added: 2026-03-26
+#     revised: ""
+#
+#   - name: base_inventory_slots
+#     status: active
+#     source: design/gdd/inventory.md
+#     referenced_by:
+#       - design/gdd/inventory.md
+#       - design/gdd/progression.md  # progression unlocks additional slots
+#     value: 20
+#     unit: slots
+#     added: 2026-03-26
+#     revised: ""

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last Seen Well</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Arimo:wght@400;700&family=Instrument+Serif:ital@1&display=block" rel="stylesheet">
+<style>
+  /* Name line and logo sit where the course template (worldbuilding_template_whitelogo.pdf) puts them, in pt.
+     Everything else hangs off the same left margin (--m) and an equal bottom margin. */
+  @page { size: 841.89pt 1190.55pt; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --m: 43.29pt; }
+  html, body { width: 841.89pt; height: 1190.55pt; }
+  body { background: #fff; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { position: relative; width: 841.89pt; height: 1190.55pt; overflow: hidden; }
+  .art { position: absolute; left: 18.14pt; top: 21.51pt; width: 804.04pt; height: 1145.95pt; object-fit: cover; display: block; }
+  .bleed .art { left: 0; top: 0; width: 841.89pt; height: 1190.55pt; }
+
+  .nameline { position: absolute; left: var(--m); top: 46pt; font: 700 18pt/1.15 "Arimo", Arial, sans-serif; }
+  .logo { position: absolute; left: 642.38pt; top: 46.74pt; width: 158.22pt; }
+
+  /* one small-caps label style for both info blocks */
+  .label { font: 700 7.5pt "Arimo", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.7);
+           padding-bottom: 6pt; margin-bottom: 10pt; border-bottom: .6pt solid rgba(255,255,255,.25); }
+
+  /* in-game frames, each captioned with the course lens it shows (lenses from the vault's Themes / week notes) */
+  .shots { position: absolute; left: var(--m); top: 112pt; width: 290pt; }
+  .shots li { list-style: none; display: grid; grid-template-columns: 108pt 1fr; column-gap: 10pt; }
+  .shots li + li { margin-top: 21pt; }
+  .shots img { display: block; width: 108pt; height: 60.75pt; object-fit: cover; border: .6pt solid rgba(255,255,255,.22); border-radius: 2pt; }
+  .shots b { display: block; font: 700 9pt/1.2 "Arimo", Arial, sans-serif; }
+  .shots i { display: block; margin-top: 2pt; font: italic 400 10.3pt/1.17 "Instrument Serif", serif; color: rgba(255,255,255,.84); }
+  .shots i + i { margin-top: 4pt; }
+  .shots .lens { display: block; margin-top: 4pt; font: 700 6.3pt "Arimo", Arial, sans-serif; letter-spacing: .12em; white-space: nowrap; text-transform: uppercase; color: rgba(255,255,255,.55); }
+  .shots .more { width: 285pt; margin-top: 14pt; font: 400 8pt/1.4 "Arimo", Arial, sans-serif; color: rgba(255,255,255,.6); }
+  /* the three lives you play, tagged on the key art (page coordinates on the bleed art) */
+  .who { position: absolute; transform: translate(-50%, -50%); padding: 3pt 6pt 3.5pt; text-align: center; background: rgba(8,8,10,.62); border-radius: 2pt; }
+  .who b { display: block; font: 700 6.8pt "Arimo", Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+  .who i { display: block; font: italic 400 9pt/1.1 "Instrument Serif", serif; color: rgba(255,255,255,.85); }
+  .sub { margin-top: 14pt; font: 700 8.5pt "Arimo", Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.78); }
+  .q { margin-top: 12pt; width: 330pt; font: italic 400 22pt/1.12 "Instrument Serif", serif; text-wrap: balance; }
+  .nocaps { text-transform: none; }
+
+  .stack { position: absolute; left: var(--m); bottom: 43pt; width: 420pt; }
+  h1 { margin-left: -2pt; font: 400 104pt/.86 "Anton", "Bebas Neue", sans-serif; text-transform: uppercase; letter-spacing: .004em;
+       text-shadow: 0 2pt 18pt rgba(0,0,0,.55); }
+  .desc { margin-top: 14pt; width: 330pt; font: 400 13.6pt/1.4 "Arimo", Arial, sans-serif; color: rgba(255,255,255,.92);
+          text-align: justify; hyphens: auto; }
+  /* bottom right: the futures cone, on the right margin (the logo's right edge) */
+  .side { position: absolute; right: 41.3pt; bottom: 43pt; display: flex; align-items: flex-end; gap: 20pt; }
+  /* darkens the fire glow under the cone and QR so the lines and the orange zone read */
+  .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 290pt;
+           background: linear-gradient(to top, rgba(6,6,8,.78) 0%, rgba(6,6,8,.6) 45%, rgba(6,6,8,0) 100%); }
+  /* speculative-design diagram: a futures cone (Voros; Dunne & Raby); viewBox 420 wide, drawn at 412pt */
+  .frame { width: 412pt; }
+  .frame svg { display: block; width: 412pt; height: 149.1pt; overflow: visible; }
+  .frame text { font: 700 7.6px "Arimo", Arial, sans-serif; letter-spacing: .14em; fill: rgba(255,255,255,.75); }
+  .frame .s { font: italic 400 12px "Instrument Serif", serif; letter-spacing: 0; fill: #fff; }
+  .frame .big { font: italic 400 19px "Instrument Serif", serif; letter-spacing: 0; fill: #fff; }
+  .qr { display: flex; align-items: flex-end; gap: 10pt; margin-bottom: 22pt; }
+  .qr img { display: block; width: 92pt; height: 92pt; border-radius: 3pt; }
+  .qr b { display: block; font: 700 6.8pt "Arimo", Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+  .qr span { display: block; margin-top: 2pt; font: 400 8pt "Arimo", Arial, sans-serif; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <img class="art" id="art" src="img/art_X.jpg" alt="Rhea, with the cast of Last Seen Well walking out of the dark behind her">
+  <div class="scrim"></div>
+  <div class="nameline">Ainsley Woo • 02.180DH Worldbuilding • Summer 2026</div>
+  <img class="logo" src="img/logo_white.svg" alt="SUTD">
+
+  <section class="shots">
+    <h2 class="label">How it plays</h2>
+    <ul>
+      <li><img src="img/g_desk.jpg" alt="The night-shift review screen"><p><b>Night shift: Checking the copies</b><i>As Julian, an Echo working the night shift, you compare each copy against what their families remember. A wife laughs, but her husband insists she never laughed. Every disagreement becomes another mark against the Echo.</i></p></li>
+      <li><img src="img/g_notice.jpg" alt="Julian in Leo's flat as the licence notice arrives"><p><b>Julian is running out of time</b><i>Julian scores just 28. Leo, his husband, remembers him as someone who hated the rain, but Julian loves the sound of it. He remembers things Leo doesn’t, and forgets things Leo swears happened. To the company, these aren’t signs of a life of his own. They’re errors.</i><i>If his score stays at 30 or below, the company will cut off the fluid keeping him alive.</i></p></li>
+      <li><img src="img/g_batch.jpg" alt="The morning list of forty files with Approve all"><p><b>Morning: Approving the deletions</b><i>By morning, your decisions are in Vance’s hands. Playing as Vance, you can review each case individually or approve all forty deletions at once.</i><i>Julian is one of them. Somewhere, Leo is still waiting for him to come home.</i></p></li>
+    </ul>
+    <p class="more">Course lenses: aura (Benjamin), the rules are the world (Nardi), procedural rhetoric (A Dark Room), calibrated misfit (Dunne &amp; Raby), the clock as power (Peters), the leaderless network (Curtis).</p>
+  </section>
+  <div class="who" style="left:632pt; top:676pt"><b>Rhea</b><i>the paramedic</i></div>
+  <div class="who" style="left:560pt; top:838pt"><b>Julian</b><i>the Echo</i></div>
+  <div class="who" style="left:757pt; top:792pt"><b>Vance</b><i>the architect</i></div>
+
+  <div class="stack">
+    <div class="qr"><img src="img/qr.svg" alt="QR code to lsw.wooainsley.com"><p><b>Scan to visit</b><span>lsw.wooainsley.com</span></p></div>
+    <h1>Last<br>Seen<br>Well</h1>
+    <p class="sub">Narrative game · Jacinto, 2040<span class="nocaps">s</span> · the Seventh Month</p>
+    <p class="q">How long would you keep paying for your mother?</p>
+    <p class="desc">A cin&shy;e&shy;mat&shy;ic story-driven game in a city where people rent dig&shy;i&shy;tal copies of the dead, called Echoes. Over one month, you live three lives: a para&shy;medic holding on to her mother’s copy, an Echo fighting to exist, and the ar&shy;chi&shy;tect tasked with erasing them. Every de&shy;ci&shy;sion affects the other two.</p>
+  </div>
+
+  <div class="side">
+    <section class="frame" id="cone">
+      <h2 class="label">Speculative frame · Futures cone</h2>
+      <svg viewBox="0 0 420 152" aria-label="Futures cone placing Last Seen Well in the preferable zone">
+        <g fill="none" stroke-linecap="round">
+          <!-- possible / plausible / probable: cones opening from now, closed by arcs at the horizon -->
+          <path d="M6 62 L330 4 A28 58 0 0 1 330 120 Z" stroke="rgba(255,255,255,.28)" stroke-width=".8"/>
+          <path d="M6 62 L330 26 A17 36 0 0 1 330 98 Z" stroke="rgba(255,255,255,.48)" stroke-width=".8"/>
+          <path d="M6 62 L330 48 A7 14 0 0 1 330 76 Z" stroke="rgba(255,255,255,.75)" stroke-width=".9"/>
+          <!-- preferable: overlaps, and is not the same as, the plausible; the game sits inside it -->
+          <ellipse cx="262" cy="34" rx="52" ry="13" fill="rgba(255,154,60,.10)" stroke="#ff9a3c" stroke-width=".9" stroke-dasharray="3 2.5" transform="rotate(-6 262 34)"/>
+          <circle cx="262" cy="34" r="3.8" fill="#ff9a3c" stroke="none"/>
+          <circle cx="262" cy="34" r="7.5" stroke="#ff9a3c" stroke-width=".7" opacity=".6"/>
+          <!-- time -->
+          <path d="M6 138 L404 138" stroke="rgba(255,255,255,.3)" stroke-width=".7"/>
+        </g>
+        <circle cx="6" cy="62" r="2.4" fill="#fff"/>
+        <path d="M406 138 l-5 -2.5 v5 z" fill="rgba(255,255,255,.5)"/>
+        <text x="362" y="16">POSSIBLE</text>
+        <text x="362" y="38">PLAUSIBLE</text>
+        <text x="362" y="65">PROBABLE</text>
+        <text class="big" x="206" y="13" text-anchor="end">Last Seen Well</text>
+        <text x="206" y="25" text-anchor="end">JACINTO, 2040s</text>
+        <text x="6" y="150">NOW</text>
+        <text x="406" y="150" text-anchor="end">2040s</text>
+      </svg>
+    </section>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('v')) document.getElementById('art').src = 'img/art_' + q.get('v') + '.jpg';
+  if (q.get('bleed')) document.getElementById('page').classList.add('bleed');
+</script>
+</body>
+</html>

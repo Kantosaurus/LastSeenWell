@@ -1,0 +1,31 @@
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: [website/**, .github/workflows/website.yml]
+  workflow_dispatch:
+
+# Builds website/ into ghcr.io/kantosaurus/lsw:latest. The web server (web.app-server repo,
+# web-deploy.timer) pulls it within 5 minutes and restarts the lsw container behind
+# lsw.wooainsley.com. Pushes that don't touch website/ don't run this.
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: website
+          push: true
+          tags: |
+            ghcr.io/kantosaurus/lsw:latest
+            ghcr.io/kantosaurus/lsw:${{ github.sha }}
