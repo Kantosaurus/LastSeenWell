@@ -6,6 +6,7 @@ import type { NextConfig } from "next";
 // so images ship as the pre-sized JPEGs in src/assets.
 const nextConfig: NextConfig = {
   output: "export",
+  trailingSlash: true, // /world/ -> world/index.html, which nginx serves with no extra config
   images: { unoptimized: true },
   turbopack: {
     rules: {

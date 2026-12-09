@@ -1,14 +1,28 @@
 @import "tailwindcss";
 
-/* Same palette and type as the A3 poster: near-black, warm off-white, one ember accent. */
-@theme inline {
+/* Same palette and type as the A3 poster: near-black, warm off-white, one ember accent.
+   Colours are real CSS variables (not inlined) so light mode can swap them. */
+@theme {
   --color-ink: #0b0b0c;
   --color-ink-2: #141416;
   --color-paper: #edebe7;
   --color-ember: #ff9a3c;
+}
+@theme inline {
   --font-display: var(--font-anton);
   --font-serif: var(--font-instrument);
-  --font-sans: var(--font-arimo);
+  --font-sans: var(--font-instrument-sans);
+}
+
+/* Light mode: html[data-theme=light], set before first paint by the script in layout.tsx.
+   The poster palette swapped, with a darker ember so ember text and buttons pass 4.5:1 on the light page. */
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+[data-theme="light"] {
+  color-scheme: light;
+  --color-ink: #f7f6f3;
+  --color-ink-2: #edebe7;
+  --color-paper: #0b0b0c;
+  --color-ember: #a14a0c;
 }
 
 html {
@@ -19,9 +33,18 @@ html {
 body {
   background: var(--color-ink);
   color: var(--color-paper);
+  letter-spacing: -0.01em;
 }
 
-/* Motion: a load-in for the hero and a scroll reveal for sections. CSS only; off under reduced motion. */
+/* Tighter tracking as type gets bigger; balanced titles; no lone word on a paragraph's last line. */
+@layer base {
+  h1 { letter-spacing: -0.03em; }
+  h2 { letter-spacing: -0.02em; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+}
+
+/* Motion: a load-in for page titles and a scroll reveal for sections. CSS only; off under reduced motion. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
 }

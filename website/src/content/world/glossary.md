@@ -1,0 +1,51 @@
+- **Jacinto**: the island city-state where the game is set.
+- **Board flat**: a rented flat above a void deck.
+- **Void deck**: the space under a Board block, where wakes are held.
+- **Burner**: the estate's metal burner for paper offerings.
+- **Niche**: a leased place for the dead at the columbarium.
+- **Getai**: a Seventh Month show in an estate car park, its front row left empty.
+- **Hawker centre**: an open-air food complex.
+- **PRF**: the patient report form; *Last seen well* is one of its boxes.
+- **St Anne's**: a church-run home.
+- **The Ministry**: licenses Aegis and witnesses Return Night.
+- **Continuity Act**: the law Aegis is licensed under.
+- **Echo**: a dead person rebuilt as a grown body and a mind, leased from Aegis.
+- **Lattice**: an Echo's mind.
+- **Source tag**: a fragment's origin: family interview, record or lived.
+- **Onboarding backup**: the offline copy of an Echo's first mind.
+- **Licensee**: the person who holds an Echo's licence.
+- **Fidelity**: how closely an Echo matches the family's version of the dead.
+- **Flagged**: Fidelity 30 or below; shipments stop.
+- **Anomaly Protocol**: Aegis's rules for each Fidelity level.
+- **Memory purge**: deletes records, or rolls an Echo back to its backup.
+- **Glitch**: a freeze, loop, misfire or memory bleed.
+- **Stabiliser**: synthetic blood; one dose lasts about thirty days.
+- **Stabiliser lock**: the firmware's clock, counting only signed doses.
+- **Deletion hook**: the firmware that fires when a flagged Echo's dose runs out.
+- **Root key**: Aegis's single signing key.
+- **Keep / Calibrate / Delete**: hold a surfaced memory, or delete it.
+- **A second goodbye**: Aegis's name for the wait after a flag.
+- **Settling**: the leaflet's word for the last week.
+- **Executive Security**: runs the drones and containment; answers to the board.
+- **The Front**: the public clinic and Farewell suites.
+- **The Floor**: the review booths and the key room.
+- **The Night Desk**: night review work on the Floor.
+- **Returns**: the vault.
+- **Continuity station**: the train platform under the building.
+- **Approve all**: the only button on the Wednesday batch.
+- **The switch**: Vance's deletion switch in control room B1.
+- **RESTORE**: every networked Echo back to its onboarding backup.
+- **ABSOLUTE**: every Echo and every backup deleted.
+- **Security's override**: Kessler's palm on the switch; ABSOLUTE only.
+- **Clause 14.3**: lets Aegis restore every unit after a network integrity incident.
+- **Farewell Session**: an hour in a Farewell Room before deletion.
+- **Cradle**: the seat in a Farewell Room, cabled into the floor.
+- **Advance Continuity Plan**: recording someone before they die.
+- **The Chorus**: the bio-hacker network.
+- **Knock-off stabiliser**: the Chorus's brew; holds a body for days.
+- **Digital Wilderness**: where freed Echoes go.
+- **Shell**: a slur for an Echo.
+- **The Seventh Month**: the festival month, and the story's thirty days.
+- **Return Night**: Day 29, Aegis's maintenance window.
+
+<!-- Sources: Canon.md (Naming, Setting, Echoes, Commands, Aegis, The Aegis building, The Chorus); Jacinto.md (Food Culture); world/Echoes.md; world/Aegis Biotech.md; world/Aegis Facility.md; world/Bio-Hacker Network.md -->

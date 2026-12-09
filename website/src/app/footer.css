@@ -1,0 +1,79 @@
+/* forpeople's footer (main-BRpCmraB.css 1688-1974, 1991-2015); footer.tsx runs it.
+   The clip keeps the fixed video to the footer's own box. forpeople lifts that clip 90px above the footer for the menu
+   pills docked there; this site's menu is the fixed header, so there is no lift and the scroll trigger starts at the top.
+   Always dark, in both themes: the text sits on the video. */
+.ftr {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  clip-path: inset(0);
+  background: #000;
+  color: #edebe7;
+}
+.ftr-bg { position: fixed; z-index: -1; top: 0; left: 0; width: 100%; height: 100lvh; }
+.ftr-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 767.98px) {
+  .ftr { min-height: 100lvh; }
+}
+@media (min-width: 768px) {
+  .ftr { height: 100svh; }
+  .ftr-bg { height: 100svh; }
+}
+
+/* The text, over a blur that fades out upwards */
+.ftr-content { position: relative; width: 100%; padding: 63px 0; }
+@media (min-width: 768px) {
+  .ftr-content { position: absolute; bottom: 0; padding: 200px 0 50px; }
+}
+.ftr-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to top, black 0%, black 40%, transparent 100%);
+  mask-image: linear-gradient(to top, black 0%, black 40%, transparent 100%);
+}
+.ftr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 10px; font-size: 14px; line-height: 1.4; }
+@media (min-width: 768px) {
+  .ftr-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+.ftr-title { margin-bottom: 0.625rem; font-size: 1.375rem; line-height: 1.09; letter-spacing: -0.01em; }
+@media (min-width: 768px) {
+  .ftr-title { font-size: 1.125rem; line-height: 1.11; }
+}
+.ftr a { display: inline-block; transition: color 0.2s ease; }
+.ftr a:hover { color: #ff9a3c; }
+.ftr a:focus-visible { outline: max(1px, 0.15em) dotted #edebe7; outline-offset: 0.1em; }
+.ftr-credit { margin-bottom: 2.5rem; }
+.ftr-credit a { text-decoration: underline; text-decoration-thickness: 0.5px; text-underline-offset: 2px; }
+.ftr-credit a:hover { text-decoration: none; }
+
+/* Columns. Phones: pages, then source and play side by side, then the credit and the mark.
+   From 992px: one row, credit first. */
+.ftr-col, .ftr-mark { position: relative; z-index: 99; }
+.ftr-col { grid-column: span 4; }
+.ftr-col--pages { grid-row: 1; }
+.ftr-col--source { grid-column: 1 / 3; }
+.ftr-col--play { grid-column: 3 / 5; }
+.ftr-col--credit { grid-column: 1 / -1; margin-top: 63px; }
+.ftr-mark { grid-column: 1 / -1; justify-self: end; width: auto; height: 32px; margin-top: 40px; }
+@media (max-width: 992px) {
+  .ftr-col--pages { margin-bottom: 63px; }
+  .ftr li { margin-bottom: 0.625rem; }
+}
+@media (min-width: 768px) {
+  .ftr-col { grid-column: span 12; }
+  .ftr-col--source, .ftr-col--play { grid-column: span 6; }
+  .ftr-col--credit { grid-column: span 10; }
+  .ftr-mark { grid-column: 11 / 13; }
+}
+@media (min-width: 992px) {
+  .ftr-col, .ftr-mark { grid-row: 1; margin-top: 0; }
+  .ftr-col--credit { grid-column: 1 / 4; }
+  .ftr-col--pages { grid-column: 4 / 7; }
+  .ftr-col--source { grid-column: 7 / 10; }
+  .ftr-col--play { grid-column: 10 / 13; }
+  .ftr-mark { grid-column: 12 / 13; }
+}

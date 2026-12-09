@@ -1,0 +1,61 @@
+/* The links to the other two pages (links.tsx): Roboto's hairline box with its field of lines, Animus's colour
+   cards laid out as full-width bands. Variation 03 "Bands" of details-variations/links-animus-roboto. */
+.links-sec { --line: color-mix(in srgb, var(--color-paper) 15%, transparent); padding: 18vh clamp(20px, 3vw, 40px); }
+.links-frame { position: relative; max-width: 1400px; margin: 0 auto; border: 1px solid var(--line); }
+.links-field { position: relative; overflow: hidden; }
+.links-cell { min-width: 0; }
+
+/* Roboto's lines: 1px, faded in once built. */
+.links-lines { position: absolute; inset: 0; z-index: 1; }
+.links-lines i { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); opacity: 0; transition: opacity 0.5s ease-in-out; will-change: transform; }
+.links-lines.ready i { opacity: 1; }
+
+/* Animus's colour field with its number, title and text; Roboto's diagonal tint and circled arrow. */
+.links-card { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 4px; background: var(--c); color: var(--color-ink); }
+.links-card[data-i="0"] { --c: var(--color-ember); }
+.links-card[data-i="1"] { --c: var(--color-paper); }
+.links-card:focus-visible { outline: 2px solid var(--color-paper); outline-offset: 4px; }
+.links-sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom right, color-mix(in srgb, var(--color-ink) 16%, transparent), transparent); opacity: 0; transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.links-body { position: relative; display: flex; flex-direction: column; height: 100%; padding: clamp(20px, 2vw, 28px); }
+.links-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; margin-bottom: 28px; }
+.links-photo img { width: 100%; height: 100%; object-fit: cover; }
+.links-num { display: block; margin-bottom: 14px; font-size: 12px; line-height: 1; opacity: 0.7; }
+.links-title { margin-bottom: 12px; font-size: clamp(1.75rem, 2.3vw, 2.5rem); line-height: 0.95; }
+.links-text { max-width: 40ch; font-size: 15px; line-height: 1.55; color: color-mix(in srgb, var(--color-ink) 80%, transparent); text-wrap: pretty; }
+.links-go-wrap { margin-top: auto; padding-top: 24px; }
+.links-go { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid color-mix(in srgb, var(--color-ink) 30%, transparent); border-radius: 50%; transition: border-color 0.2s; }
+.links-go svg { transition: transform 0.2s; }
+@media (hover: hover) {
+  .links-card:hover .links-sheen { opacity: 1; }
+  .links-card:hover .links-go { border-color: color-mix(in srgb, var(--color-ink) 60%, transparent); }
+  .links-card:hover .links-go svg { transform: rotate(45deg); }
+}
+
+/* Desktop: the heading and a wide strip of lines share the top; below, each card runs the full width as a band,
+   photo on the left, words on the right. The bands slide in from the right inside the row (links.tsx). */
+@media (min-width: 1001px) {
+  .links-frame { display: grid; grid-template-columns: 1fr 2fr; }
+  .links-head { padding: 40px; border-right: 1px solid var(--line); }
+  .links-field { min-height: 180px; }
+  .links-row { grid-column: 1 / -1; display: grid; gap: 20px; padding: 40px; border-top: 1px solid var(--line); overflow: hidden; }
+  .links-body { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr auto; column-gap: clamp(28px, 4vw, 64px); }
+  .links-photo { grid-row: 1 / -1; aspect-ratio: 16 / 9; margin: 0; }
+  .links-num { margin-top: 6px; }
+  .links-title { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+  .links-text { font-size: 16px; }
+}
+
+/* Phones: Animus's snapping carousel, no drift; the lines stay as a strip under the heading. */
+@media (max-width: 1000px) {
+  .links-sec { padding: 12vh 0; }
+  .links-frame { border-inline: 0; }
+  .links-head { padding: 32px 20px 28px; }
+  .links-field { height: 140px; border-block: 1px solid var(--line); }
+  .links-row { display: flex; gap: 14px; padding: 24px 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth; scrollbar-width: none; }
+  .links-row::-webkit-scrollbar { display: none; }
+  .links-cell { flex: none; width: min(80vw, 380px); scroll-snap-align: center; scroll-snap-stop: always; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links-row { scroll-behavior: auto; }
+}

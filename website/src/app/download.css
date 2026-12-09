@@ -1,0 +1,85 @@
+/* "Play it" (download.tsx): Visitors' hero (visitors.now) with the project's type, colours and buttons.
+   Motion's springs as the CSS curves Motion emits for them: spring({ bounce: 0.2, duration }) → linear(...). */
+.dl {
+  --pill-ease: linear(0, 0.1873, 0.4978, 0.7484, 0.9025, 0.9795, 1.0091, 1.0152, 1.0123, 1.0076, 1.0038, 1.0015, 1);
+  --card-ease: linear(0, 0.1167, 0.3435, 0.5691, 0.7484, 0.8724, 0.9487, 0.9902, 1.0091, 1.0149, 1.0142, 1.0111, 1.0076, 1.0046, 1.0024, 1.0011, 1);
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 64px;
+  padding: 112px 0 64px;
+}
+@media (min-width: 768px) { .dl { padding-top: 160px; } }
+
+/* The centred column: badge, title, text, buttons (stacked at 320px on phones, a row from 768px). */
+.dl-top { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; max-width: 48rem; margin: 0 auto; padding: 0 20px; text-align: center; }
+.dl-badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ember) 12%, transparent); color: var(--color-ember);
+  font-size: 14px; font-weight: 500; transition: background-color 0.15s;
+}
+.dl-badge:hover { background: color-mix(in srgb, var(--color-ember) 20%, transparent); }
+.dl-badge-chip { display: flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--color-ember); color: var(--color-ink); font-size: 12px; }
+/* Visitors' shimmer: a 200%-wide mask with a clear band, moved from 130% to -30% every 3 s, ease-in-out. */
+.dl-shimmer {
+  position: relative; display: inline-block;
+  -webkit-mask-image: linear-gradient(90deg, black 40%, transparent 50%, black 60%); mask-image: linear-gradient(90deg, black 40%, transparent 50%, black 60%);
+  -webkit-mask-size: 200% 100%; mask-size: 200% 100%;
+  animation: dl-shimmer 3s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+}
+@keyframes dl-shimmer { from { -webkit-mask-position: 130%; mask-position: 130%; } to { -webkit-mask-position: -30%; mask-position: -30%; } }
+.dl-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 8px; }
+.dl-actions > * { width: 320px; justify-content: center; }
+@media (min-width: 768px) { .dl-actions { flex-direction: row; } .dl-actions > * { width: auto; } }
+.dl-note { max-width: 28rem; font-size: 14px; line-height: 1.55; color: color-mix(in srgb, var(--color-paper) 60%, transparent); text-wrap: pretty; }
+
+/* Where Visitors lists customer marks: the build's facts, muted. */
+.dl-facts { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 12px; max-width: 48rem; margin: 0 auto; padding: 0 20px; font-size: 14px; color: color-mix(in srgb, var(--color-paper) 55%, transparent); }
+.dl-facts li { padding: 0 16px; }
+
+/* The band: a cover photo, the notch cut into its top edge, then the card. */
+.dl-band { position: relative; width: 100%; padding: 80px 0 32px; }
+@media (min-width: 768px) { .dl-band { padding: 112px 0 80px; } }
+.dl-band-img { object-fit: cover; object-position: center; }
+.dl-notch {
+  position: absolute; top: 0; left: 50%; z-index: 1; transform: translateX(-50%);
+  display: flex; align-items: center; height: 52px; padding: 0 20px; border-radius: 0 0 32px 32px; background: var(--color-ink-2);
+}
+@media (min-width: 768px) { .dl-notch { align-items: flex-start; } }
+/* The concave corners either side: a 32px square with a quarter circle cut out. */
+.dl-cut { position: absolute; top: 0; width: 32px; height: 32px; }
+.dl-cut-l { left: -31px; background: radial-gradient(circle at 0% 100%, transparent 32px, var(--color-ink-2) 32.5px); }
+.dl-cut-r { right: -31px; background: radial-gradient(circle at 100% 100%, transparent 32px, var(--color-ink-2) 32.5px); }
+
+.dl-tabs { position: relative; display: none; }
+@media (min-width: 768px) { .dl-tabs { display: flex; } }
+.dl-tab {
+  position: relative; height: 36px; padding: 0 12px; cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap;
+  color: color-mix(in srgb, var(--color-paper) 60%, transparent); transition: color 0.15s;
+}
+.dl-tab:hover, .dl-tab[aria-selected="true"] { color: var(--color-paper); }
+.dl-tab:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 2px; border-radius: 999px; }
+.dl-pill { position: absolute; top: 0; left: 0; height: 36px; width: var(--w, 0); transform: translateX(var(--x, 0)); border-radius: 999px; background: color-mix(in srgb, var(--color-paper) 10%, transparent); }
+.dl-moving .dl-pill { transition: transform 0.4s var(--pill-ease), width 0.4s var(--pill-ease); }
+
+.dl-step { display: flex; align-items: center; gap: 12px; }
+@media (min-width: 768px) { .dl-step { display: none; } }
+.dl-arrow {
+  display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; cursor: pointer;
+  background: color-mix(in srgb, var(--color-paper) 6%, transparent); color: color-mix(in srgb, var(--color-paper) 60%, transparent); transition: color 0.15s;
+}
+.dl-arrow:hover { color: color-mix(in srgb, var(--color-paper) 80%, transparent); }
+.dl-step-label { width: 96px; text-align: center; font-size: 14px; font-weight: 500; }
+
+/* The cards share one cell, so the outgoing one stays in place while the next comes in, and the stage keeps the
+   tallest card's height. Hidden: opacity 0, 15px down, 95%, 4px blur; Visitors' values in and out. */
+.dl-stage { position: relative; display: grid; max-width: 64rem; margin: 0 auto; padding: 0 20px; }
+.dl-card {
+  grid-area: 1 / 1; scroll-margin-top: 180px; border-radius: 4px; background: var(--color-ink); color: var(--color-paper);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  opacity: 0; transform: translateY(15px) scale(0.95); filter: blur(4px); visibility: hidden; pointer-events: none;
+  transition: opacity 0.5s var(--card-ease), transform 0.5s var(--card-ease), filter 0.5s var(--card-ease), visibility 0s 0.5s;
+}
+.dl-card[data-on] { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); visibility: visible; pointer-events: auto; transition-delay: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-shimmer { animation: none; }
+  .dl-moving .dl-pill, .dl-card { transition: none; }
+}

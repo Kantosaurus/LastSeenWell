@@ -1,0 +1,198 @@
+/* Screenshots (screens.tsx). Prefixed "shots-": header.css styles some bare class names. */
+
+.shots {
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  position: relative;
+  color: #fff; /* every label sits on darkened footage, in both themes */
+}
+
+/* The scroll distance for the scrubbed opening: 4 screens, 2 on phones. Without JS or with reduced motion, one screen. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] .shots-track { height: 400lvh; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 900px) {
+  html[data-js] .shots-track { height: 200lvh; }
+}
+.shots-track { position: relative; }
+.shots-sticky { position: sticky; top: 0; height: 100lvh; }
+.shots-stage {
+  position: relative;
+  width: 100%;
+  height: 100lvh;
+  overflow: clip;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+/* The full-screen frame that shrinks into the first thumbnail. */
+.shots-full { position: absolute; z-index: 10; overflow: clip; pointer-events: none; }
+.shots:not([data-full]) .shots-full { visibility: hidden; }
+@media (min-width: 901px) {
+  .shots-full { top: 0; left: 0; width: 100%; height: 100%; }
+}
+@media (max-width: 900px) {
+  .shots-full { width: 100%; aspect-ratio: 16 / 9; margin-top: 5rem; }
+}
+.shots-full-items { position: absolute; inset: 0; background: #0003; will-change: transform; }
+.shots-full-item { position: absolute; inset: 0; visibility: hidden; }
+.shots[data-full] .shots-full-item[data-on] { visibility: visible; z-index: 10; }
+.shots-full video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* The picked clip, darkened, behind the row. */
+.shots-previews { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; }
+.shots[data-live] .shots-previews { background: #000; }
+.shots-preview { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease-out 0.2s; }
+.shots-preview[data-on] { opacity: 1; z-index: 10; transition-delay: 0s; }
+.shots-preview::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #00000080; pointer-events: none; }
+.shots-preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* The row. "intro" is only on while the opening measures where the row starts. */
+.shots-thumbs { position: absolute; inset: 0; padding: 0 4rem; }
+.shots[data-full] .shots-thumbs,
+.shots[data-full] .shots-thumb { opacity: 0; }
+.shots[data-cursor] .shots-thumbs { cursor: none; }
+.shots-list {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(100% - 8rem);
+  height: 100%;
+}
+.intro .shots-list { left: 50%; }
+.intro .shots-thumb:first-child { transform: translate(-50%); }
+.intro .shots-thumb:not(:first-child) { transform: translate(30rem); }
+
+.shots-thumb {
+  --inset: 0%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  clip-path: inset(var(--inset) var(--inset) var(--inset) var(--inset));
+  transition: clip-path 0.6s var(--ease-out-cubic), opacity 0.3s cubic-bezier(0.39, 0.575, 0.565, 1);
+}
+.shots-thumb:first-child { transition-duration: 0.6s, 0s; }
+.shots-thumb::before { content: ""; position: absolute; inset: 0; background: #00000080; pointer-events: none; }
+.shots[data-live] .shots-thumb { --inset: 10%; }
+.shots[data-live] .shots-thumb .shots-inner { transform: scale(1.1); }
+.shots-inner { position: absolute; inset: 0; overflow: clip; transition: transform 0.6s var(--ease-out-cubic); }
+.shots-inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shots-thumb button { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+.shots[data-cursor] .shots-thumb button { cursor: none; }
+.shots-thumb button:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
+
+@media (min-width: 901px) {
+  .intro .shots-list { gap: 4rem; width: 160%; }
+  .shots-thumb { flex-grow: 1; flex-shrink: 0; }
+  .shots[data-live] .shots-thumb[data-sel],
+  .shots[data-live] .shots-thumb:hover,
+  .shots[data-live] .shots-thumb:has(:focus-visible) { --inset: 0%; z-index: 10; }
+  .shots[data-live] .shots-thumb[data-sel] .shots-inner,
+  .shots[data-live] .shots-thumb:hover .shots-inner,
+  .shots[data-live] .shots-thumb:has(:focus-visible) .shots-inner { transform: scale(1); }
+}
+
+/* Phones: the row is a swipeable strip that snaps each thumbnail to the left edge. */
+@media (max-width: 900px) {
+  .shots-list {
+    left: 0;
+    width: 100%;
+    justify-content: flex-start;
+    padding-inline: 4rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4rem;
+    scrollbar-width: none;
+  }
+  .shots-list::-webkit-scrollbar { display: none; }
+  .intro .shots-list { left: calc(50% - 4rem); }
+  .shots:not([data-live]) .shots-list { overflow: hidden; pointer-events: none; }
+  .shots-thumb { flex-shrink: 0; width: 20rem; scroll-snap-align: start; }
+  .shots[data-live] .shots-thumb[data-sel] { --inset: 0%; z-index: 10; }
+  .shots[data-live] .shots-thumb[data-sel] .shots-inner { transform: scale(1); }
+}
+
+/* Labels and arrows along the bottom. */
+.shots-ui {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  width: 100%;
+  padding: 2.5rem;
+  margin-bottom: -0.2em;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+.shots-cat { grid-column: 1 / span 2; }
+.shots-title { grid-column: 3 / span 5; }
+.shots-arrows { grid-column: -2 / span 1; display: flex; align-items: center; justify-content: end; gap: 2rem; }
+.shots-arrows button { opacity: 0; transition: opacity 0.3s; }
+.shots[data-live] .shots-arrows button { opacity: 1; pointer-events: auto; }
+.shots[data-live] .shots-arrows button:hover { opacity: 0.6; }
+.shots-arrows button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  /* Pinned to the visible screen, not the large viewport, so a phone's toolbar never covers it. */
+  .shots-ui {
+    top: 0;
+    bottom: auto;
+    height: 100dvh;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: end;
+    padding: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .shots[data-live] .shots-ui { opacity: 1; }
+  .shots-cat { grid-column: 1 / -1; }
+  .shots-title { grid-column: 1; }
+  .shots-arrows { grid-column: 2; gap: 1.5rem; }
+}
+
+/* The old line rolls up and out while the new one comes in from below. */
+.shots-roll { display: grid; overflow: clip; }
+.shots-roll > span { grid-area: 1 / 1; }
+.shots-roll-in { animation: shots-roll-in 0.6s var(--ease-out-cubic) both; }
+.shots-roll-out { animation: shots-roll-out 0.6s var(--ease-out-cubic) both; }
+@keyframes shots-roll-in { from { transform: translateY(100%); opacity: 0; } }
+@keyframes shots-roll-out { to { transform: translateY(-100%); opacity: 0; } }
+
+/* A label that follows the pointer over the stage (mouse only). */
+.shots-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: -0.5em 0 0 -4px;
+  font-size: 0.875rem;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.shots-cursor i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.shots[data-cursor] .shots-cursor { opacity: 1; }
+@media (hover: none), (max-width: 900px) {
+  .shots-cursor { display: none; }
+}
+
+/* The clip, played large. */
+.shots-dialog { width: min(92vw, 1280px); max-width: none; margin: auto; padding: 0; border: 0; background: transparent; color: #fff; }
+.shots-dialog::backdrop { background: rgb(0 0 0 / 0.88); }
+.shots-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.shots-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; }
+.shots-dialog-bar button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.shots-dialog-bar button:hover { opacity: 0.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shots-roll-in, .shots-roll-out { animation: none; }
+  .shots-roll-out { display: none; }
+}

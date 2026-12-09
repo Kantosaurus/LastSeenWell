@@ -1,0 +1,123 @@
+/* The home hero: Details variation 06 "Mark into window" (details-variations/hero-zacamil-cominvi-pianetti/06).
+   From CoMinVi (variation 02): the loader (mark in an orange square, a widening box, the box cut out of the
+   loader and grown into a rounded window, then past the screen edges) and its full-screen hero.
+   From Colonia Zacamil (variation 01): on scroll, the photo closes into the rounded gap in the title while it cuts
+   through the stills, the letters flicker in from the window outwards (Pianetti), the copy rises out of masks.
+   hero.tsx drives it with GSAP. Without JS, or with reduced motion, there is no loader and the full-screen hero
+   stays as it is. Classes are prefixed hero- because header.css uses .card, .content and .mark unscoped. */
+
+.hero-track, .hero-loader {
+  --strip: 80px;
+  --pad: clamp(24px, 3vw, 40px);
+  --ease-zacamil: cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+/* Loader. Shown before first paint only when JS runs (data-js, set in layout.tsx), motion is allowed and the
+   address has no #section to jump to. The box and wordmark are moved out to <body> while it opens. */
+.hero-loader { position: fixed; z-index: 1000; inset: 0; display: none; place-items: center; background: var(--color-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js]:not(:has(:target)) .hero-loader { display: grid; }
+}
+.hero-lwrap { --h: 2em; display: flex; align-items: center; justify-content: flex-start; width: var(--h); height: var(--h); font-size: clamp(18px, 2.2vw, 32px); border-radius: 0.5rem; overflow: hidden; }
+.hero-linner { display: flex; flex: none; }
+.hero-icon { position: relative; display: grid; place-items: center; flex: none; width: var(--h); height: var(--h); }
+.hero-square { position: absolute; width: 0%; height: 0%; border-radius: 0.5rem; background: var(--color-ember); }
+.hero-mark { position: relative; width: 1.25em; height: 1.25em; color: var(--color-ink); }
+.hero-mark svg { display: block; width: 100%; height: 100%; }
+.hero-ltext { display: flex; align-items: center; flex: none; height: var(--h); padding: 0 0.5em; border-radius: 0.5rem; background: var(--color-ember); color: var(--color-ink); }
+.hero-wordmark { width: auto; height: 0.9em; overflow: hidden; }
+.hero-wordmark svg { width: auto; height: 100%; }
+.hero-outline { position: fixed; z-index: 1003; border: 1px solid var(--color-ember); border-radius: 0.5rem; pointer-events: none; visibility: hidden; opacity: 0; }
+.hero-mask-svg { position: fixed; width: 0; height: 0; }
+
+/* Track and stage: the stage stays put for the scroll that plays the window. Only tall when that can run. */
+.hero-track { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js] .hero-track { height: 200vh; }
+}
+.hero-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.hero-bgw, .hero-bg, .hero-pic { position: absolute; inset: 0; }
+.hero-still { visibility: hidden; }
+
+/* The title in Anton outlines, one path per letter. */
+.hero-svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.hero-svg .hit { pointer-events: all; }
+
+/* The hero's words. */
+.hero-mask { display: block; overflow: clip; padding-bottom: 0.04em; }
+.hero-question { font: italic 400 clamp(1.9rem, 3vw, 2.6rem)/1.1 var(--font-instrument), Georgia, serif; letter-spacing: 0; max-width: 22ch; text-wrap: balance; }
+.hero-premise { font-size: 1.125rem; line-height: 1.55; color: color-mix(in srgb, var(--color-paper) 75%, transparent); max-width: 40ch; }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.875rem; color: color-mix(in srgb, var(--color-paper) 60%, transparent); }
+.hero-facts li:not(:last-child)::after { content: "·"; margin-left: 12px; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Circle button: the label slides right while the circle runs to the other end (width from --width). */
+.hero-circle { position: relative; padding: 0 48px 0 24px; overflow: hidden; }
+.hero-circle span, .hero-circle-w { transition: transform 0.5s var(--ease-zacamil); }
+.hero-circle-w { position: absolute; top: 0; bottom: 0; right: 11px; height: max-content; margin: auto 0; display: block; }
+.hero-circle-dot { position: relative; display: block; width: 25px; height: 25px; border-radius: 50%; background: var(--color-ink); }
+.hero-circle-dot::before { content: ""; position: absolute; top: 50%; left: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--color-ember); transition: transform 0.4s var(--ease-zacamil); }
+@media (hover: hover) and (pointer: fine) {
+  .hero-circle:hover .hero-circle-w, .hero-circle:focus-visible .hero-circle-w { transform: translateX(calc(var(--width, 180px) * -1 + 47px)); }
+  .hero-circle:hover span, .hero-circle:focus-visible span { transform: translateX(24px); }
+  .hero-circle:hover .hero-circle-dot::before, .hero-circle:focus-visible .hero-circle-dot::before { transform: scale3d(1.5, 1.5, 1); }
+}
+
+/* 01's window layout, hidden until the scroll plays it. */
+.hero-intro { position: absolute; inset: var(--strip) 0 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 27px; }
+.hero-titlew { position: relative; width: 100%; }
+.hero-title { --cap: min(7.7vw, 15.5vh); display: flex; align-items: center; gap: clamp(16px, 3vw, 44px); width: 100%; color: var(--color-paper); }
+.hero-title .hero-svg { flex: none; width: auto; height: var(--cap); }
+.hero-title .letter path, .hero-intro .hero-rise { visibility: hidden; }
+.hero-pw { flex: 1 1 0; min-width: 0; height: calc(var(--cap) * 1.05); }
+.hero-powered { position: absolute; bottom: calc(100% + 20px); left: 0; }
+.hero-ctaw { position: absolute; bottom: 27vh; left: 50%; transform: translateX(-50%); }
+.hero-ctaw .hero-ctas { padding: 4px; }
+.hero-desc { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); width: min(440px, 100% - 54px); display: grid; gap: 10px; justify-items: center; text-align: center; }
+.hero-desc .hero-question { font-size: 28px; max-width: none; }
+.hero-desc .hero-premise { font-size: 15px; }
+
+/* 02's full-screen hero, over the photo: headline, copy, stats and cards. */
+.hero-layer { position: absolute; z-index: 2; inset: 0; padding: 0 var(--pad); }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-ink) 0%, color-mix(in srgb, var(--color-ink) 78%, transparent) 38%, color-mix(in srgb, var(--color-ink) 10%, transparent) 72%), linear-gradient(270deg, color-mix(in srgb, var(--color-ink) 88%, transparent) 12%, transparent 44%), linear-gradient(0deg, color-mix(in srgb, var(--color-ink) 70%, transparent), transparent 40%); }
+.hero-content { position: relative; z-index: 1; top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1em; place-items: end stretch; padding-top: calc(var(--strip) / 2); }
+.hero-left { grid-column: 1 / span 8; display: grid; gap: 22px; justify-items: start; }
+.hero-right { grid-column: 9 / span 4; align-self: start; display: grid; gap: 22px; text-shadow: 0 1px 18px var(--color-ink); }
+.hero-left .hero-mask:has(.hero-ctas) { padding: 4px; margin: -4px; }
+.hero-h1 { width: min(100%, 36vw); color: var(--color-paper); filter: drop-shadow(0 2px 24px color-mix(in srgb, var(--color-ink) 60%, transparent)); }
+.hero-stat { display: grid; gap: 2px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--color-paper) 25%, transparent); }
+.hero-stat-label { font-size: 0.875rem; color: var(--color-ember); }
+.hero-stat-value { font: italic 400 clamp(1.4rem, 2vw, 1.9rem)/1.1 var(--font-instrument), Georgia, serif; letter-spacing: 0; }
+.hero-bottom { position: absolute; z-index: 1; right: var(--pad); bottom: var(--pad); display: flex; gap: 1em; }
+.hero-card { display: grid; width: clamp(180px, 15vw, 240px); }
+.hero-card-pic { position: relative; overflow: hidden; border-radius: 4px 4px 0 0; aspect-ratio: 16 / 9; }
+.hero-card-label { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; padding: 8px 10px; border-radius: 0 0 4px 4px; background: #edebe7; color: #0b0b0c; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.hero-card-label svg { flex: none; }
+
+@media (max-width: 991px) {
+  .hero-layer { display: flex; flex-direction: column; justify-content: flex-end; padding: calc(var(--strip) + 16px) var(--pad) var(--pad); }
+  .hero-shade { background: linear-gradient(180deg, color-mix(in srgb, var(--color-ink) 20%, transparent), color-mix(in srgb, var(--color-ink) 88%, transparent) 50%, var(--color-ink)); }
+  .hero-content { top: auto; transform: none; grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .hero-h1 { width: min(100%, 420px); }
+  .hero-left { grid-column: 1; }
+  .hero-right { display: none; }
+  .hero-bottom { position: relative; right: auto; bottom: auto; margin-top: 28px; }
+  .hero-card { flex: 1 1 0; width: auto; min-width: 0; }
+}
+@media (max-width: 767px) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-js] .hero-track { height: 180vh; }
+  }
+  .hero-stage { height: 100svh; }
+  .hero-bottom { display: none; }
+  .hero-left { gap: 16px; }
+  .hero-intro { justify-content: center; gap: 22px; padding: 0 24px 24px; }
+  .hero-titlew { display: contents; } /* the facts become their own row under the title */
+  .hero-title { --cap: min(21vw, 9.5vh); flex-direction: column; gap: 12px; }
+  .hero-title .hero-svg { max-width: 100%; }
+  .hero-pw { flex: none; width: 100%; height: auto; aspect-ratio: 330 / 150; }
+  .hero-powered, .hero-ctaw, .hero-desc { position: static; transform: none; }
+  .hero-powered .hero-facts, .hero-ctaw .hero-ctas { justify-content: center; }
+  .hero-desc .hero-question { font-size: 24px; }
+}
+@media (max-width: 767px) and (max-height: 700px) { .hero-desc .hero-premise { display: none; } }

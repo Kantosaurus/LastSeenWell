@@ -1,0 +1,73 @@
+/* "How it plays" (plays.tsx): Made in UX's pinned stage (a still per beat behind a scrim, the ring with its counter)
+   around Good Fella's header and step list (the turning square) and its screenshot. Variation 01 of
+   details-variations/play-goodfella-madeinux. */
+.plays-pin { position: relative; height: 100vh; overflow: hidden; }
+.plays-inner { position: relative; height: 100%; }
+.plays-bgs { position: absolute; inset: 0; z-index: 0; }
+.plays-bg { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
+.plays-bg:first-child { clip-path: polygon(0% 100%, 100% 100%, 100% 0%, 0% 0%); }
+.plays-bg-in { position: absolute; inset: 0; height: 100vh; }
+.plays-inner::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-ink-2); opacity: 0.76; pointer-events: none; }
+
+.plays-grid {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 80px); align-items: center;
+  height: 100%; max-width: 1400px; margin: 0 auto; padding: 104px 40px 40px;
+}
+.plays-left { display: flex; flex-direction: column; gap: clamp(28px, 4vh, 48px); }
+.plays-head { display: grid; gap: 20px; }
+.plays-h2 { font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.9; }
+.plays-intro { max-width: 36ch; font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+
+/* Good Fella's list: the active row brightens and steps right; the square marks it. */
+.plays-steps { position: relative; }
+.plays-list { display: grid; gap: clamp(20px, 3.4vh, 36px); }
+.plays-sq { position: absolute; z-index: 1; top: 6px; left: 0; width: 12px; height: 12px; background: var(--color-ember); }
+.plays-step {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 16px; align-items: start;
+  width: 100%; padding: 0 0 0 28px; text-align: left; cursor: pointer;
+  opacity: 0.4; transition: opacity 0.8s cubic-bezier(0.76, 0, 0.24, 1), transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.plays-step[data-active] { opacity: 1; transform: translateX(24px); }
+.plays-step:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 6px; }
+.plays-num { padding-top: 3px; font-size: 13px; line-height: 1; }
+.plays-title { display: block; margin-bottom: 8px; }
+.plays-body { display: grid; gap: 8px; max-width: 54ch; font-size: 1.125rem; line-height: 1.35; }
+
+/* The dial: the ring sits behind the screenshot, so only its top and bottom show; counter left, total right. */
+.plays-dial { --d: min(60vh, 34vw); position: relative; display: grid; grid-template-columns: auto auto auto; justify-content: center; align-items: center; column-gap: clamp(16px, 2vw, 28px); }
+.plays-ring { position: absolute; z-index: 0; top: 50%; left: 50%; width: var(--d); height: var(--d); translate: -50% -50%; pointer-events: none; }
+.plays-ring svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.plays-ring circle { fill: none; stroke: color-mix(in srgb, var(--color-paper) 20%, transparent); stroke-width: 1; }
+.plays-ring path { fill: none; stroke: var(--color-ember); stroke-width: 1.5; }
+.plays-tick { position: absolute; top: 50%; left: 50%; width: 1px; height: 14px; margin: -7px 0 0 -0.5px; background: var(--color-paper); opacity: 0.6; }
+.plays-count, .plays-total { position: relative; z-index: 2; font-size: 13px; line-height: 1; }
+.plays-count { display: grid; overflow: hidden; }
+.plays-count span { grid-area: 1 / 1; translate: 0 var(--y, 110%); }
+.plays-frame { position: relative; z-index: 1; width: calc(var(--d) * 1.25); aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: var(--color-ink); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-paper) 10%, transparent); }
+.plays-shot { position: absolute; inset: 0; }
+.plays-shot:not(:first-child) { clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); }
+
+/* Below 1024px the beats share one place: only the active one shows, under the dial. */
+@media (max-width: 1023px) {
+  .plays-pin { height: 100svh; }
+  .plays-grid { grid-template-columns: minmax(0, 1fr); align-content: center; row-gap: 28px; max-width: 640px; padding: 72px 24px 32px; }
+  .plays-left { display: contents; }
+  .plays-head { order: 0; gap: 12px; }
+  .plays-h2 { font-size: 2.5rem; }
+  .plays-intro { font-size: 0.9375rem; }
+  .plays-dial { --d: min(74vw, 30svh); order: 1; grid-template-columns: 1fr 1fr; grid-template-areas: "count total" "frame frame"; row-gap: 12px; margin: 16px 0; }
+  .plays-count { grid-area: count; justify-self: start; }
+  .plays-total { grid-area: total; justify-self: end; }
+  .plays-frame { grid-area: frame; width: 100%; }
+  .plays-ring { top: calc(50% + 12px); }
+  .plays-steps { order: 2; }
+  .plays-list { grid-template-areas: "a"; }
+  .plays-li { grid-area: a; }
+  .plays-step { padding-left: 26px; opacity: 0; visibility: hidden; transition: opacity 0.5s cubic-bezier(0.76, 0, 0.24, 1), visibility 0s 0.5s; }
+  .plays-step[data-active] { opacity: 1; visibility: visible; transform: none; transition: opacity 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.15s; }
+  .plays-title { font-size: 1.25rem; }
+  .plays-body { font-size: 1rem; }
+  .plays-sq { top: 4px; }
+}
+@media (max-width: 767px) { .plays-grid { padding-top: 64px; } }
