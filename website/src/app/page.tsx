@@ -16,8 +16,8 @@ import gVance from "@/assets/g_Ch04_13_choice.jpg";
 import gPhone from "@/assets/g_Ch11_05_phone.jpg";
 import gMirror from "@/assets/g_e05m_mirror.jpg";
 
-/** Where the Linux build archive is hosted (itch.io, Google Drive, ...). Empty = the button says "coming soon". */
-const DOWNLOAD_URL = "";
+/** The Linux build lives in GitHub Releases (Scripts/ue.sh release). Empty = the button says "coming soon". */
+const DOWNLOAD_URL = "https://github.com/Kantosaurus/LastSeenWell/releases/latest";
 
 const wrap = "mx-auto w-full max-w-[1400px] px-6 md:px-10";
 const btn =
@@ -312,16 +312,20 @@ export default function Home() {
               <DownloadButton className="mt-9" />
               <dl className="mt-10 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
                 <div><dt className="text-paper/55">Platform</dt><dd className="mt-1 font-bold">Linux x86-64</dd></div>
-                <div><dt className="text-paper/55">Size installed</dt><dd className="mt-1 font-bold">5.2 GB</dd></div>
+                <div><dt className="text-paper/55">Download</dt><dd className="mt-1 font-bold">4.7 GB, 3 parts</dd></div>
                 <div><dt className="text-paper/55">Tested on</dt><dd className="mt-1 font-bold">RTX 3070 Ti, 32 GB RAM</dd></div>
               </dl>
               <ol className="mt-12 grid gap-4 text-paper/80">
-                <li><span className="mr-3 font-serif text-xl italic text-ember">1</span>Download and unpack the archive.</li>
+                <li><span className="mr-3 font-serif text-xl italic text-ember">1</span>Download all three parts into one folder.</li>
                 <li>
-                  <span className="mr-3 font-serif text-xl italic text-ember">2</span>Open a terminal in the unpacked folder and run{" "}
-                  <code className="rounded-[2px] bg-paper/10 px-1.5 py-0.5 text-[0.92em]">./LastSeenWell.sh</code>
+                  <span className="mr-3 font-serif text-xl italic text-ember">2</span>Open a terminal in that folder and run{" "}
+                  <code className="rounded-[2px] bg-paper/10 px-1.5 py-0.5 text-[0.92em] [overflow-wrap:anywhere]">cat LastSeenWell-Linux.tar.zst.part* | tar --zstd -xf -</code>
                 </li>
-                <li><span className="mr-3 font-serif text-xl italic text-ember">3</span>Needs a GPU with Vulkan drivers.</li>
+                <li>
+                  <span className="mr-3 font-serif text-xl italic text-ember">3</span>Start the game with{" "}
+                  <code className="rounded-[2px] bg-paper/10 px-1.5 py-0.5 text-[0.92em]">./LastSeenWell/LastSeenWell.sh</code>
+                  . It needs a GPU with Vulkan drivers.
+                </li>
               </ol>
             </div>
             <div className="grid content-start gap-14">
