@@ -56,8 +56,11 @@ public:
 	void SaveAt(const FString& Level, const FString& Title) const;
 	bool Load(int32 Slot, FString& OutLevel);
 	void SetSlot(int32 Slot) { ActiveSlot = Slot; }
+	/** An ending was reached: the title rolls the credits before its menu. */
+	bool bCredits = false;
 
 	static constexpr int32 SlotCount = 3;
+	static constexpr int32 NoSlot = -1;  // SetSlot(NoSlot): play on without saving (a level picked from the Chapters page)
 	/** The slot's save, or null when empty. */
 	static const ULSWSave* Peek(int32 Slot);
 	/** The most recently saved slot, or -1. */

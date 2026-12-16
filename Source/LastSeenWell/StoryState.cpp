@@ -79,6 +79,7 @@ void UStoryState::FixBands()
 
 void UStoryState::SaveAt(const FString& Level, const FString& Title) const
 {
+	if (ActiveSlot == NoSlot) { return; }
 	ULSWSave* S = Cast<ULSWSave>(UGameplayStatics::CreateSaveGameObject(ULSWSave::StaticClass()));
 	S->Level = Level;
 	S->Title = Title;

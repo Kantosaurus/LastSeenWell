@@ -100,5 +100,8 @@ private:
 	int32 Via = 0;
 	float StepClock = 0.f;
 	enum class EAuto : uint8 { Walk, Settle, Holding, Wait } AutoState = EAuto::Walk;
+	/** The waypoint's target (none: no marker) and its words. */
+	AActor* NextGoal();
+	FText GoalText;
 	TSet<FString> ShotsTaken;
 };

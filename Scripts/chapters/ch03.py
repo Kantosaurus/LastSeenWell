@@ -10,51 +10,59 @@ from sets import dress
 ch = Chapter("Ch03", "Chapter 3 · Twelve Nineteen", pov="Rhea", ambience="street")
 
 # ---- the ambulance: cab at the east end, the back to the west (real: box 3.6 x 2.1 m, 2 m high, plus the cab) ----
-ch.room("Ambulance", 0, 0, 500, 210, h=210, floor="tile", walls="white", light="cold")
+ch.room("Ambulance", 0, 0, 500, 210, h=210, floor="tile", walls="white", light="cold", place="jcd_ambulance")
 ch.window("Ambulance", "E", 30, 180, time="night", z0=95, z1=200)
-ch.prop("Dash", (440, 0, 0), (500, 210, 90), "dark")
+ch.prop("Dash", (454, 0, 0), (500, 210, 86), "dark")   # the collider, inside the cab model's dash (the model has none)
+ch.prop("CabKit", (380, 0, 0), (500, 210, 210), "dark", shape="/Game/Custom/Models/lsw_cab/")   # tools/blender/cab.py: the moulded dash, wheel, door cards (built 1:1)
+# the road going by: street lamps on both kerbs come at the windscreen and pass over the cab, one every 2 s or so
+for k, (y, ph) in enumerate(((-260, 0.0), (470, 1.1), (-260, 2.0), (470, 3.1))):
+    ch.motion(f"Lamp{k}", "streetlamp", (3200, y, 620), offset=(-3600, 0, 0), period=2.0, gap=2.2, phase=ph)
 ch.prop("Stretcher", (40, 30, 0), (250, 90, 70), "metal")
-ch.prop("IreneStretcher", (55, 40, 70), (205, 80, 90), "fabric")
-ch.prop("Bench", (40, 165, 0), (230, 210, 45), "fabric")
+PATIENT = "/Game/Custom/Models/lsw_patient/@90"   # tools/blender/patient.py: her blanket and pillow, head to the east
+ch.prop("IreneStretcher", (45, 30, 70), (245, 90, 102), "fabric", shape=PATIENT)
+ch.person("IreneCarried", (61, 60, 70), yaw=0, pose="lie")   # her heels 84 cm short of the blanket's middle, head on the pillow
+ch.prop("Bench", (40, 165, 0), (170, 210, 45), "fabric")
 ch.thing("Phone", (449, 48, 92), "Open the thread", size=(8, 15, 1), mat="dark")
 ch.thing("Draft", (449, 50, 93), "Hold backspace", size=(8, 15, 1), mat="screen", hold=3.0, hidden=True)
-ch.thing("Chest", (150, 84, 88), "Keep compressions going", size=(20, 6, 6), mat="fabric", hold=12.0, hidden=True)
+ch.thing("Chest", (185, 60, 93), "Keep compressions going", size=(20, 20, 6), shape="", hold=12.0, hidden=True)   # her sternum on the patient model
 ch.thing("Stand", (130, 163, 25), "Stand up", size=(60, 4, 30), mat="white", hidden=True)
 ch.thing("Tablet", (449, 105, 92), "Write the PRF", size=(25, 18, 2), mat="screen", hidden=True)
 ch.person("MayaBack", (70, 128), yaw=0, body="quinn")
-ch.person("ClaireBack", (275, 150), yaw=200, hidden=True, body="quinn")
-ch.person("Priya", (235, 128), yaw=180, hidden=True, body="quinn")
+ch.person("ClaireBack", (205, 185), yaw=250, hidden=True, body="quinn")   # by the bench: at (275, 150) she was 46 cm from BackCam
+ch.person("Priya", (255, 105), yaw=200, hidden=True, body="quinn")       # at the head end, off the middle of BackCam
 ch.person("MayaCab", (410, 165), yaw=0, hidden=True, body="quinn")
 ch.point("Back", (150, 128), yaw=-90)
 ch.point("Cab", (400, 50), yaw=0)
 ch.camera("Glass", (437, 60, 140), look_at=(343, 89, 150))
 ch.camera("BackCam", (300, 195, 185), look_at=(121, 73, 80))
 ch.camera("FloorCam", (300, 32, 120), look_at=(121, 137, 60))
-ch.camera("CabCam", (471, 105, 150), look_at=(404, 105, 120))
+ch.camera("CabCam", (484, 8, 158), look_at=(405, 120, 125))   # from the dash corner, behind the A-pillar trim (x 488-500: inside it the trim filled half the frame)
 
 # ---- Irene Doyle's maisonette kitchen: the stairs up, the stair light on ----
-ch.room("DoyleKitchen", 0, 400, 600, 900, light="dim")
+ch.room("DoyleKitchen", 0, 400, 600, 900, light="dim", place="doyle_kitchen")
+ch.window("DoyleKitchen", "E", 620, 820, time="night")        # the corridor lights of the block opposite
 ch.prop("Counter", (0, 820, 0), (420, 900, 90), "wood")
 ch.prop("Stairs", (480, 700, 0), (600, 900, 140), "wood")
-ch.prop("IreneFloor", (200, 560, 0), (380, 630, 20), "fabric")
-ch.lamp((540, 760, 240), kelvin=2700, intensity=6.0, radius=400)
-ch.thing("Irene", (290, 553, 20), "Assess her", size=(30, 6, 10), mat="skin")
+ch.prop("IreneFloor", (177, 560, 0), (373, 630, 31), "fabric", shape=PATIENT)
+ch.person("IreneDown", (191, 595, 0), yaw=0, pose="lie")
+ch.lamp((540, 760, 240), kelvin=3000, intensity=6.0, radius=400)
+ch.thing("Irene", (320, 595, 20), "Assess her", size=(30, 30, 10), shape="")   # nothing drawn: the prompt over her chest
 ch.person("MayaKneel", (400, 595), yaw=180, body="quinn")
 ch.person("Claire", (520, 650), yaw=220, body="quinn")
 ch.point("KitchenDoor", (300, 450), yaw=90)
 ch.camera("StairLight", (200, 470, 165), look_at=(520, 680, 110))
 ch.camera("KitchenCam", (80, 470, 170), look_at=(360, 600, 60))
 
-# ---- home, 07:40 ----
-ch.room("RheaKitchen", 900, 0, 1400, 450, light="day")
+# ---- home, 07:40 ----  (20 m south, out of the ambulance windshield's view of the estate)
+ch.room("RheaKitchen", 900, -2000, 1400, -1550, light="day", place="rhea_kitchen")
 ch.window("RheaKitchen", "N", 1000, 1200, time="day")
-ch.prop("Table", (1000, 150, 0), (1150, 300, 74), "wood")
-ch.prop("KitchenCounter", (1300, 0, 0), (1400, 450, 90), "white")
-ch.prop("MayaMug", (1115, 215, 74), (1127, 227, 86), "white")
-ch.thing("BlueMug", (1145, 225, 80), "Pour it away", size=(9, 9, 11), mat="blue")
-ch.person("MayaHome", (1050, 400), yaw=90, body="quinn")
-ch.point("Home", (1260, 225), yaw=180)
-ch.camera("Mugs", (1260, 80, 160), look_at=(1140, 225, 80))
+ch.prop("Table", (1000, -1850, 0), (1150, -1700, 74), "wood")
+ch.prop("KitchenCounter", (1300, -2000, 0), (1400, -1550, 90), "white")
+ch.prop("MayaMug", (1115, -1785, 74), (1127, -1773, 86), "white")
+ch.thing("BlueMug", (1145, -1775, 80), "Pour it away", size=(9, 9, 11), mat="blue")
+ch.person("MayaHome", (1050, -1600), yaw=90, body="quinn")
+ch.point("Home", (1260, -1775), yaw=180)
+ch.camera("Mugs", (1260, -1920, 160), look_at=(1140, -1775, 80))
 
 ch.player((400, 50), yaw=0)
 
@@ -63,7 +71,7 @@ ch.examine("Blankets", (200, 188, 45), "Blankets folded into squares, corners ma
            verb="Look at the blankets", size=(30, 25, 8), mat="fabric")
 ch.examine("Recycling", (180, 425, 0), "The recycling, tied and waiting by the door. Thursday this week.",
            verb="Look at the bag", size=(35, 30, 45), mat="white")
-ch.examine("OldPhone", (1305, 360, 70), "Mum's old phone, in the drawer on charge. Like every night.",
+ch.examine("OldPhone", (1305, -1640, 70), "Mum's old phone, in the drawer on charge. Like every night.",
            verb="Look in the drawer", size=(10, 16, 2), mat="dark")
 dress(ch, "Ambulance", "ambulance", stretcher=False)
 dress(ch, "DoyleKitchen", "hdb_kitchen")
@@ -71,7 +79,7 @@ dress(ch, "RheaKitchen", "hdb_kitchen", entry="W")
 
 # 1. The draft (Day 2, 22:00)
 ch.card("Day 2 · 22:00")
-ch.use("Phone", hide=["IreneStretcher"])
+ch.use("Phone", hide=["IreneStretcher", "IreneCarried"])
 ch.phone("Mum · 21:52", [line("Mum", "face feels funny… don't fuss… finish your shift, love, I'll"),
                          line("me", "on a job, ring you after x")])
 ch.phone("Mum · 21:52", [line("me", "I saw it at")], typed=True, camera="Glass")
@@ -94,7 +102,7 @@ ch.choice("", [opt("Patient first", effects=[metric("FMS", 5), fact("state.Doyle
 
 # 3. The back of the ambulance (23:44): Maya's trigger, hazard marker, timed; a timeout is Calibrate
 ch.card("Day 2 · 23:44")
-ch.teleport("Back", show=["ClaireBack", "IreneStretcher"])
+ch.teleport("Back", show=["ClaireBack", "IreneStretcher", "IreneCarried"])
 ch.choice("[work notes, 2038] Stroke: ask when last seen well. Never when found.",
           [opt("Keep", effects=[metric("RS_Maya", 10), metric("FMS", -10),
                                 fact("state.Fragment.MayaWorkNotes2038", "Kept")]),
@@ -142,7 +150,7 @@ ch.lines([line("MAYA", "I did.", requires=[when("scene.Ch03.Phone", "DontComeBac
 ch.use("Stand", show=["Stand"])
 
 # 6. The cab (00:40): the phone still face down on the dash
-ch.teleport("Cab", show=["MayaCab"], hide=["IreneStretcher", "ClaireBack"])
+ch.teleport("Cab", show=["MayaCab"], hide=["IreneStretcher", "IreneCarried", "ClaireBack"])
 ch.lines([line("MAYA", "Did I do it right, love?"),
           line("RHEA", "You did fine."),
           line("MAYA", "When it was me."),

@@ -8,6 +8,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Interactable.h"
 #include "Kismet/GameplayStatics.h"
+#include "LSWClip.h"
 #include "LSWSound.h"
 #include "StoryState.h"
 #include "UnrealClient.h"
@@ -236,6 +237,8 @@ void AChapterDirector::Shot(const FString& Name)
 {
 	if (!bAutoPlay || ShotsTaken.Contains(Name)) { return; }
 	ShotsTaken.Add(Name);
+	LSWClip::Shot(Name);
+	if (FParse::Param(FCommandLine::Get(), TEXT("NoShots"))) { return; }  // a recorded run: no screenshot hitches, no stolen clip frame
 	FScreenshotRequest::RequestScreenshot(Name, true, false);
 }
 

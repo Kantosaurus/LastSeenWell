@@ -8,11 +8,12 @@ from sets import dress
 ch = Chapter("Ch12", "Chapter 12 · The Fifteenth Night", pov="Julian", ambience="office")
 
 # ---- the Floor (booth, pantry counter, stairwell door) and the key room ----
-ch.room("Floor", 0, 0, 1200, 600, floor="carpet", light="dim")
-ch.room("KeyRoom", 1200, 100, 1700, 500, floor="concrete", walls="white", light="cold")
+ch.room("Floor", 0, 0, 1200, 600, floor="carpet", light="dim", place="aegis_floor")
+ch.room("KeyRoom", 1200, 100, 1700, 500, floor="concrete", walls="white", light="cold", place="aegis_keyroom")
 ch.opening("Floor", "E", 300, 420)
 ch.opening("KeyRoom", "W", 300, 420)
 ch.opening("Floor", "S", 980, 1100)                       # the stairwell
+ch.window("Floor", "N", 680, 1160, time="night", z0=100, z1=260)   # the city at 23:30 behind Vance
 ch.prop("BoothDesk", (60, 240, 0), (150, 360, 74), "wood")
 ch.prop("BoothScreen", (70, 270, 74), (80, 330, 112), "screen")
 ch.prop("Counter", (480, 500, 0), (640, 590, 92), "white")
@@ -22,21 +23,27 @@ ch.person("Faizal", (1040, 100), yaw=90, hidden=True)
 ch.thing("Rig", (120, 300, 80), "Take out Wren's rig", size=(30, 20, 14), mat="fabric")
 ch.thing("Badge", (560, 520, 93), "Take Vance's badge", size=(6, 9, 1), mat="blue")
 ch.thing("Reader", (1190, 450, 120), "Swipe Vance's badge", size=(4, 8, 12), mat="screen", hidden=True)
-ch.thing("KeyDoor", (1190, 360, 100), "Force the door", size=(4, 8, 8), mat="metal", hold=1.0, hidden=True)
+ch.thing("KeyDoor", (1198, 437, 105), "Force the door", size=(3, 10, 16), mat="metal", hold=1.0, hidden=True)   # the lock plate on the wall by the doorway (at 1190, 360 a handle hung in the empty doorway)
 ch.thing("KeyServer", (1590, 360, 100), "Plug the rig into the maintenance port", size=(10, 30, 10), mat="metal")
 ch.point("Booth", (230, 300), yaw=180)
 ch.point("KeyRoomIn", (1300, 360), yaw=0)
 ch.camera("PantryCam", (420, 300, 170), look_at=(620, 500, 130))
 ch.camera("FaizalCam", (850, 320, 170), look_at=(1040, 100, 130))
 ch.camera("ServerCam", (1330, 200, 170), look_at=(1620, 360, 120))
+# "dim" left both faces black against the window: the one bank of lights left on over the pantry, and the corridor's
+ch.lamp((640, 390, 250), kelvin=4300, intensity=2.5, radius=320, name="LateBank")
+ch.lamp((990, 170, 240), kelvin=4000, intensity=2.0, radius=260, name="CorridorSpill")
 
 # ---- Leo's kitchen, 04:02 (an HDB kitchen, 3.4 x 4 m) ----
-ch.room("Kitchen", 0, 1200, 340, 1600, floor="tile", light="dim")
+ch.room("Kitchen", 0, 1200, 340, 1600, floor="tile", light="dim", place="leo_kitchen")
+ch.window("Kitchen", "N", 110, 310, time="night")              # the block opposite, a few windows still lit
 ch.opening("Kitchen", "E", 1480, 1570)
+ch.room("KitchenHall", 340, 1400, 640, 1640, light="dim", place="leo_living")   # the dark hall Leo comes from: the doorway opened onto the street
+ch.opening("KitchenHall", "W", 1480, 1570)
 ch.prop("Table", (120, 1340, 0), (260, 1440, 74), "wood")
 ch.prop("Fridge", (20, 1500, 0), (90, 1590, 180), "white")
 # the tear-off calendar: it does not move
-ch.examine("Calendar", (220, 1594, 140), "The tear-off calendar. Today's page is still on.", size=(40, 8, 32))
+ch.examine("Calendar", (336, 1400, 140), "The tear-off calendar. Today's page is still on.", size=(8, 40, 32))   # on the wall: at y 1530 it hung in the doorway, and before that in the window
 ch.person("Leo", (300, 1530), yaw=200, hidden=True)               # in the doorway, in the jumper he sleeps in
 ch.thing("Laptop", (190, 1390, 76), "Open the shipment request", size=(34, 24, 2), mat="screen")
 ch.point("KitchenSpot", (190, 1260), yaw=90)
@@ -53,6 +60,9 @@ ch.lamp((170, 1400, 245), kelvin=2700, intensity=3.0, radius=350, name="KitchenL
 ch.switch("KitchenSwitch", (336, 1455, 130), ["KitchenLight"])
 dress(ch, "Floor", "office_floor")
 dress(ch, "KeyRoom", "key_room")
+# the pantry corner's wall (bare grey over the counter while you take the badge): wall cabinets and the floor's noticeboard
+ch.prop("PantryCabinets", (480, 565, 150), (640, 600, 220), "white", shape="/Game/Custom/Models/lsw_wall_unit2/@180!#Body=cabinet")
+ch.prop("PantryBoard", (330, 597, 105), (450, 600, 185), "white", shape="/Game/Custom/Models/lsw_noticeboard/@180!")
 dress(ch, "Kitchen", "hdb_kitchen")
 
 # ---- Day 15, 23:30: The Badge (Vance's keystone, watched) ----

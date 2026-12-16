@@ -4,6 +4,7 @@
 #include "Engine/Texture.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
+#include "Misc/App.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 
@@ -65,8 +66,11 @@ void SPhone::Construct(const FArguments& InArgs)
 	RegisterActiveTimer(0.f, FWidgetActiveTimerDelegate::CreateSP(this, &SPhone::Advance));
 }
 
-EActiveTimerReturnType SPhone::Advance(double, float Dt)
+EActiveTimerReturnType SPhone::Advance(double, float SlateDt)
 {
+	// Slate's clock is real time; on a fixed game clock (-benchmark -fps=30, the trailer capture) a saved frame takes far
+	// longer than its 1/30 s, and the phone raced ahead of the scene (the slump skipped). Keep it on the game's step then.
+	const float Dt = FApp::UseFixedTimeStep() ? float(FApp::GetDeltaTime()) : SlateDt;
 	Time += Dt;
 	StageTime += Dt;
 	FlashAge += Dt;

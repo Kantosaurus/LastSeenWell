@@ -8,7 +8,7 @@ ch = Chapter("Ch02", "Chapter 2 · The Booking", pov="Julian", ambience="street"
 ch.sky("night")
 
 # The Front: Aegis's reception, where Leo books the Farewell Session.
-ch.room("Front", 0, 0, 1600, 700, floor="tile", walls="white", light="cold")
+ch.room("Front", 0, 0, 1600, 700, floor="tile", walls="white", light="cold", place="aegis_front")
 ch.prop("Desk", (300, 450, 0), (600, 520, 105), "white")
 ch.prop("Seats", (100, 150, 0), (300, 200, 45), "fabric")
 ch.person("Receptionist", (450, 560), yaw=-90, body="quinn")
@@ -17,7 +17,8 @@ ch.thing("Screen", (450, 470, 115), "Look at the booking", size=(40, 4, 22), mat
 ch.camera("DeskCam", (250, 260, 165), look_at=(450, 540, 150))
 
 # Leo's kitchen: the fridge.
-ch.room("Kitchen", 0, 1000, 500, 1350, floor="tile", light="warm")
+ch.room("Kitchen", 0, 1000, 500, 1350, floor="tile", light="warm", place="leo_kitchen")
+ch.window("Kitchen", "E", 1100, 1300, time="night", open=True)   # the estate at night behind Leo (the Path set lies 23 m out: open anyway)
 ch.prop("Fridge", (20, 1240, 0), (90, 1330, 185), "white")
 ch.prop("Table", (180, 1030, 0), (380, 1130, 74), "wood")
 ch.prop("FruitBowl", (300, 1060, 74), (340, 1100, 92), "white", shape="cylinder")
@@ -27,20 +28,20 @@ ch.point("Home", (300, 1285), yaw=180)
 ch.camera("KitchenCam", (60, 1150, 165), look_at=(300, 1200, 150))
 
 # The void deck under the block: the estate's metal burner, neighbours feeding it paper money.
-ch.ground("VoidDeck", 1800, 0, 2800, 1000, mat="concrete")   # the Block slab over it is laid after the dressing
+ch.ground("VoidDeck", 1800, 0, 2800, 1000, mat="concrete", place="leo_voiddeck")   # the Block slab over it is laid after the dressing
 ch.prop("Pillar1", (2580, 40, 0), (2630, 90, 330), "concrete")
 ch.prop("Pillar2", (2580, 510, 0), (2630, 560, 330), "concrete")
-ch.prop("Burner", (2400, 430, 0), (2480, 510, 110), "metal", shape="cylinder")
+ch.prop("Burner", (2396, 426, 0), (2484, 514, 110), "metal", shape="/Game/Custom/Models/lsw_burner/")   # tools/blender/burner.py, 1:1
 ch.lamp((2400, 300, 310), kelvin=2200, intensity=6.0, radius=700)
 ch.person("LeoDeck", (2330, 440), yaw=10)
-ch.person("Neighbour1", (2370, 560), yaw=-60, body="quinn")
-ch.person("Neighbour2", (2510, 560), yaw=-120)
+ch.person("MrsTan", (2510, 560), yaw=-120, body="quinn", pose="hold")   # in DeckCam's view: her lines find her by name
+ch.person("Neighbour2", (2540, 680), yaw=-135)   # off the void deck walker's loop (it passed 28 cm from 2590, 660)
 ch.thing("Bench", (2250, 330, 23), "Sit with Leo", size=(120, 40, 46), mat="wood")
 ch.point("Deck", (2050, 330), yaw=0)
 ch.camera("DeckCam", (2150, 150, 165), look_at=(2380, 440, 140))
 
 # The estate path, at night.
-ch.ground("Path", 2800, 200, 7000, 1250, mat="asphalt")    # footpath along the estate road (road edge north)
+ch.ground("Path", 2800, 200, 7000, 1250, mat="asphalt", place="leo_path")    # footpath along the estate road (road edge north)
 for x in (3800, 5200, 6900):
     ch.lamp((x, 430, 400), kelvin=2000, intensity=5.0, radius=700)
 ch.thing("Lamp1", (3800, 410, 90), "Run", size=(15, 15, 180), mat="metal")
@@ -57,8 +58,8 @@ ch.examine("FormUnderBowl", (285, 1080, 75), "The form's still under the fruit b
            verb="Look at the form", size=(21, 30, 1))
 ch.examine("JossPaper", (2520, 460, 0), "Gold paper folded into ingots, a whole evening's folding, waiting its turn.",
            size=(35, 25, 20), mat="gold")
-ch.lamp((2440, 470, 120), kelvin=1900, intensity=2.0, radius=300, name="BurnerGlow")
-ch.motion("BurnerFlicker", "flicker", (2440, 470, 115), light="BurnerGlow", rate=12)
+ch.lamp((2440, 470, 90), kelvin=1900, intensity=2.0, radius=300, name="BurnerGlow")   # in the gap under the hood
+ch.motion("BurnerFlicker", "flicker", (2440, 470, 90), light="BurnerGlow", rate=12, sound="amb_fire")
 dress(ch, "Front", "front_counter")
 dress(ch, "Kitchen", "hdb_kitchen", entry="W")
 dress(ch, "VoidDeck", "void_deck")

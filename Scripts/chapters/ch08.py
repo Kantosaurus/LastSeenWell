@@ -8,32 +8,34 @@ from sets import dress
 ch = Chapter("Ch08", "Chapter 8 · Sunday", pov="Vance", ambience="office")
 
 # Vance's office.
-ch.room("Office", 0, 0, 500, 400, floor="carpet", walls="white", light="cold")
+ch.room("Office", 0, 0, 500, 400, floor="carpet", walls="white", light="cold", place="aegis_office")
 ch.prop("Desk", (150, 300, 0), (350, 380, 74), "wood")
 ch.thing("Terminal", (250, 305, 95), "Open the DOYLE file", size=(50, 4, 35), mat="screen")
 
 # St Anne's: the lobby with the kiosk and the clerk, Agnes by the piano.
-ch.room("StAnnes", 0, 800, 900, 1200, floor="floor", light="warm")
+ch.room("StAnnes", 0, 800, 900, 1200, floor="floor", light="warm", place="st_annes")
 ch.window("StAnnes", "N", 450, 750, time="day")
 ch.prop("ClerkDesk", (250, 1080, 0), (370, 1140, 100), "wood")
 ch.prop("Piano", (750, 1120, 0), (880, 1190, 110), "dark")
 ch.thing("Kiosk", (120, 1080, 90), "Read the kiosk", size=(50, 30, 180), mat="screen")
 ch.thing("Chair", (640, 1000, 23), "Sit with her", size=(45, 45, 45), mat="fabric")
 ch.person("Clerk", (310, 1165), yaw=270)
-ch.person("Agnes", (720, 1000), yaw=180, body="quinn")
+ch.person("Agnes", (720, 1000), yaw=180, body="quinn", pose="hold")
 ch.point("LobbyIn", (200, 850), yaw=90)
 ch.camera("AgnesCam", (520, 900, 160), look_at=(720, 1000, 150))
 ch.camera("Lobby", (380, 850, 170), look_at=(200, 1100, 140))
 
 # The meeting room: four slides.
-ch.room("Meeting", 1200, 0, 1800, 500, floor="carpet", walls="white", light="cold")
+ch.room("Meeting", 1000, 0, 1800, 500, floor="carpet", walls="white", light="cold", place="aegis_meeting")
 ch.prop("MeetingTable", (1350, 150, 0), (1650, 300, 74), "wood")
+for k, (x, y0) in enumerate([(1403, 85), (1500, 85), (1597, 85), (1403, 310), (1597, 310)]):   # Kessler stands in the gap
+    ch.prop(f"MeetChair{k}", (x - 23, y0, 0), (x + 23, y0 + 55, 84), "dark")
 ch.prop("Screen", (1788, 150, 100), (1798, 350, 220), "screen")
 ch.thing("Clicker", (1362, 225, 76), "Click past it", size=(6, 12, 3), mat="dark")
 ch.person("Kessler", (1500, 340), yaw=270, body="quinn")
-ch.point("MeetingIn", (1250, 225), yaw=0)
+ch.point("MeetingIn", (1120, 225), yaw=0)   # room to stand back: the camera kept hitting the wall
 ch.camera("Slides", (1330, 225, 160), look_at=(1795, 250, 160))
-ch.camera("Table", (1720, 440, 170), look_at=(1500, 330, 150))
+ch.camera("Table", (1710, 60, 165), look_at=(1405, 285, 140))   # from the south-east corner both face it (from the north-east Vance spoke from behind Kessler's head)
 
 ch.player((250, 100), yaw=90)
 
@@ -44,7 +46,7 @@ ch.motion("Mynas", "bird", (450, 1350, 260))
 # St Anne's already has its piano: a line 1.7 m off the south wall keeps the lounge dresser's piano out
 # (its 1.16 m footprint plus margin reaches it; the sofa and photo board do not).
 ch.reserve((0, 970, 0), (900, 975, 1))
-dress(ch, "Office", "meeting", seed=1)
+dress(ch, "Office", "bare")  # Vance's own office: places.aegis_office, not a booked meeting room
 dress(ch, "StAnnes", "care_lounge")
 dress(ch, "Meeting", "meeting")
 

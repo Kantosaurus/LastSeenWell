@@ -8,7 +8,7 @@ from sets import dress
 ch = Chapter("Ch10b", "Chapter 10 · The Row", pov="Vance", ambience="office")
 
 # Vance's lab. Door on the west wall, its lamp beside it (green: no alert locked his terminal these days).
-ch.room("Lab", 0, 0, 800, 600, h=300, floor="concrete", walls="white", light="cold")
+ch.room("Lab", 0, 0, 800, 600, h=300, floor="concrete", walls="white", light="cold", place="aegis_lab")
 ch.opening("Lab", "W", 250, 350)
 ch.prop("DoorLamp", (2, 360, 200), (8, 380, 220), "green")
 ch.prop("Desk", (300, 450, 0), (580, 540, 75), "wood")
@@ -35,7 +35,7 @@ ch.examine("CaseStudy", (320, 515, 75), "Kessler's case study, M-0419, printed o
            size=(21, 30, 1))
 ch.examine("StickyNote", (440, 517, 98), "A sticky note on the monitor: SUN · ST ANNE'S. As if he'd forget.",
            size=(8, 1, 8), mat="yellow")
-dress(ch, "Lab", "lab")
+dress(ch, "Lab", "lab", margin=20)   # 60 cm off the cameras kept every bench out: it read as an office
 
 # Day 12: row 27 again (fixed move, CD +5). The player now knows that Vance knows.
 ch.card("Day 12 · 19:40")

@@ -16,26 +16,30 @@ def lean(n, v):
 
 ch = Chapter("Ch13", "Chapter 13 · The Door", pov="Rhea", ambience="kitchen")
 
-ch.room("Kitchen", 0, 0, 500, 420, floor="tile", light="warm")
-ch.room("Hall", 500, 0, 950, 420, light="dim")             # the living room: an HDB front door opens straight into it
-ch.room("Corridor", 950, -480, 1130, 920, floor="concrete", walls="white", light="cold")   # the common corridor
+ch.room("Kitchen", 0, 0, 500, 420, floor="tile", light="warm", place="rhea_kitchen")
+ch.room("Hall", 500, 0, 950, 420, light="dim", place="rhea_living")             # the living room: an HDB front door opens straight into it
+ch.room("Corridor", 950, -480, 1130, 920, floor="concrete", walls="white", light="cold", place="rhea_corridor")   # the common corridor
 ch.opening("Kitchen", "E", 170, 270)
 ch.opening("Hall", "W", 170, 270)
 ch.opening("Hall", "E", 180, 260)                          # the front door
 ch.opening("Corridor", "W", 180, 260)
-ch.window("Kitchen", "S", 150, 330, time="night")          # the black window over the sink
+ch.window("Kitchen", "S", 150, 330, time="day")            # 07:40: morning over the sink (the black window is the 22:00 drafts)
+# the corridor's parapet side is open air between piers (it was a solid wall, lit white behind Vance); a pier stands right
+# behind his head (DoorCam's line meets the parapet at y 190): open sky there shone through his hair and beard, white
+for a, b in ((-440, -60), (0, 160), (220, 380), (440, 860)):
+    ch.window("Corridor", "E", a, b, time="day", z0=100, z1=235, open=True)
 ch.prop("Counter", (40, 10, 0), (400, 70, 92), "white")
 ch.prop("MugOne", (180, 30, 92), (190, 40, 104), "white", shape="cylinder")
 ch.prop("Table", (120, 250, 0), (280, 350, 74), "wood")
 ch.person("Maya", (220, 110), yaw=90, body="quinn")
 ch.person("VanceDoor", (1040, 220), yaw=180, hidden=True)
 ch.person("Vance", (200, 385), yaw=-90, hidden=True)
-ch.thing("FrontDoor", (940, 220, 110), "Answer the door", size=(4, 10, 10), mat="metal")
+ch.door("FrontDoor", (950, 180), width=80, yaw=90, verb="Answer the door")   # a real leaf: the knob hung in an empty doorway
 ch.thing("Folder", (180, 290, 76), "Read the line he has underlined", size=(22, 30, 2), mat="paper", hidden=True)
 ch.thing("Mug", (250, 320, 76), "Wash the mug he drank from", size=(9, 9, 11), mat="white", shape="cylinder", hidden=True)
 ch.thing("AegisCard", (230, 335, 75), "Aegis card", size=(9, 5, 1), mat="white", hidden=True, enabled=False)
 ch.point("KitchenSpot", (340, 200), yaw=160)
-ch.camera("DoorCam", (800, 220, 165), look_at=(1040, 220, 150))
+ch.camera("DoorCam", (830, 290, 168), look_at=(1040, 215, 158))   # over her shoulder, not through her head
 ch.camera("KitchenCam", (440, 160, 170), look_at=(200, 330, 120))
 ch.camera("MayaCam", (330, 300, 160), look_at=(220, 60, 140))
 ch.player((330, 220), yaw=0)

@@ -185,7 +185,7 @@ second.set_editor_property("hide_on_use", [tea])
 second.set_editor_property("use_sound", unreal.load_asset("/Game/Audio/sfx_pour"))
 # One: nothing there; her hand reaches for the usual place
 empty = interactable("EmptyPlace", K, (290, 400, 92), "Reach for your mug", fact="scene.Kitchen0740.ReachedForMug", prompt=(0, 0, 20))
-maya = place(spawn_cast(actors, "Mum", "Maya", unreal.Vector(170, 410, 0), unreal.Rotator(yaw=-60.0), IDLE), "Maya", K)  # her Echo: Maya's own MetaHuman
+maya = place(spawn_cast(actors, "Mum", "Maya", unreal.Vector(165, 335, 0), unreal.Rotator(yaw=-40.0), IDLE), "Maya", K)  # her Echo: Maya's own MetaHuman, in front of the worktop (at y 410 she stood in it)
 rhea = player("Rhea", (480, 80, 92), 120.0)
 ambience("amb_kitchen", (300, 225, 150))
 d = actors.spawn_actor_from_class(unreal.KitchenDirector, unreal.Vector(300, 225, 200), unreal.Rotator())

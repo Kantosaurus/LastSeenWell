@@ -10,6 +10,7 @@
 #include "Engine/TextureRenderTarget2D.h"
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
+#include "LSWClip.h"
 #include "LSWSound.h"
 #include "StoryState.h"
 #include "LevelSequence.h"
@@ -230,6 +231,8 @@ void APrologueDirector::Shot(const FString& Name)
 {
 	if (ShotsTaken.Contains(Name)) { return; }
 	ShotsTaken.Add(Name);
+	LSWClip::Shot(Name);
+	if (FParse::Param(FCommandLine::Get(), TEXT("NoShots"))) { return; }  // a recorded run: no screenshot hitches, no stolen clip frame
 	FScreenshotRequest::RequestScreenshot(Name, true, false);
 }
 

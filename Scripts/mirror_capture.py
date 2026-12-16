@@ -11,7 +11,7 @@ import unreal
 LEVEL = "/Game/Maps/Prologue"
 DIR = "/Game/Prologue"
 MIRROR_X = 236.5        # the glass's front face
-RT_SIZE = (1280, 720)   # ShotCamera is 16:9
+RT_SIZE = (1920, 1080)   # ShotCamera is 16:9; at 1280 x 720 the mirror was upscaled 1.5x at 1080p and her face read smeared
 
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 eal = unreal.EditorAssetLibrary

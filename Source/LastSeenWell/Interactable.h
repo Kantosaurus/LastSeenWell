@@ -95,6 +95,10 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Interactable|On Use")
 	TObjectPtr<class USoundBase> UseSound;
 
+	/** Nothing to hear (listening, walking on, keeping still): not even the soft touch. */
+	UPROPERTY(EditAnywhere, Category = "Interactable|On Use")
+	bool bSilent = false;
+
 	bool IsUsable() const { return bEnabled && (bRepeatable || !bUsed); }
 	bool WasUsed() const { return bUsed; }
 	FVector GetPromptLocation() const { return GetActorLocation() + PromptOffset; }
@@ -108,6 +112,12 @@ public:
 	FOnInteractableUsed OnUsed;
 
 	virtual void Tick(float DeltaSeconds) override;
+
+	/** Hides or shows what is attached too: a model in parts rides on its Interactable (chapter_kit). */
+	virtual void SetActorHiddenInGame(bool bNewHidden) override;
+
+protected:
+	virtual void BeginPlay() override;
 
 private:
 	bool bUsed = false;

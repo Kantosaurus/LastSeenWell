@@ -23,6 +23,9 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = "Cat") TObjectPtr<UStaticMeshComponent> EarL;
 	UPROPERTY(VisibleAnywhere, Category = "Cat") TObjectPtr<UStaticMeshComponent> EarR;
 	UPROPERTY(VisibleAnywhere, Category = "Cat") TObjectPtr<UStaticMeshComponent> Tail;
+	/** The modelled cat (tools/blender/homegoods.py lsw_cat), placed by Scripts/model_handbuilt.py; with a mesh, the
+	 *  shape-built parts above are hidden and this moves in their place. */
+	UPROPERTY(VisibleAnywhere, Category = "Cat") TObjectPtr<UStaticMeshComponent> Model;
 
 	/** Where it waits to be fed (in front of the bowl, facing it). */
 	UPROPERTY(EditAnywhere, Category = "Cat") FVector BowlSpot = FVector::ZeroVector;
@@ -37,6 +40,7 @@ public:
 
 	void Feed() { State = EState::Eat; StateTime = 0.f; }
 
+	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
 private:
@@ -44,4 +48,6 @@ private:
 	void Face(const FVector& Target, float DeltaSeconds, float Rate);
 	EState State = EState::Idle;
 	float StateTime = 0.f;
+	FVector ModelAt = FVector::ZeroVector;
+	FRotator ModelTurn = FRotator::ZeroRotator;
 };

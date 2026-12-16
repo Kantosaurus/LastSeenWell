@@ -3,6 +3,7 @@
 #include "Camera/CameraActor.h"
 #include "ChapterUI.h"
 #include "Kismet/GameplayStatics.h"
+#include "LSWClip.h"
 #include "LSWSound.h"
 #include "StoryState.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -211,6 +212,7 @@ ANightDeskDirector::ANightDeskDirector()
 void ANightDeskDirector::BeginPlay()
 {
 	Super::BeginPlay();
+	People.Gather(GetWorld(), Player);
 	bAutoPlay = FParse::Param(FCommandLine::Get(), TEXT("PrologueAutoPlay"));
 	for (AActor* A : HiddenUntilPantry) { if (A) { A->SetActorHiddenInGame(true); } }
 	if (Booth) { Booth->OnUsed.AddUObject(this, &ANightDeskDirector::OnBoothUsed); }
@@ -240,6 +242,8 @@ void ANightDeskDirector::Shot(const FString& Name)
 {
 	if (!bAutoPlay || ShotsTaken.Contains(Name)) { return; }
 	ShotsTaken.Add(Name);
+	LSWClip::Shot(Name);
+	if (FParse::Param(FCommandLine::Get(), TEXT("NoShots"))) { return; }  // a recorded run: no screenshot hitches, no stolen clip frame
 	FScreenshotRequest::RequestScreenshot(Name, true, false);
 }
 
@@ -410,6 +414,7 @@ void ANightDeskDirector::Tick(float DeltaSeconds)
 				Caption->Speaker = PantryLines[Next].Speaker;
 				Caption->Line = PantryLines[Next].Text;
 				Spoken = LSWSound::Speak(this, PantryLines[Next].Speaker, PantryLines[Next].Text, Voice);
+				People.Say(GetWorld(), PantryLines[Next].Speaker, PantryLines[Next].Text, Player, TEXT("JULIAN"));
 				if (AActor* R = PantryLines[Next].Reveal) { R->SetActorHiddenInGame(false); }
 				if (AActor* H = PantryLines[Next].Hide) { H->SetActorHiddenInGame(true); }
 			}

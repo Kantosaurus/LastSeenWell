@@ -15,12 +15,26 @@ AInteractable::AInteractable()
 	Mesh->SetCanEverAffectNavigation(false);
 }
 
+void AInteractable::BeginPlay()
+{
+	Super::BeginPlay();
+	if (IsHidden()) { SetActorHiddenInGame(true); }  // hidden in the level: its attached model starts hidden too
+}
+
+void AInteractable::SetActorHiddenInGame(bool bNewHidden)
+{
+	Super::SetActorHiddenInGame(bNewHidden);
+	TArray<AActor*> Kids;
+	GetAttachedActors(Kids, true, true);
+	for (AActor* K : Kids) { K->SetActorHiddenInGame(bNewHidden); }
+}
+
 void AInteractable::Use()
 {
 	if (!IsUsable()) { return; }
 	bUsed = true;
 	if (UseSound) { UGameplayStatics::PlaySoundAtLocation(this, UseSound, GetActorLocation(), 0.8f); }
-	else { LSWSound::PlayAt(this, TEXT("sfx_use"), GetActorLocation(), 0.45f); }
+	else if (!bSilent) { LSWSound::PlayAt(this, TEXT("sfx_use"), GetActorLocation(), 0.45f); }
 	for (AActor* A : ShowOnUse) { if (A) { A->SetActorHiddenInGame(false); } }
 	for (AActor* A : HideOnUse) { if (A) { A->SetActorHiddenInGame(true); } }
 

@@ -33,6 +33,21 @@ AAmbientCat::AAmbientCat()
 	EarR = Part(TEXT("EarR"), Cone.Object, FVector(23, 4, 31), FRotator(0, 0, 15), FVector(0.04f, 0.04f, 0.05f));
 	Tail = Part(TEXT("Tail"), Cylinder.Object, FVector(-26, 0, 22), FRotator(-55, 0, 0), FVector(0.025f, 0.025f, 0.30f));
 	for (UStaticMeshComponent* C : {Body.Get(), Head.Get(), EarL.Get(), EarR.Get(), Tail.Get()}) { C->SetupAttachment(Root); }
+	Model = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Model"));
+	Model->SetupAttachment(Root);
+	Model->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Model->SetMobility(EComponentMobility::Movable);
+}
+
+void AAmbientCat::BeginPlay()
+{
+	Super::BeginPlay();
+	if (Model->GetStaticMesh())
+	{
+		for (UStaticMeshComponent* C : {Body.Get(), Head.Get(), EarL.Get(), EarR.Get(), Tail.Get()}) { C->SetVisibility(false); }
+		ModelAt = Model->GetRelativeLocation();
+		ModelTurn = Model->GetRelativeRotation();
+	}
 }
 
 void AAmbientCat::Face(const FVector& Target, float DeltaSeconds, float Rate)
@@ -63,15 +78,20 @@ void AAmbientCat::Tick(float DeltaSeconds)
 		Face(BowlSpot, DeltaSeconds, 5.f);
 		SetActorLocation(GetActorLocation() + To.GetSafeNormal2D() * FMath::Min(WalkSpeed * DeltaSeconds, To.Size2D()));
 		Body->SetRelativeLocation(FVector(0, 0, 14 + 1.5f * FMath::Abs(FMath::Sin(StateTime * 9.f))));  // a trot
+		Model->SetRelativeLocation(ModelAt + FVector(0, 0, 1.5f * FMath::Abs(FMath::Sin(StateTime * 9.f))));
 		break;
 	}
 	case EState::Wait:
 		Face(Her, DeltaSeconds, 2.f);  // waits by the bowl, watching her
 		Tail->SetRelativeRotation(FRotator(-55, 20 * FMath::Sin(StateTime * 2.f), 0));
+		Model->SetRelativeLocation(ModelAt);
 		break;
 	case EState::Eat:
 		Face(BowlSpot + GetActorForwardVector() * 30, DeltaSeconds, 3.f);
 		Head->SetRelativeLocation(FVector(26, 0, 12 + 3 * FMath::Sin(StateTime * 6.f)));  // head down in the bowl
+		Model->SetRelativeLocation(ModelAt);
+		Model->SetRelativeRotation(ModelTurn);
+		Model->AddLocalRotation(FRotator(0, 0, -3.f - 2.f * FMath::Sin(StateTime * 6.f)));  // nose down in the bowl
 		break;
 	}
 }

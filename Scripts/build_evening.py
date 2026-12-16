@@ -49,7 +49,7 @@ def instance(name, parent, vectors=None, scalars=None):
         mel.set_material_instance_vector_parameter_value(mi, k, unreal.LinearColor(*v))
     for k, v in (scalars or {}).items():
         mel.set_material_instance_scalar_parameter_value(mi, k, v)
-    eal.save_asset(path)
+    eal.save_asset(path, only_if_is_dirty=False)   # parameter edits from Python leave the package clean
     return mi
 
 
@@ -101,6 +101,26 @@ def box(label, lo, hi, mat, folder, mesh=CUBE, movable=False):
     a.static_mesh_component.set_material(0, mat)
     if movable:
         a.root_component.set_mobility(unreal.ComponentMobility.MOVABLE)
+    return place(a, label, folder)
+
+
+KIT = "/Game/ModernKitchenClutterPack/Mesh/GameReady"
+
+
+def fitted(path, x, y, base_z, size):
+    """A kitchen-pack model: its uniform scale so its largest side is `size` cm, and the point that stands it on base_z
+    centred on x, y. Returns (mesh, location, scale)."""
+    m = unreal.load_asset(path)
+    bb = m.get_bounding_box()
+    s = size / max(bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z, 1e-3)
+    return m, (x - (bb.min.x + bb.max.x) / 2 * s, y - (bb.min.y + bb.max.y) / 2 * s, base_z - bb.min.z * s), (s, s, s)
+
+
+def prop(label, path, x, y, base_z, size, folder, yaw=0.0):
+    m, loc, sc = fitted(path, x, y, base_z, size)
+    a = actors.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector(*loc), unreal.Rotator(yaw=yaw))
+    a.static_mesh_component.set_static_mesh(m)
+    a.set_actor_scale3d(unreal.Vector(*sc))
     return place(a, label, folder)
 
 
@@ -180,30 +200,64 @@ box("Flat_Wall_N", (-10, 610, 0), (610, 620, 240), PAINT, F)
 box("Flat_Wall_E", (600, 210, 0), (610, 610, 240), PAINT, F)
 box("Flat_Wall_S", (240, 200, 0), (610, 210, 240), PAINT, F)
 box("FrontDoor", (596, 255, 0), (600, 345, 205), DOOR, F)
-box("Counter", (180, 550, 0), (540, 610, 86), CUPBOARD, F)
+# kitchen run: kick plate, carcass, door gaps and bar handles, worktop with a lip, wall cupboards, splashback
+SHADOW = instance("MI_Gap", M_SURFACE, {"Color": (0.03, 0.03, 0.03, 1)}, {"Roughness": 0.9})
+STEEL = instance("MI_Handle", M_SURFACE, {"Color": (0.6, 0.6, 0.6, 1)}, {"Roughness": 0.3, "Metallic": 1.0})
+SPLASH = instance("MI_Splashback", M_TILE, {"TileColor": (0.72, 0.72, 0.68, 1), "GroutColor": (0.5, 0.5, 0.47, 1)}, {"TileSize": 15.0, "TileRoughness": 0.2})
+box("Counter_Kick", (184, 556, 0), (540, 610, 10), SHADOW, F)
+box("Counter", (180, 550, 10), (540, 610, 86), CUPBOARD, F)
+for i, x in enumerate(range(180, 540, 60)):
+    box(f"Counter_Gap{i}", (x - 0.4, 549.6, 12), (x + 0.4, 550.2, 84), SHADOW, F)
+    box(f"Counter_Handle{i}", (x + 40, 548, 76), (x + 54, 549.6, 77.5), STEEL, F)
+box("Counter_DrawerLine", (180, 549.6, 70), (540, 550.2, 70.8), SHADOW, F)
 box("Worktop", (176, 546, 86), (540, 610, 90), WOOD, F)
-box("Sofa_Seat", (20, 380, 0), (100, 560, 42), SOFA, F)
-box("Sofa_Back", (0, 380, 0), (20, 560, 85), SOFA, F)
+box("Splashback", (180, 606, 90), (540, 610, 150), SPLASH, F)
+box("WallCupboards", (190, 575, 150), (530, 610, 215), CUPBOARD, F)
+for i, x in enumerate(range(190, 530, 68)):
+    box(f"WallCupboard_Gap{i}", (x - 0.4, 574.6, 152), (x + 0.4, 575.2, 213), SHADOW, F)
+    box(f"WallCupboard_Handle{i}", (x + 56, 573, 152), (x + 57.5, 574.6, 166), STEEL, F)
+box("WallCupboards_Under", (190, 575, 149), (530, 610, 150), SHADOW, F)
+# clutter on the worktop (kept clear of the kettle at x 300 and the mug at x 360)
+prop("Pot", f"{KIT}/KitchenClutter_Pot_01", 220, 585, 90, 26, F)
+prop("UtensilRack", f"{KIT}/UtensilsFixed_Rack", 450, 600, 90, 30, F)
+prop("Plates", f"{KIT}/KitchenClutter_Plate_Dinner", 500, 585, 90, 26, F)
+prop("Plates2", f"{KIT}/KitchenClutter_Plate_Dinner_001", 500, 585, 91.2, 25, F)
+prop("TeaCup", f"{KIT}/KitchenClutter_Teacup", 410, 575, 90, 11, F, yaw=40)
+# sofa: base, two seat cushions, back cushions, arms
+box("Sofa_Base", (6, 380, 8), (96, 560, 30), SOFA, F)
+box("Sofa_Feet", (12, 386, 0), (90, 554, 8), SHADOW, F)
+box("Sofa_Seat1", (22, 392, 30), (94, 469, 44), SOFA, F)
+box("Sofa_Seat2", (22, 471, 30), (94, 548, 44), SOFA, F)
+box("Sofa_Back", (0, 380, 8), (22, 560, 85), SOFA, F)
+box("Sofa_ArmS", (6, 380, 30), (96, 392, 62), SOFA, F)
+box("Sofa_ArmN", (6, 548, 30), (96, 560, 62), SOFA, F)
+CUSHION = instance("MI_Cushion", M_SURFACE, {"Color": (0.55, 0.32, 0.2, 1)}, {"Roughness": 1.0})
+cushion = box("Sofa_Cushion", (22, 500, 44), (34, 540, 80), CUSHION, F)
+cushion.set_actor_rotation(unreal.Rotator(pitch=0, yaw=0, roll=-8), False)
 box("CatBed", (130, 420, 0), (180, 470, 8), SOFA, F)
+box("CatBed_Rim", (128, 418, 0), (182, 422, 12), SOFA, F)
 kettle_light = box("KettleLight", (296, 566, 90), (300, 570, 94), KETTLE_ON, F, SPHERE)
 kettle_light.set_actor_hidden_in_game(True)
 tea = box("Tea", (356, 572, 90.5), (364, 580, 90.6), TEA, F, CYLINDER, movable=True)
 tea.set_actor_hidden_in_game(True)
 cat_food = box("CatFood", (462, 492, 1), (478, 508, 4), CAT_FOOD, F, CYLINDER)
 cat_food.set_actor_hidden_in_game(True)
-mug = interactable("Mug", F, (360, 576, 95), "Pour the tea", hold=2.0, mesh=CYLINDER, scale=(0.09, 0.09, 0.10), mat=MUG,
-                   fact="scene.Prologue.TeaMade", enabled=False)
+mug_mesh, mug_at, mug_scale = fitted(f"{KIT}/KitchenClutter_Mug", 360, 576, 90, 11)
+mug = interactable("Mug", F, mug_at, "Pour the tea", hold=2.0, mesh=mug_mesh, scale=mug_scale,
+                   fact="scene.Prologue.TeaMade", enabled=False, prompt=(0, 0, 18))
 mug.set_editor_property("show_on_use", [tea])
 mug.set_editor_property("effect_target", tea)
 mug.set_editor_property("used_offset", unreal.Vector(0, 0, 4))
-mug.set_editor_property("used_scale", unreal.Vector(0.08, 0.08, 0.08))
+mug.set_editor_property("used_scale", unreal.Vector(0.065, 0.065, 0.08))  # inside the mug's rim
 mug.set_editor_property("effect_time", 2.0)
-kettle = interactable("Kettle", F, (300, 578, 101), "Put the kettle on", mesh=CYLINDER, scale=(0.16, 0.16, 0.22), mat=KETTLE,
-                      fact="scene.Prologue.KettleOn")
+kettle_mesh, kettle_at, kettle_scale = fitted(f"{KIT}/Teapot_Full", 300, 578, 90, 24)
+kettle = interactable("Kettle", F, kettle_at, "Put the kettle on", mesh=kettle_mesh, scale=kettle_scale,
+                      fact="scene.Prologue.KettleOn", prompt=(0, 0, 32))
 kettle.set_editor_property("show_on_use", [kettle_light])
 kettle.set_editor_property("enable_on_use", [mug])
 kettle.set_editor_property("enable_delay", 15.0)  # small-hands: KettleBoilTime 15 s
-bowl = interactable("CatBowl", F, (470, 500, 2), "Feed the cat", mesh=CYLINDER, scale=(0.18, 0.18, 0.04), mat=BOWL,
+bowl_mesh, bowl_at, bowl_scale = fitted(f"{KIT}/KitchenClutter_Bowl_Small", 470, 500, 0, 16)
+bowl = interactable("CatBowl", F, bowl_at, "Feed the cat", mesh=bowl_mesh, scale=bowl_scale,
                     fact="scene.Prologue.PetFed", prompt=(0, 0, 40))
 bowl.set_editor_property("show_on_use", [cat_food])
 cat = actors.spawn_actor_from_class(unreal.AmbientCat, unreal.Vector(155, 445, 8), unreal.Rotator(yaw=-30))

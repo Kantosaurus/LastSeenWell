@@ -9,44 +9,60 @@ ch = Chapter("Ch20", "Chapter 20 · The Last Lesson", pov="Julian", ambience="ro
 LOG_KEPT = [when("state.PhoneLog", "Kept")]
 
 # ---- set 1: the flat
-ch.room("Flat", 0, 0, 700, 500, floor="floor", walls="paint", light="warm")
+ch.room("Flat", 0, 0, 700, 500, floor="floor", walls="paint", light="warm", place="leo_living")
 ch.window("Flat", "S", 300, 500, time="day")
 ch.prop("Piano", (20, 300, 0), (180, 480, 130), "dark")
 ch.prop("Table", (300, 60, 0), (480, 220, 74), "wood")
 ch.prop("FruitBowl", (370, 120, 74), (410, 160, 90), "white")
 ch.prop("Shelf", (580, 460, 0), (700, 500, 90), "wood")
 ch.prop("Radio", (600, 470, 90), (660, 500, 110), "dark")
+ch.prop("Sofa", (40, 8, 0), (240, 98, 85), "fabric")           # under the south wall, facing the piano
+ch.prop("Rug", (60, 110, 0), (260, 250, 1), "red")
 ch.person("LeoF", (240, 300), yaw=90, hidden=True)
 ch.person("LeoT", (390, 250), yaw=-90, hidden=True)
-ch.thing("Phone", (480, 100, 76), "Answer", size=(8, 15, 1), mat="screen")
+ch.thing("Phone", (466, 100, 76), "Answer", size=(8, 15, 1), mat="screen")
 ch.thing("Keys", (200, 390, 75), "Play the twelve bars", size=(20, 120, 4), mat="white")
 ch.point("FlatIn", (600, 400), yaw=180)
-ch.camera("PianoCam", (420, 420, 160), look_at=(180, 360, 90))
+ch.camera("PianoCam", (120, 250, 145), look_at=(230, 390, 115))   # off the piano's end, back across the keys at Julian and Leo (from 420, 420 Julian's back hid the piano)
 ch.camera("TableCam", (560, 330, 160), look_at=(390, 200, 100))
 
 # ---- set 2: the getai in the estate car park (front row left empty for the dead)
-ch.ground("CarPark", 1500, 0, 2700, 1000, mat="asphalt")
-ch.prop("Stage", (2300, 300, 0), (2700, 700, 100), "red")
-ch.prop("FrontRowA", (2150, 350, 0), (2190, 480, 45), "red")
-ch.prop("FrontRowB", (2150, 520, 0), (2190, 650, 45), "red")
-ch.prop("BackRowsA", (1950, 350, 0), (2100, 450, 45), "red")  # a 1 m aisle up the middle to the empty chair
-ch.prop("BackRowsB", (1950, 550, 0), (2100, 650, 45), "red")
+ch.ground("CarPark", 1500, 0, 2700, 1000, mat="asphalt", place="leo_carpark")
+ch.prop("Stage", (2300, 300, 0), (2700, 700, 100), "dark")
+M = "/Game/Custom/Models"                                                # the deck's skirt and footlights are in its model
+for k, y in enumerate((300, 675)):                                       # a truss goalpost over the front, PAR cans on it
+    ch.prop(f"Stage_Truss{k}", (2300, y, 100), (2325, y + 25, 450), "metal", f"{M}/lsw_truss_tower/!")
+ch.prop("Stage_TrussTop", (2300, 300, 450), (2325, 700, 475), "metal", f"{M}/lsw_truss/@90!")
+for k in range(5):
+    y, lens = 360 + 70 * k, "ledpink" if k % 2 else "ledblue"
+    ch.prop(f"Stage_Can{k}", (2300, y - 11, 418), (2330, y + 11, 450), lens, f"{M}/lsw_par_can/@90!#Lens={lens}")
+# red plastic chairs in rows 0.9 m apart, a 0.85 m aisle up the middle to the empty front-row chair
+from sets_a import _model, _sq
+for x, ys in ((2170, (370, 430, 570, 630)), (2080, (310, 370, 430, 570, 630, 690)), (1990, (310, 370, 430, 570, 630, 690)),
+              (1900, (370, 430, 570, 630))):
+    for y in ys:
+        lo, hi, mat, shape = _model("monobloc", _sq(x, y, 58, 58), "E")
+        ch.prop(f"Seat{x}_{y}", lo, hi, "red", shape + "#red")
 ch.prop("KerbStone", (1500, 960, 0), (2700, 1000, 15), "concrete")
-ch.person("Singer", (2500, 500), yaw=180, body="quinn")
-ch.person("Auntie", (2030, 400), yaw=0, body="quinn")
-ch.person("Friend", (2030, 620), yaw=0, body="quinn")
+ch.person("Singer", (2500, 500, 100), yaw=180, body="quinn")   # on the deck: at 0 she stood inside the stage to her chest
+ch.prop("Stage_Backdrop", (2680, 300, 100), (2700, 700, 420), "backcloth", shape="/Game/Custom/Models/lsw_getai_backdrop/")   # the lit backcloth every getai stage has: tools/blender/getai_backdrop.py
+for k, y in enumerate((310, 630)):                                            # a speaker stack each side
+    ch.prop(f"Stage_Speaker{k}", (2620, y, 100), (2675, y + 60, 230), "dark", shape="/Game/Custom/Models/lsw_speaker/")   # tools/blender/speaker.py
+ch.lamp((2450, 500, 380), kelvin=2400, intensity=10.0, radius=700, name="StageWash")
+ch.person("Auntie", (2068, 430), yaw=0, body="quinn", pose="sit")   # seated in the second row, by the aisle
+ch.person("Friend", (1978, 630), yaw=0, body="quinn", pose="sit")
 ch.person("LeoG", (1650, 640), yaw=0)
-ch.thing("FrontChair", (2170, 500, 45), "Take the empty chair", size=(40, 40, 10), mat="red")
+ch.thing("FrontChair", (2170, 500, 45), "Take the empty chair", size=(40, 40, 10), mat="red", look=("monobloc", "E", "red"))
 ch.thing("Kerb", (2000, 940, 15), "Sit on the kerb", size=(60, 30, 5), mat="concrete")
 ch.point("GetaiIn", (1600, 500), yaw=0)
 ch.camera("GetaiCam", (1750, 250, 180), look_at=(2150, 500, 90))
 
 # ---- set 3: the void deck and its burner, seen from the walkway
-ch.ground("VoidDeck", 0, 1500, 1200, 2300, mat="concrete")
+ch.ground("VoidDeck", 0, 1500, 1200, 2300, mat="concrete", place="leo_voiddeck")
 ch.sky("night")
-ch.prop("Burner", (560, 1660, 0), (640, 1740, 90), "metal")
-ch.lamp((600, 1700, 120), kelvin=1900, intensity=6.0, radius=400, name="BurnerGlow")   # he is burning paper in it
-ch.motion("BurnerFlicker", "flicker", (600, 1700, 115), light="BurnerGlow", rate=12)
+ch.prop("Burner", (556, 1656, 0), (644, 1744, 110), "metal", shape="/Game/Custom/Models/lsw_burner/")   # tools/blender/burner.py, 1:1
+ch.lamp((600, 1700, 130), kelvin=1900, intensity=4.0, radius=450, name="BurnerGlow")   # the flames over the rim (inside it, the rim cut hard orange bands across Leo)
+ch.motion("BurnerFlicker", "flicker", (600, 1700, 130), light="BurnerGlow", rate=12, sound="amb_fire")
 ch.prop("RailW", (0, 2200, 0), (550, 2210, 100), "metal")
 ch.prop("RailE", (650, 2200, 0), (1200, 2210, 100), "metal")
 ch.person("LeoB", (600, 1610), yaw=90)
@@ -61,7 +77,7 @@ ch.examine("FarewellCard", (632, 195, 130), "The Farewell card on the fridge. Da
            size=(2, 15, 20), mat="white")
 ch.examine("Music", (100, 340, 131), "Leo's music on the lid. Bar twelve is the only bar with no pencil on it.", size=(30, 40, 2))
 ch.examine("TearOff", (3, 150, 140), "The tear-off calendar. The pad is thin enough to bend now.", size=(2, 30, 40))
-dress(ch, "Flat", "hdb_living")
+dress(ch, "Flat", "hdb_living", margin=25)   # a small flat full of story: 60 cm left it a piano and a table
 dress(ch, "CarPark", "getai")
 dress(ch, "VoidDeck", "void_deck")
 
@@ -92,7 +108,7 @@ ch.label("lesson")
 ch.card("Day 27 · The last lesson")
 ch.teleport("FlatIn", show=["LeoF"])
 ch.use("Keys")
-ch.lines([line("LEO", "(Bar eleven. Your hands shake. His hand covers yours on the keys until it passes.)", pause=2),
+ch.lines([line("LEO", "(Bar eleven. Your hands shake. His hand covers yours on the keys until it passes.)", pause=11),
           line("JULIAN", "(You stop on the first chord of bar twelve.)")], camera="PianoCam")
 ch.lines([line("LEO", "You used to wait outside the hall. You don't remember the—"), line("JULIAN", "Tell me.", pause=2)],
          camera="PianoCam", requires=[when("scene.Ch01.VoiceMemo", "Calibrated")])

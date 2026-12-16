@@ -76,7 +76,7 @@ public:
 
 	/** camera.md: when walls push the camera this close, she is hidden rather than clipped. */
 	UPROPERTY(EditAnywhere, Category = "Evening|Tuning", meta = (ClampMin = 10, ClampMax = 80))
-	float HideWhenCloserThan = 40.f;
+	float HideWhenCloserThan = 75.f;   // 40 left the back of her head filling the screen against a wall (Ch17, the chair)
 
 	/** Gives control to the player (Explore) or takes it away (Watch). */
 	void SetPlayable(bool bPlayable);
@@ -93,6 +93,8 @@ public:
 	/** The story's current target: it wins the prompt over anything else in reach. */
 	void SetPreferredFocus(AInteractable* I) { Preferred = I; }
 	bool IsHolding() const { return HoldTarget.IsValid(); }
+	/** The waypoint: a marker on Target and the objective (Text) top left, while she can move. None clears it. -NoWaypoint hides it. */
+	void SetGoal(AActor* Target, const FText& Text);
 	const FInputModeRouter& GetModes() const { return Modes; }
 
 	virtual void Tick(float DeltaSeconds) override;
@@ -117,6 +119,7 @@ private:
 	void UpdateHold();
 	void UpdateLocomotion();
 	void UpdatePrompt();
+	void UpdateGoal();
 	USkeletalMeshComponent* GetBody() const;
 
 	UPROPERTY(Transient) TObjectPtr<UInputMappingContext> Mapping;
@@ -131,11 +134,16 @@ private:
 	TWeakObjectPtr<AInteractable> Focus;
 	TWeakObjectPtr<AInteractable> Preferred;
 	TWeakObjectPtr<AInteractable> HoldTarget;
+	TWeakObjectPtr<AActor> GoalTarget;
 	float FocusTime = 0.f;
 	FVector AutopilotMove = FVector::ZeroVector;
 	bool bBodyHidden = false;
+	float Crane = 0.f;   // 0..1: how far a cramped camera has risen over her shoulder (Tick)
 	bool bLocomotionStarted = false;
 	float StepDistance = 0.f;
+	float StepLength = 72.f;  // one step of the walk (LSWDriveWalk)
+	/** The last footstep take, so the next is a different one. */
+	int32 LastStepTake = 0;
 	float AsideClock = -1.f;
 	TSharedPtr<SPrompt> Prompt;
 };

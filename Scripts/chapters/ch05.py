@@ -8,19 +8,24 @@ from sets import dress
 
 ch = Chapter("Ch05", "Chapter 5 · The Front", pov="Julian", ambience="office")
 
-ch.room("Front", 0, 0, 1600, 700, h=280, floor="tile", walls="white", light="cold")
+ch.room("Front", 0, 0, 1600, 700, h=280, floor="tile", walls="white", light="cold", place="aegis_front")
 ch.prop("TicketMachine", (520, 0, 0), (580, 60, 110), "metal")
 ch.prop("Seats", (150, 150, 0), (400, 200, 45), "fabric")
 ch.prop("AppealDesk", (400, 560, 0), (700, 640, 105), "wood")
-ch.prop("GlassWall", (750, 640, 0), (1000, 650, 240), "glass")
-ch.prop("Backups", (760, 655, 0), (990, 700, 200), "metal")
+# the glass wall is its frame only: the kit's "glass" is an opaque dark mirror, so a pane hid the lit racks and the
+# end shot ("Every first day, kept safe.") was a black screen
+for n, (lo, hi) in enumerate((((750, 640, 0), (756, 650, 240)), ((994, 640, 0), (1000, 650, 240)),
+                              ((750, 640, 232), (1000, 650, 240)), ((750, 640, 0), (1000, 650, 6)))):
+    ch.prop(f"GlassFrame{n}", lo, hi, "metal")
+ch.prop("Backups", (760, 655, 0), (990, 700, 200), "metal")   # server racks behind the glass, their LEDs lit (sets_a story_parts)
+ch.lamp((875, 672, 215), kelvin=8000, intensity=4.0, radius=220, name="BackupsLight")
 ch.prop("Lift", (0, 380, 0), (12, 500, 220), "metal")
 ch.thing("Ticket", (550, 68, 100), "Take a queue number", size=(20, 8, 20), mat="paper")
-ch.thing("WallCard", (400, 8, 150), "Read the card", size=(30, 2, 20), mat="paper")
-ch.thing("Letter", (550, 552, 106), "Show the letter", size=(28, 20, 1), mat="paper")
+ch.thing("WallCard", (400, 2, 150), "Read the card", size=(30, 2, 20), mat="paper")
+ch.thing("Letter", (550, 580, 106), "Show the letter", size=(28, 20, 1), mat="paper")
 ch.thing("Seat", (580, 190, 22), "Sit down", size=(45, 45, 45), mat="fabric")
 ch.thing("Wrist", (650, 195, 90), "Keep still", size=(10, 10, 10), mat="skin", hold=15.0, hidden=True)
-ch.person("Clerk", (550, 670), yaw=-90, body="quinn")
+ch.person("Clerk", (550, 670), yaw=-90, body="quinn", pose="hold")
 ch.person("Guard", (40, 440), yaw=0)
 ch.person("GuardUp", (40, 440), yaw=-30, hidden=True)
 ch.person("Maya", (720, 190), yaw=180, body="quinn")
@@ -28,7 +33,7 @@ ch.person("Rhea", (850, 300), yaw=200, body="quinn")
 ch.camera("DeskCam", (480, 380, 175), look_at=(550, 660, 150))
 ch.camera("Grab", (620, 360, 150), look_at=(680, 190, 100))
 ch.camera("GuardCam", (250, 330, 170), look_at=(40, 440, 150))
-ch.camera("RheaChair", (900, 330, 160), look_at=(660, 200, 110))
+ch.camera("RheaChair", (910, 280, 160), look_at=(710, 195, 125))   # past her shoulder to Maya (was through her head)
 ch.camera("Glass", (860, 420, 160), look_at=(875, 660, 140))
 
 ch.player((550, 260), yaw=-90)

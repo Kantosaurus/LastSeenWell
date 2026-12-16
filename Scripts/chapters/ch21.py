@@ -22,59 +22,71 @@ RELEASE = [line("VANCE", "I'm releasing it."), line("KESSLER", "I had him put ba
 
 # ---------------- sets ----------------
 # The clinic, bay 2 (Rhea, the player)
-ch.room("Clinic", 0, 0, 900, 600, walls="white", floor="tile", light="cold")
+ch.room("Clinic", 0, 0, 900, 600, walls="white", floor="tile", light="cold", place="aegis_clinic")
 ch.window("Clinic", "E", 150, 450, time="night")
 ch.prop("Chair", (660, 260, 0), (740, 340, 50), "fabric")
 ch.prop("Port", (750, 280, 0), (790, 320, 140), "metal")
 ch.prop("Trolley", (470, 420, 0), (530, 480, 80), "metal")
-ch.person("Maya", (620, 300), yaw=180, body="quinn")
+ch.person("Maya", (705, 300), yaw=180, body="quinn", pose="sit")   # in the bay chair
 ch.thing("Form", (500, 450, 82), "Read Maya's form", size=(21, 30, 1), mat="paper")
-ch.thing("Phone", (575, 300, 60), "Move your hand", size=(8, 15, 1), mat="screen")
+ch.thing("Phone", (662, 300, 58), "Move your hand", size=(8, 15, 1), mat="screen")
 ch.thing("Drone1", (840, 200, 150), "", size=(50, 50, 30), mat="metal", enabled=False, hidden=True)
 ch.thing("Drone2", (840, 400, 150), "", size=(50, 50, 30), mat="metal", enabled=False, hidden=True)
 ch.camera("ClinicCam", (200, 120, 170), look_at=(620, 300, 120))
 ch.player((100, 300), yaw=0)
 
 # B1, the control room (Vance)
-ch.room("B1", 0, 1000, 700, 1500, walls="concrete", floor="concrete", light="dim")
+ch.room("B1", 0, 1000, 700, 1500, walls="concrete", floor="concrete", light="dim", place="aegis_b1")
 ch.prop("Console", (220, 1300, 0), (480, 1380, 95), "metal")
 ch.prop("Screens", (220, 1400, 100), (480, 1410, 200), "screen")
 ch.prop("DoyleFile", (300, 1310, 95), (330, 1350, 98), "paper")
 ch.person("Vance", (350, 1240), yaw=90)
 ch.person("Kessler", (480, 1200), yaw=120, body="quinn")
 ch.camera("B1Cam", (200, 1050, 190), look_at=(380, 1300, 130))
+ch.lamp((350, 1330, 200), kelvin=9000, intensity=4.0, radius=600, name="ScreenGlow", specular=0.0)   # the wall of screens on their faces: they were black shapes against it
 
 # Returns and the Front (Julian, 21:00-21:40)
-ch.room("Returns", 1000, 0, 1700, 600, walls="white", floor="tile", light="cold")
+ch.room("Returns", 1000, 0, 1700, 600, walls="white", floor="tile", light="cold", place="aegis_returns")
 ch.prop("Dispenser", (1550, 100, 0), (1650, 250, 180), "metal")
-ch.prop("BackupLabel", (1540, 270, 120), (1545, 320, 140), "paper")
-ch.person("JulianR", (1420, 200), yaw=0)
+ch.prop("BackupLabel", (1548, 270, 120), (1550, 320, 140), "paper")   # a sheet on the dispenser, not a slab
+for k, (lo, hi) in enumerate((((1560, 340), (1660, 460)), ((1560, 480), (1660, 595)), ((1400, 5), (1520, 105)))):
+    ch.prop(f"Dispenser{'BCD'[k]}", (*lo, 0), (*hi, 180), "metal")   # the vault: a row of them, not one
+ch.prop("WaitBench", (1010, 380, 0), (1060, 570, 45), "fabric")   # where the families wait their turn
+ch.person("JulianR", (1420, 200), yaw=0, pose="hold")
 ch.person("Faizal", (1300, 260), yaw=0, hidden=True)
 ch.person("Officer", (1300, 120), yaw=0, hidden=True)
 ch.camera("ReturnsCam", (1120, 420, 180), look_at=(1450, 200, 130))
 
 # The Farewell Room (Julian and Leo, 22:30-23:05)
-ch.room("Farewell", 1000, 1000, 1700, 1500, walls="paint", floor="carpet", light="dim")
+ch.room("Farewell", 1000, 1000, 1700, 1500, walls="paint", floor="carpet", light="dim", place="aegis_farewell")
 ch.prop("Sofa", (1150, 1350, 0), (1420, 1450, 45), "fabric")
 ch.prop("Cradle", (1500, 1080, 0), (1660, 1240, 60), "metal")
-ch.prop("Notice", (1690, 1140, 120), (1695, 1200, 150), "paper")
+ch.prop("Notice", (1698, 1140, 120), (1700, 1200, 150), "paper")    # flat on the wall: printed (chapter_kit._sheet)
 ch.prop("Piano", (1060, 1060, 0), (1220, 1130, 100), "dark")
-ch.person("Leo", (1250, 1310), yaw=-90)
-ch.person("Julian", (1340, 1310), yaw=-90, hidden=True)
-ch.person("JulianCradle", (1580, 1160), yaw=180, hidden=True)
+ch.prop("SofaPrint", (1210, 1496, 125), (1360, 1500, 195), "paper", shape="/Game/PolyHaven/Models/hanging_picture_frame_02/@180")   # over the sofa: FarewellCam's wall was bare
+ch.prop("CornerPlant", (1012, 1425, 0), (1082, 1495, 110), "green", shape="/Game/PolyHaven/Models/potted_plant_02/@90")
+ch.person("Leo", (1250, 1405), yaw=-90, pose="sit")
+ch.person("Julian", (1340, 1405), yaw=-90, hidden=True, pose="sit")
+ch.person("JulianCradle", (1600, 1160), yaw=180, hidden=True, pose="sit")   # seated in it (it faces W): he stood inside it
 ch.person("MayaDown", (1500, 1290), yaw=90, body="quinn", hidden=True)
 ch.camera("FarewellCam", (1400, 1060, 180), look_at=(1300, 1350, 110))
+ch.camera("CradleCam", (1250, 1280, 165), look_at=(1590, 1160, 85))   # "Sit": FarewellCam had the cradle behind it
 
 # The drive (Julian and Leo, 20:00), rain, a getai rained out in a car park
-ch.ground("Road", 2000, 0, 3200, 1500, mat="asphalt")
+ch.ground("Road", 2000, 0, 3200, 1500, mat="asphalt", place="return_road")
 # Singapore keeps left: the car in the kerb lane (the street dresser's road edge is N, so that lane is y 800-1150),
 # heading east; right-hand drive, so Leo on the right (+y) and Julian on the left, beside the getai's empty chairs
-ch.prop("CarBody", (2380, 845, 0), (2760, 1105, 55), "dark")
-ch.prop("Dash", (2760, 845, 0), (2800, 1105, 110), "dark")
-ch.prop("RedChairs", (2900, 200, 0), (3100, 260, 45), "red")
-ch.person("LeoCar", (2600, 1035), yaw=0)
-ch.person("JulianCar", (2600, 915), yaw=0)
+# Leo's silver saloon (KitBash3D sedan, nose turned to +X), the camera looking in through the windscreen
+ch.prop("CarBody", (2330, 845, 0), (2800, 1105, 150), "metal", shape="/Game/Envato/KB3D_Sedan/@270#KB3D_CEV_SedanExteriorBody=carpaint_silver")
+from sets_a import _model, _sq
+for k in range(6):                                 # the getai's front row: red monoblocs, empty in the rain
+    lo, hi, mat, shape = _model("monobloc", _sq(2880 + 60 * k, 230, 56, 56), "N")
+    ch.prop(f"RedChair{k}", lo, hi, "red", shape + "#red")
+ch.person("LeoCar", (2541, 1016, -5), yaw=0, pose="sit")    # in the front seats, Leo driving (right)
+ch.person("JulianCar", (2541, 934, -5), yaw=0, pose="sit")   # 65 cm behind the wheel (x 2606), as in the old car
+ch.lamp((2700, 975, 100), kelvin=7000, intensity=1.2, radius=160, name="DashGlow")   # the radio and the dials: their faces in the dark car
 ch.camera("CarCam", (3000, 975, 170), look_at=(2600, 975, 140))
+ch.camera("GetaiCam", (2660, 820, 135), look_at=(3030, 240, 45))   # out of Julian's window
 
 # ---------------- her eye, life, dressing ----------------
 ch.examine("BaySign", (3, 150, 150), "A sign: Loved ones may pause briefly during calibration. This is normal.",
@@ -83,8 +95,10 @@ ch.examine("Shoes", (700, 370, 0), "Mum's shoes by the chair, paired, toes to th
 ch.lamp((450, 300, 250), kelvin=5200, intensity=3.0, radius=700, name="BayTube")
 ch.motion("BayTubeFlicker", "flicker", (450, 300, 255), light="BayTube")      # 20:50, backup power
 dress(ch, "Clinic", "clinic", part="consult")
-dress(ch, "B1", "lab")                     # Canon: B1, the primary server control room
-dress(ch, "Returns", "warehouse")          # [B8] the basement returns warehouse
+for n in [n for n in ch.walkers if n.startswith("Clinic_")]:   # Maya's last minutes: nobody pacing the bay (they walked through Rhea)
+    del ch.walkers[n]
+dress(ch, "B1", "bare")                    # Canon: B1, the primary server control room (racks: places.aegis_b1)
+dress(ch, "Returns", "bare")               # Canon: a vault of dispensers and backups (places.aegis_returns)
 dress(ch, "Farewell", "farewell")
 dress(ch, "Road", "street")
 for k in [k for k in ch.walkers if k.startswith(("Farewell_", "B1_"))]:
@@ -110,8 +124,8 @@ ch.choice("", [opt("I wasn't in the car.", effects=[fact("scene.Ch21.Stance", "C
                opt("He'd have forgiven you.", effects=[fact("scene.Ch21.Stance", "Forgive")], reply="He'd have forgiven you."),
                opt("Turn the song back on", effects=[fact("scene.Ch21.Stance", "Song")])], camera="CarCam")
 ch.lines([line("LEO", "Don't.", requires=[when("scene.Ch21.Stance", "Forgive")]),
-          line("", "Neither of them sings.", requires=[when("scene.Ch21.Stance", "Song")]),
-          line("", "A getai, rained out in a car park. Its front row of red chairs, empty.")], camera="CarCam")
+          line("", "Neither of them sings.", requires=[when("scene.Ch21.Stance", "Song")])], camera="CarCam")
+ch.lines([line("", "A getai, rained out in a car park. Its front row of red chairs, empty.")], camera="GetaiCam")
 
 # 20:30, B1 (Vance) and 20:50, mains fail. Badge route: Kessler stays at his shoulder all night.
 ch.lines([line("KESSLER", "I don't need to know if they're conscious. I need to know one won't freeze on the next stroke call."),
@@ -209,7 +223,7 @@ ch.lines([line("VANCE", "They're taking her off the port. I need containment dow
 ch.choice("", [opt("Sit", hold=True, effects=[fact("flag.Sacrifice")]), opt("Stay", goto="refusal_out")],
           camera="FarewellCam")
 ch.lines([line("CRADLE", "Core overload. Containment offline."), line("PANEL", "Doors released.")],
-         camera="FarewellCam", show=["JulianCradle"], hide=["Julian", "Drone1", "Drone2"])
+         camera="CradleCam", show=["JulianCradle"], hide=["Julian", "Drone1", "Drone2"])
 ch.goto("t2257")
 ch.label("refusal_out")
 ch.effect([fact("state.Return.Wrist")], requires=[band("PTL", "Wanted")])   # cleared for force: her wrist on the panel

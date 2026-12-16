@@ -13,12 +13,12 @@ ch = Chapter("Ch14", "Chapter 14 · The Notice", pov="Vance", ambience="office")
 ch.sky("night")
 
 # Vance's lab, Aegis building
-ch.room("Lab", 0, 0, 800, 600, light="cold", floor="carpet", walls="white")
+ch.room("Lab", 0, 0, 800, 600, light="cold", floor="carpet", walls="white", place="aegis_lab")
 ch.window("Lab", "W", 200, 400, time="day")
 ch.prop("Desk", (200, 440, 0), (600, 520, 74), "wood")
 ch.prop("Monitor", (360, 490, 74), (460, 510, 130), "screen")
 ch.thing("Retrieval", (500, 430, 76), "Read the retrieval order", size=(20, 28, 2), hidden=True)
-ch.thing("Order", (410, 430, 76), "Read the board's order", size=(20, 28, 2))
+ch.thing("Order", (410, 460, 76), "Read the board's order", size=(20, 28, 2))
 ch.thing("Reading", (330, 430, 76), "Open Maya's reading", size=(30, 20, 2), mat="screen")
 ch.thing("Draft", (250, 430, 76), "Open the Notice draft", size=(30, 20, 2), mat="screen")
 ch.thing("Still", (560, 430, 76), "Lay the still beside row 27's photo", size=(20, 15, 2))
@@ -27,8 +27,9 @@ ch.point("LabDesk", (450, 250), yaw=90)
 ch.camera("LabCam", (720, 80, 175), look_at=(450, 380, 120))
 
 # The clinic's side door (Trust only), 22:00
-ch.ground("Lane", 0, -1500, 800, 0, mat="asphalt")      # the clinic's side car park, 8 x 15 m
+ch.ground("Lane", 0, -1500, 800, 0, mat="asphalt", place="aegis_lane")      # the clinic's side car park, 8 x 15 m
 ch.prop("SideDoorFrame", (340, -30, 0), (460, -10, 220), "dark")
+ch.prop("ClinicDoor", (350, -22, 0), (450, -12, 212), "metal")   # a steel leaf in the frame (it framed a bare lit wall)
 ch.prop("Crate", (370, -180, 0), (430, -130, 76), "metal")
 ch.lamp((400, -90, 250), kelvin=2200, intensity=6.0, name="SideLamp")
 ch.motion("SideLampFlicker", "flicker", (400, -90, 255), light="SideLamp", rate=25)
@@ -39,7 +40,7 @@ ch.point("SideDoor", (400, -450), yaw=90)
 ch.camera("LaneCam", (650, -500, 170), look_at=(400, -150, 120))
 
 # Rhea's kitchen (Priya's flat stands in for it if the van came)
-ch.room("RheaKitchen", 900, 0, 1400, 420, light="warm", floor="tile")     # as Ch13's kitchen, 5 x 4.2 m
+ch.room("RheaKitchen", 900, 0, 1400, 420, light="warm", floor="tile", place="rhea_kitchen")     # as Ch13's kitchen, 5 x 4.2 m
 ch.window("RheaKitchen", "N", 1100, 1300, time="day")
 ch.prop("RheaTable", (1100, 200, 0), (1300, 320, 74), "wood")
 ch.prop("Laptop", (1180, 230, 74), (1240, 270, 76), "screen")
@@ -48,7 +49,7 @@ ch.person("Rhea", (1250, 130), yaw=90, body="quinn")
 ch.camera("RheaCam", (1370, 400, 170), look_at=(1200, 250, 110))
 
 # Leo's kitchen (an HDB kitchen with a small table, 4.2 x 4.5 m)
-ch.room("LeoKitchen", 0, 700, 420, 1150, light="warm", floor="tile")
+ch.room("LeoKitchen", 0, 700, 420, 1150, light="warm", floor="tile", place="leo_kitchen")
 ch.window("LeoKitchen", "N", 120, 320, time="day")
 ch.prop("LeoTable", (60, 830, 0), (300, 960, 74), "wood")
 ch.prop("Fridge", (340, 1070, 0), (410, 1145, 180), "white")
@@ -68,7 +69,7 @@ ch.examine("VisitorPass", (215, 505, 76), "My St Anne's visitor pass, by the key
 dress(ch, "Lab", "lab")
 dress(ch, "Lane", "car_park")
 dress(ch, "RheaKitchen", "hdb_kitchen")
-dress(ch, "LeoKitchen", "hdb_kitchen")
+dress(ch, "LeoKitchen", "hdb_kitchen", margin=15)   # 4.2 x 4.5 m with two people and a table: 60 cm left it bare
 
 # ---- Day 16, 15:00: the retrieval (Hide only), the order, the defect report, the Notice ----
 ch.card("Day 16 · 15:00")

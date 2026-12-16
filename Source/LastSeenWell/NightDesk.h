@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GameFramework/Actor.h"
+#include "LSWBodyAnim.h"
 #include "NightDesk.generated.h"
 
 class ACameraActor;
@@ -109,5 +110,6 @@ private:
 	TSet<FString> ShotsTaken;
 	TWeakObjectPtr<class UAudioComponent> Score;
 	TWeakObjectPtr<class UAudioComponent> Voice;  // the pantry line being spoken (voice.md)
+	FLSWCast People;  // Vance and Faizal: lip-sync and head turns (LSWBodyAnim.h)
 	float Spoken = 0.f;                           // its clip's length; the line stays up at least this long
 };

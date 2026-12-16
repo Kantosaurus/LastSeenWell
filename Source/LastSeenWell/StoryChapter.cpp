@@ -2,18 +2,31 @@
 
 #include "AudioDevice.h"
 #include "Camera/CameraActor.h"
+#include "Camera/PlayerCameraManager.h"
+#include "CineCameraActor.h"
+#include "CineCameraComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "ChapterUI.h"
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/PostProcessVolume.h"
+#include "Engine/Texture2D.h"
+#include "GameFramework/GameUserSettings.h"
 #include "EveningCharacter.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Interactable.h"
 #include "DynamicRHI.h"
 #include "HAL/PlatformMemory.h"
+#include "Components/ChildActorComponent.h"
+#include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
+#include "LSWBodyAnim.h"
+#include "LSWClip.h"
 #include "LSWSound.h"
 #include "NavigationPath.h"
 #include "NavigationSystem.h"
+#include "Options.h"
 #include "RenderTimer.h"
 #include "StoryState.h"
 #include "UnrealClient.h"
@@ -27,6 +40,17 @@ namespace
 	bool IsConfirm(const FKey& K) { return K == EKeys::E || K == EKeys::Enter || K == EKeys::SpaceBar || K == EKeys::Gamepad_FaceButton_Bottom; }
 	bool IsUp(const FKey& K) { return K == EKeys::W || K == EKeys::Up || K == EKeys::Gamepad_DPad_Up; }
 	bool IsDown(const FKey& K) { return K == EKeys::S || K == EKeys::Down || K == EKeys::Gamepad_DPad_Down; }
+	bool IsLeft(const FKey& K) { return K == EKeys::A || K == EKeys::Left || K == EKeys::Gamepad_DPad_Left || K == EKeys::Gamepad_LeftStick_Left; }
+	bool IsRight(const FKey& K) { return K == EKeys::D || K == EKeys::Right || K == EKeys::Gamepad_DPad_Right || K == EKeys::Gamepad_LeftStick_Right; }
+	bool IsBack(const FKey& K) { return K == EKeys::Escape || K == EKeys::Q || K == EKeys::Gamepad_FaceButton_Right; }
+
+	/** Gives W the keyboard and shows the cursor (menus); a null W hands input back to the game. */
+	void FocusMenu(APlayerController* PC, TSharedPtr<SWidget> W)
+	{
+		if (!PC) { return; }
+		if (W) { FInputModeUIOnly Mode; Mode.SetWidgetToFocus(W); PC->SetInputMode(Mode); PC->SetShowMouseCursor(true); }
+		else { PC->SetInputMode(FInputModeGameOnly()); PC->SetShowMouseCursor(false); }
+	}
 
 	/**
 	 * A left-aligned column of options (dialogue-and-choices.md: Options): unfocused dim, the focused one full with a short
@@ -250,7 +274,138 @@ private:
 };
 
 // =============================================================================================
-/** Pause (menus-and-settings.md): Resume, Quit to title, Quit. */
+/** Options (menus-and-settings.md): three volumes, subtitle size, picture quality, the window. Left and right change the focused row. */
+class SOptionsMenu : public SLeafWidget
+{
+public:
+	SLATE_BEGIN_ARGS(SOptionsMenu) {}
+	SLATE_END_ARGS()
+	void Construct(const FArguments&) {}
+	TFunction<void()> OnBack;
+	enum ERow : int32 { Master, Music, Voices, Mouse, Subtitles, Quality, Window, Back, Count };
+	/** A slider row's level, 0-1 in tenths. */
+	static float Level(int32 Row) { return Row == Mouse ? LSWOptions::Mouse() : FMath::Clamp(LSWOptions::Get(Row == Master ? TEXT("Master") : Row == Music ? TEXT("Music") : TEXT("Voices")), 0.f, 1.f); }
+	int32 Sel = 0;
+
+	static UGameUserSettings* User() { return GEngine ? GEngine->GetGameUserSettings() : nullptr; }
+	void Step(int32 D)
+	{
+		auto Volume = [D](const TCHAR* Key) { LSWOptions::Set(Key, FMath::Clamp((FMath::RoundToFloat(LSWOptions::Get(Key) * 10.f) + D) / 10.f, 0.f, 1.f)); };
+		UGameUserSettings* U = User();
+		switch (Sel)
+		{
+		case Master: Volume(TEXT("Master")); LSWOptions::ApplyAudio(); break;
+		case Music: Volume(TEXT("Music")); break;
+		case Voices: Volume(TEXT("Voices")); break;
+		case Mouse: LSWOptions::Set(TEXT("Mouse"), FMath::Clamp((FMath::RoundToFloat(LSWOptions::Mouse() * 10.f) + D) / 10.f, 0.1f, 1.f)); break;
+		case Subtitles: LSWOptions::Set(TEXT("Subtitles"), float((LSWOptions::Subtitles() + D + 3) % 3)); break;
+		case Quality:
+			if (U)
+			{
+				const int32 L = U->GetOverallScalabilityLevel();  // -1: the shipped mix of settings, shown as High
+				U->SetOverallScalabilityLevel(((L < 0 ? 2 : L) + D + 4) % 4);
+				U->ApplySettings(false);
+				U->SaveSettings();
+			}
+			break;
+		case Window:
+			if (U)
+			{
+				U->SetFullscreenMode(U->GetFullscreenMode() == EWindowMode::Windowed ? EWindowMode::WindowedFullscreen : EWindowMode::Windowed);
+				U->ApplySettings(false);
+				U->SaveSettings();
+			}
+			break;
+		default: break;
+		}
+	}
+	FText Value(int32 Row) const
+	{
+		static const TCHAR* const Sizes[] = {TEXT("Small"), TEXT("Medium"), TEXT("Large")};
+		static const TCHAR* const Levels[] = {TEXT("Low"), TEXT("Medium"), TEXT("High"), TEXT("Epic")};
+		const UGameUserSettings* U = User();
+		switch (Row)
+		{
+		case Subtitles: return FText::FromString(Sizes[LSWOptions::Subtitles()]);
+		case Quality: { const int32 L = U ? U->GetOverallScalabilityLevel() : -1; return FText::FromString(Levels[L < 0 ? 2 : FMath::Min(L, 3)]); }
+		case Window: return FText::FromString(U && U->GetFullscreenMode() == EWindowMode::Windowed ? TEXT("Windowed") : TEXT("Full screen"));
+		default: return FText::GetEmpty();
+		}
+	}
+
+	virtual bool SupportsKeyboardFocus() const override { return true; }
+	virtual FReply OnKeyDown(const FGeometry&, const FKeyEvent& E) override
+	{
+		const FKey K = E.GetKey();
+		if (IsBack(K)) { if (OnBack) { OnBack(); } }
+		else if (IsUp(K)) { Sel = (Sel + Count - 1) % Count; }
+		else if (IsDown(K)) { Sel = (Sel + 1) % Count; }
+		else if (IsLeft(K)) { Step(-1); }
+		else if (IsRight(K)) { Step(1); }
+		else if (IsConfirm(K) && !E.IsRepeat()) { if (Sel == Back) { if (OnBack) { OnBack(); } } else { Step(1); } }
+		return FReply::Handled();
+	}
+	virtual FReply OnMouseMove(const FGeometry& Geo, const FPointerEvent& E) override
+	{
+		const int32 Row = RowAt(Geo, E);
+		if (Row >= 0) { Sel = Row; }
+		return FReply::Handled();
+	}
+	virtual FReply OnMouseButtonDown(const FGeometry& Geo, const FPointerEvent& E) override
+	{
+		const int32 Row = RowAt(Geo, E);
+		if (Row < 0) { return FReply::Handled(); }
+		Sel = Row;
+		if (Sel == Back) { if (OnBack) { OnBack(); } }
+		else { Step(E.GetEffectingButton() == EKeys::RightMouseButton ? -1 : 1); }
+		return FReply::Handled();
+	}
+	virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(1920, 1080); }
+	virtual int32 OnPaint(const FPaintArgs&, const FGeometry& Geo, const FSlateRect&, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle&, bool) const override
+	{
+		const float S = Geo.GetLocalSize().Y / 1080.f;
+		const FVector2D G = Geo.GetLocalSize();
+		FSlateDrawElement::MakeBox(Out, Layer, Geo.ToPaintGeometry(), &Flat, ESlateDrawEffect::None, FLinearColor(0.004f, 0.004f, 0.006f, 0.97f));
+		const FSlateFontInfo F = Font(S);
+		const float L = G.X * 0.075f, Top = G.Y * 0.32f, RowH = ListRow(F), VX = L + 400 * S;
+		Text(Out, Layer + 1, Geo, FVector2D(L, Top - 64 * S), FText::FromString(TEXT("OPTIONS")), Type(13 * S, TEXT("Medium"), 480), FLinearColor(Paper.R, Paper.G, Paper.B, 0.5f));
+		static const TCHAR* const Labels[] = {TEXT("Master volume"), TEXT("Music"), TEXT("Voices"), TEXT("Mouse sensitivity"), TEXT("Subtitles"), TEXT("Quality"), TEXT("Display"), TEXT("Back")};
+		TArray<FText> Items;
+		for (const TCHAR* T : Labels) { Items.Add(FText::FromString(T)); }
+		DrawList(Out, Layer + 1, Geo, FVector2D(L, Top), CapsAll(Items), Sel, S, F, Ink);
+		const float Mid = Measure(FText::FromString(TEXT("A")), F).Y * 0.52f;
+		for (int32 I = 0; I < Back; ++I)
+		{
+			const FVector2D At(VX, Top + I * RowH);
+			const FLinearColor C(Ink.R, Ink.G, Ink.B, I == Sel ? 1.f : 0.62f);
+			if (I <= Mouse)
+			{
+				const float V = Level(I), W = 220 * S;
+				Rule(Out, Layer + 1, Geo, At + FVector2D(0, Mid), W, 1.f * S, FLinearColor(C.R, C.G, C.B, 0.25f));
+				Rule(Out, Layer + 2, Geo, At + FVector2D(0, Mid), W * V, 2.f * S, C);
+				Text(Out, Layer + 2, Geo, At + FVector2D(W + 24 * S, 0), FText::AsNumber(FMath::RoundToInt(V * 10.f)), F, C);
+			}
+			else { Text(Out, Layer + 2, Geo, At, Caps(Value(I)), F, C); }
+		}
+		Text(Out, Layer + 1, Geo, FVector2D(L, Top + Count * RowH + 40 * S), FText::FromString(TEXT("LEFT / RIGHT  CHANGE      ESC  BACK")),
+			Type(12 * S, TEXT("Medium"), 300), FLinearColor(Paper.R, Paper.G, Paper.B, 0.4f));
+		return Layer + 4;
+	}
+private:
+	static FSlateFontInfo Font(float S) { return Type(16 * S, TEXT("Medium"), 300); }
+	int32 RowAt(const FGeometry& Geo, const FPointerEvent& E) const
+	{
+		const FVector2D P = Geo.AbsoluteToLocal(E.GetScreenSpacePosition());
+		const float S = Geo.GetLocalSize().Y / 1080.f;
+		const float Top = Geo.GetLocalSize().Y * 0.32f, RowH = ListRow(Font(S));
+		const int32 Row = FMath::FloorToInt((P.Y - Top + RowH * 0.25f) / RowH);
+		return P.X > Geo.GetLocalSize().X * 0.05f && P.X < Geo.GetLocalSize().X * 0.6f && Row >= 0 && Row < Count ? Row : -1;
+	}
+	FSlateColorBrush Flat{FLinearColor::White};
+};
+
+// =============================================================================================
+/** Pause (menus-and-settings.md): Resume, Options, Quit to title, Quit. */
 class SPauseMenu : public SLeafWidget
 {
 public:
@@ -259,7 +414,7 @@ public:
 	void Construct(const FArguments&) {}
 	TFunction<void(int32)> OnPick;
 	int32 Sel = 0;
-	TArray<FText> Items{FText::FromString(TEXT("Resume")), FText::FromString(TEXT("Quit to title")), FText::FromString(TEXT("Quit"))};
+	TArray<FText> Items{FText::FromString(TEXT("Resume")), FText::FromString(TEXT("Options")), FText::FromString(TEXT("Quit to title")), FText::FromString(TEXT("Quit"))};
 
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 	virtual FReply OnKeyDown(const FGeometry&, const FKeyEvent& E) override
@@ -292,14 +447,29 @@ class STitleMenu : public SLeafWidget
 public:
 	SLATE_BEGIN_ARGS(STitleMenu) {}
 	SLATE_END_ARGS()
-	void Construct(const FArguments&) { Refresh(); }
+	void Construct(const FArguments&)
+	{
+		Refresh();
+		GConfig->GetArray(TEXT("/Script/LastSeenWell.Credits"), TEXT("Line"), Credits, GGameIni);  // DefaultGame.ini
+	}
 
-	enum class EPage : uint8 { Main, NewSlot, LoadSlot, Confirm };
+	enum class EPage : uint8 { Main, NewSlot, LoadSlot, Confirm, Chapters, Credits };
 	TFunction<void(bool /*bNew*/, int32 /*Slot*/)> OnStart;  // a new run in Slot, or that slot's run continued
-	TFunction<void()> OnQuit;
+	TFunction<void(int32 /*Chapter*/)> OnChapter;             // a fresh run from ChapterTitles[Chapter], unsaved
+	TArray<FText> ChapterTitles;
+	TFunction<void()> OnQuit, OnOptions;
 	EPage Page = EPage::Main;
 	int32 Sel = 0, PendingSlot = -1;
-	float Alpha = 0.f;
+	float Alpha = 0.f, Time = 0.f;
+	/** The credits: "#Heading" lines start a group; the first line is the name. CreditsTime runs while they roll. */
+	TArray<FString> Credits;
+	float CreditsTime = 0.f;
+	static constexpr float CreditsSpeed = 46.f;  // 1080-px units a second
+	static float CreditsRow(const FString& L, int32 I) { return I == 0 ? 90.f : L.StartsWith(TEXT("#")) ? 86.f : 38.f; }
+	float CreditsLength() const { float H = 0.f; for (int32 I = 0; I < Credits.Num(); ++I) { H += CreditsRow(Credits[I], I); } return H; }
+	bool CreditsDone() const { return CreditsTime * CreditsSpeed > CreditsLength() + 1080.f; }
+
+	void SetBackdrop(UTexture2D* T) { Backdrop.SetResourceObject(T); bBackdrop = true; }
 
 	void Refresh()
 	{
@@ -323,10 +493,15 @@ public:
 			if (Latest >= 0) { I.Add(T(TEXT("Continue"))); }
 			I.Add(T(TEXT("New game")));
 			if (Latest >= 0) { I.Add(T(TEXT("Load"))); }
+			if (ChapterTitles.Num()) { I.Add(T(TEXT("Chapters"))); }
+			I.Add(T(TEXT("Options")));
+			if (Credits.Num()) { I.Add(T(TEXT("Credits"))); }
 			I.Add(T(TEXT("Quit")));
 			return I;
 		}
 		case EPage::Confirm: return {FText::FromString(FString::Printf(TEXT("Overwrite slot %d"), PendingSlot + 1)), T(TEXT("Back"))};
+		case EPage::Chapters: { TArray<FText> I = ChapterTitles; I.Add(T(TEXT("Back"))); return I; }
+		case EPage::Credits: return {T(TEXT("Back"))};
 		default:
 		{
 			TArray<FText> I(SlotText, UStoryState::SlotCount);
@@ -335,7 +510,7 @@ public:
 		}
 		}
 	}
-	void Go(EPage P) { Page = P; Sel = 0; }
+	void Go(EPage P) { Page = P; Sel = 0; CreditsTime = 0.f; }
 	void Pick()
 	{
 		const TArray<FText> I = Items();
@@ -346,6 +521,9 @@ public:
 			if (Item == TEXT("Continue") && OnStart) { OnStart(false, Latest); }
 			else if (Item == TEXT("New game")) { Go(EPage::NewSlot); }
 			else if (Item == TEXT("Load")) { Go(EPage::LoadSlot); }
+			else if (Item == TEXT("Chapters")) { Go(EPage::Chapters); }
+			else if (Item == TEXT("Options") && OnOptions) { OnOptions(); }
+			else if (Item == TEXT("Credits")) { Go(EPage::Credits); }
 			else if (Item == TEXT("Quit") && OnQuit) { OnQuit(); }
 			break;
 		case EPage::NewSlot:
@@ -360,6 +538,11 @@ public:
 		case EPage::Confirm:
 			if (Sel == 0 && OnStart) { OnStart(true, PendingSlot); } else { Go(EPage::NewSlot); }
 			break;
+		case EPage::Chapters:
+			if (Sel >= ChapterTitles.Num()) { Go(EPage::Main); }
+			else if (OnChapter) { OnChapter(Sel); }
+			break;
+		case EPage::Credits: Go(EPage::Main); break;  // any key or click skips them
 		}
 	}
 
@@ -381,21 +564,150 @@ public:
 		const float S = Geo.GetLocalSize().Y / 1080.f;
 		const FVector2D G = Geo.GetLocalSize();
 		FSlateDrawElement::MakeBox(Out, Layer, Geo.ToPaintGeometry(), &Flat, ESlateDrawEffect::None, FLinearColor(0.006f, 0.006f, 0.008f, 1));
+		if (bBackdrop)  // the empty bus stop (Scripts/build_title_backdrop.py), settling back over 40 s; dark under the menu
+		{
+			const UTexture2D* T = Cast<UTexture2D>(Backdrop.GetResourceObject());  // sized here: in the editor it is still compiling at BeginPlay
+			const FVector2D Img(T->GetSizeX(), T->GetSizeY()), Size = Img * FMath::Max(G.X / Img.X, G.Y / Img.Y) * (1.04f - 0.04f * FMath::Min(Time / 40.f, 1.f));
+			Box(Out, Layer, Geo, (G - Size) * 0.5f, Size, &Backdrop, FLinearColor(1, 1, 1, Alpha));
+		}
+		if (Page == EPage::Credits) { PaintCredits(Out, Layer + 1, Geo, S); return Layer + 4; }
 		// the name once, as plain text (menus-and-settings.md Rule 4): spaced light capitals, the menu under it, all on the left
 		const FText Name = FText::FromString(TEXT("LAST SEEN WELL"));
 		const FSlateFontInfo NF = Type(34 * S, TEXT("Light"), 640);
 		const float L = G.X * 0.075f, Y = G.Y * 0.4f;
 		Text(Out, Layer + 1, Geo, FVector2D(L, Y), Name, NF, FLinearColor(Paper.R, Paper.G, Paper.B, 0.94f * Alpha));
 		Rule(Out, Layer + 1, Geo, FVector2D(L, Y + 82 * S), 28 * S, 1.f * S, FLinearColor(Paper.R, Paper.G, Paper.B, 0.4f * Alpha));
-		DrawList(Out, Layer + 1, Geo, FVector2D(L, Y + 118 * S), CapsAll(Items()), Sel, S, Type(16 * S, TEXT("Medium"), 300), Ink, -1.f, Alpha);
+		TArray<FText> Shown = CapsAll(Items());
+		int32 At = Sel;
+		constexpr int32 Rows = 9;  // what fits under the name; a longer list scrolls with the selection
+		if (Shown.Num() > Rows)
+		{
+			const int32 First = FMath::Clamp(Sel - Rows / 2, 0, Shown.Num() - Rows);
+			Shown = TArray<FText>(Shown.GetData() + First, Rows);
+			At -= First;
+		}
+		DrawList(Out, Layer + 1, Geo, FVector2D(L, Y + 118 * S), Shown, At, S, Type(16 * S, TEXT("Medium"), 300), Ink, -1.f, Alpha);
 		return Layer + 4;
 	}
 private:
+	/** The credits roll up the middle over the dimmed backdrop, fading at the top and bottom edges. */
+	void PaintCredits(FSlateWindowElementList& Out, int32 Layer, const FGeometry& Geo, float S) const
+	{
+		const FVector2D G = Geo.GetLocalSize();
+		Box(Out, Layer, Geo, FVector2D::ZeroVector, G, &Flat, FLinearColor(0, 0, 0, 0.62f * Alpha));
+		float Y = G.Y - CreditsTime * CreditsSpeed * S;
+		for (int32 I = 0; I < Credits.Num(); ++I)
+		{
+			const float Row = CreditsRow(Credits[I], I) * S;
+			const bool bHead = I > 0 && Credits[I].StartsWith(TEXT("#"));
+			const FText T = I == 0 || bHead ? Caps(FText::FromString(Credits[I].RightChop(bHead ? 1 : 0))) : FText::FromString(Credits[I]);
+			const FSlateFontInfo F = I == 0 ? Type(34 * S, TEXT("Light"), 640) : bHead ? LabelFont(S) : Type(19 * S, TEXT("Light"));
+			const float Top = Y + Row - (bHead ? 30.f : I == 0 ? 60.f : 34.f) * S;  // a heading sits low in its row, after the gap
+			Y += Row;
+			if (Top < -60.f * S || Top > G.Y) { continue; }
+			const float Edge = FMath::Clamp(FMath::Min(Top, G.Y - Top) / (150.f * S), 0.f, 1.f);
+			Text(Out, Layer + 1, Geo, FVector2D((G.X - Measure(T, F).X) * 0.5f, Top), T, F,
+				FLinearColor(Paper.R, Paper.G, Paper.B, (bHead ? 0.5f : 0.92f) * Edge * Alpha));
+		}
+	}
 	FText SlotText[UStoryState::SlotCount];
 	bool bSlotUsed[UStoryState::SlotCount] = {};
 	int32 Latest = -1;
 	FSlateColorBrush Flat{FLinearColor::White};
+	FSlateBrush Backdrop;
+	bool bBackdrop = false;
 };
+
+// =============================================================================================
+void AStoryChapter::Animate(const FText& Speaker, const FText& Text)
+{
+	const AActor* Before = People.Say(GetWorld(), Speaker, Text, Player, Pov.ToString());
+	const AActor* Talker = People.Speaking.Get();
+	if (!Beats.IsValidIndex(Current) || Beats[Current].Camera || !Player) { return; }
+	if (!Talker) { SetView(nullptr); return; }  // a voice nobody in the room owns (a kiosk, a file): back to her
+	if (Talker != Player) { FrameShot(Talker, Player); return; }
+	// the POV speaks: over the shoulder of whoever spoke last, or the nearest visible person
+	const AActor* Listener = Before && Before != Player && !Before->IsHidden() ? Before : nullptr;
+	float Near = 900.f;
+	for (const FLSWCast::FMember& M : People.People)
+	{
+		const AActor* A = M.Actor.Get();
+		if (Listener || !A || A->IsHidden()) { continue; }
+		const float D = FVector::Dist(A->GetActorLocation(), Player->GetActorLocation());
+		if (D < Near) { Near = D; Listener = A; }
+	}
+	if (Listener) { FrameShot(Player, Listener); } else { SetView(nullptr); }
+}
+
+void AStoryChapter::FrameShot(const AActor* Speaker, const AActor* Listener)
+{
+	APlayerController* PC = GetWorld()->GetFirstPlayerController();
+	if (!PC || !Speaker || !Listener) { return; }
+	const FVector Face = FLSWCast::HeadOf(Speaker), Ear = FLSWCast::HeadOf(Listener);
+	FVector Dir = Face - Ear;
+	Dir.Z = 0.f;
+	const float Dist = Dir.Size();
+	if (Dist < 60.f || Dist > 900.f) { return; }
+	Dir /= Dist;
+	const FVector Right = FVector::CrossProduct(FVector::UpVector, Dir);
+	FVector Lens = Ear - Dir * 75.f + Right * 36.f + FVector(0, 0, 4);
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(LSWShot), false);
+	Q.AddIgnoredActor(Speaker);
+	Q.AddIgnoredActor(Listener);
+	Q.AddIgnoredActor(Player);
+	FHitResult Hit;
+	if (GetWorld()->SweepSingleByChannel(Hit, Face, Lens, FQuat::Identity, ECC_Camera, FCollisionShape::MakeSphere(14.f), Q))
+	{
+		Lens = Hit.Location + (Face - Hit.Location).GetSafeNormal() * 6.f;
+		if (FVector::Dist(Lens, Face) < 90.f) { return; }  // boxed in: keep the view it has
+	}
+	if (!ShotCamera)
+	{
+		FActorSpawnParameters P;
+		P.ObjectFlags |= RF_Transient;
+		ShotCamera = GetWorld()->SpawnActor<ACineCameraActor>(P);
+		if (!ShotCamera) { return; }
+		UCineCameraComponent* C = ShotCamera->GetCineCameraComponent();
+		C->Filmback.SensorWidth = 36.f;
+		C->Filmback.SensorHeight = 20.25f;
+		C->CurrentFocalLength = 40.f;
+		C->CurrentAperture = 2.2f;
+		C->FocusSettings.FocusMethod = ECameraFocusMethod::Manual;
+	}
+	// frame the face a little left of centre for the over-the-shoulder, eyes on the upper third
+	const FVector Aim = Face + Right * 10.f - FVector(0, 0, 6);
+	ShotCamera->SetActorLocationAndRotation(Lens, (Aim - Lens).Rotation());
+	ShotCamera->GetCineCameraComponent()->FocusSettings.ManualFocusDistance = FVector::Dist(Lens, Face);
+	PC->SetViewTargetWithBlend(ShotCamera, 0.f);  // a cut, as an editor would
+	if (PC->PlayerCameraManager) { PC->PlayerCameraManager->SetGameCameraCutThisFrame(); }   // and exposure snaps with it
+}
+
+static TAutoConsoleVariable<float> CVarFaceLight(TEXT("lsw.FaceLight"), 8.f,
+	TEXT("Candelas of the soft light that rides beside the live camera and lights only the people (0: off)."));
+
+void AStoryChapter::RigFaceLight()
+{
+	for (TActorIterator<AActor> It(GetWorld()); It; ++It)   // the people (cast, walkers, her) join channel 1; sets stay on 0
+	{
+		TArray<USkeletalMeshComponent*> Meshes;
+		It->GetComponents(Meshes);
+		for (USkeletalMeshComponent* M : Meshes) { M->SetLightingChannels(true, true, false); }
+	}
+	FaceLight = NewObject<UPointLightComponent>(this, TEXT("FaceLight"));
+	FaceLight->SetMobility(EComponentMobility::Movable);
+	FaceLight->SetupAttachment(GetRootComponent());
+	FaceLight->RegisterComponent();
+	FaceLight->SetIntensityUnits(ELightUnits::Candelas);
+	FaceLight->SetAttenuationRadius(900.f);
+	FaceLight->SetSourceRadius(40.f);
+	FaceLight->SetSoftSourceRadius(80.f);
+	FaceLight->SetUseTemperature(true);
+	FaceLight->SetTemperature(4600.f);
+	FaceLight->SetCastShadows(false);
+	FaceLight->SetVolumetricScatteringIntensity(0.f);
+	FaceLight->SetLightingChannels(false, true, false);
+	FaceLight->SetAbsolute(true, true, true);
+}
 
 // =============================================================================================
 AStoryChapter::AStoryChapter()
@@ -429,6 +741,8 @@ void AStoryChapter::BeginPlay()
 	if (Player) { Player->SetPlayable(false); }
 	Score = LSWSound::Score(this, Music);
 	LSWSound::RecordStart(this);
+	People.Gather(GetWorld(), Player);
+	RigFaceLight();
 	Enter(0);
 }
 
@@ -467,7 +781,14 @@ void AStoryChapter::SetView(AActor* Camera)
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
 	if (!PC) { return; }
 	AActor* Target = Camera ? Camera : static_cast<AActor*>(Player.Get());
-	if (Target && PC->GetViewTarget() != Target) { PC->SetViewTargetWithBlend(Target, bCurtainDown ? 0.f : 0.8f); }
+	if (!Target || PC->GetViewTarget() == Target) { return; }
+	// a blend through a wall (another room) flies the lens through it and drags the old room's exposure along for
+	// seconds (the Ch21 farewell came up white): cut, and tell the renderer so exposure snaps to the new shot
+	APlayerCameraManager* Cam = PC->PlayerCameraManager;
+	FCollisionQueryParams Q(SCENE_QUERY_STAT(LSWViewCut), false, Player.Get());
+	const bool bCut = bCurtainDown || !Cam || GetWorld()->LineTraceTestByChannel(Cam->GetCameraLocation(), Target->GetActorLocation(), ECC_Visibility, Q);
+	PC->SetViewTargetWithBlend(Target, bCut ? 0.f : 0.8f);
+	if (bCut && Cam) { Cam->SetGameCameraCutThisFrame(); }
 }
 
 void AStoryChapter::Apply(const TArray<FStoryEffect>& Effects)
@@ -594,6 +915,7 @@ void AStoryChapter::OnChosen(int32 Option)
 			Caption->Speaker = FText::GetEmpty();
 			Caption->Line = O.Reply;
 			const float Spoken = LSWSound::Speak(this, FText::FromName(Pov), O.Reply, Voice);
+			Animate(FText::FromName(Pov), O.Reply);
 			LineShown = FMath::Max(FMath::Clamp(1.2f + 0.05f * O.Reply.ToString().Len(), 1.5f, 8.0f), Spoken + 0.3f);
 			LineClock = 0.f;
 			LineIndex = 0;
@@ -608,16 +930,34 @@ void AStoryChapter::Shot(const FString& Name)
 	bool bTaken = false;
 	ShotsTaken.Add(FString::Printf(TEXT("%d_%s"), Current, *Name), &bTaken);
 	if (bTaken) { return; }  // once per beat
-	FScreenshotRequest::RequestScreenshot(FString::Printf(TEXT("%s_%02d_%s"), *UGameplayStatics::GetCurrentLevelName(this), ShotCount++, *Name), true, false);
+	const FString File = FString::Printf(TEXT("%s_%02d_%s"), *UGameplayStatics::GetCurrentLevelName(this), ShotCount++, *Name);
+	LSWClip::Shot(File);
+	if (FParse::Param(FCommandLine::Get(), TEXT("NoShots"))) { return; }  // -NoShots: a recorded run, no screenshot hitches
+	FScreenshotRequest::RequestScreenshot(File, true, false);
 }
 
 void AStoryChapter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (FaceLight)   // up and to the right of the lens, a little behind it: a key from the camera's side
+	{
+		const APlayerController* PC = GetWorld()->GetFirstPlayerController();
+		if (const APlayerCameraManager* Cam = PC ? PC->PlayerCameraManager.Get() : nullptr)
+		{
+			FaceLight->SetWorldLocation(Cam->GetCameraLocation() + Cam->GetCameraRotation().RotateVector(FVector(-20.f, 45.f, 35.f)));
+		}
+		FaceLight->SetIntensity(CVarFaceLight.GetValueOnGameThread());
+	}
 	if (!Caption || !Beats.IsValidIndex(Current)) { return; }
 	BeatTime += DeltaSeconds;
 	const FStoryBeat& B = Beats[Current];
 	LSWSound::Ride(Score, Caption->Curtain);
+	if (Player)
+	{
+		// the waypoint: what this beat wants used, until it is
+		const bool bGoal = B.Kind == EStoryBeatKind::Use && B.Target && !bUsed;
+		Player->SetGoal(bGoal ? B.Target.Get() : nullptr, bGoal ? B.Target->Verb : FText::GetEmpty());
+	}
 	// the shade under the lines holds through a run of lines (the choice screen shades its own options), then eases off
 	const bool bWords = B.Kind == EStoryBeatKind::Lines;
 	Caption->Scrim = FMath::FInterpConstantTo(Caption->Scrim, bWords ? 1.f : 0.f, DeltaSeconds, bWords ? 3.f : 1.2f);
@@ -679,7 +1019,9 @@ void AStoryChapter::Tick(float DeltaSeconds)
 			for (AActor* A : N.Hide) { if (A) { A->SetActorHiddenInGame(true); } }
 			Caption->Speaker = N.Speaker;
 			Caption->Line = N.Text;
+			LSWClip::Shot(LSWSound::VoiceKey(N.Speaker, N.Text));  // a trailer clip can start on a line itself (its key), voiced or not
 			const float Spoken = LSWSound::Speak(this, N.Speaker, N.Text, Voice);  // voice.md: the clip sets the line's time
+			Animate(N.Speaker, N.Text);
 			LineShown = FMath::Max(FMath::Clamp(1.2f + 0.05f * N.Text.ToString().Len(), 1.5f, 8.0f), Spoken + 0.3f);  // dialogue-and-choices.md line_time
 		}
 		break;
@@ -690,6 +1032,7 @@ void AStoryChapter::Tick(float DeltaSeconds)
 		{
 			ChoiceScreen->Update(DeltaSeconds);
 			if (BeatTime > 1.2f && BeatTime - DeltaSeconds <= 1.2f) { Shot(B.bAegis ? TEXT("aegis") : TEXT("choice")); }
+			if (BeatTime == DeltaSeconds && B.Options.Num()) { LSWClip::Shot(LSWSound::VoiceKey(FText::GetEmpty(), B.Options[0].Label)); }  // trailer: by its first option
 			if (bAutoPlay) { AutoPlay(DeltaSeconds); }
 			break;
 		}
@@ -729,6 +1072,8 @@ void AStoryChapter::Tick(float DeltaSeconds)
 		if (BeatTime > 1.3f && !bLeaving)
 		{
 			bLeaving = true;
+			UStoryState* Story = UStoryState::Of(this);
+			if (B.NextLevel.IsNone() && Story) { Story->bCredits = true; }  // an ending: the title rolls the credits
 			LSWOpenLevel(this, B.NextLevel.IsNone() ? FName(TEXT("Title")) : B.NextLevel);
 		}
 		break;
@@ -828,15 +1173,61 @@ ALSWGameMode::ALSWGameMode()
 void ALSWGameMode::BeginPlay()
 {
 	Super::BeginPlay();
-	if (FAudioDevice* Device = GetWorld()->GetAudioDeviceRaw()) { Device->SetTransientPrimaryVolume(FMath::Pow(10.f, MixGainDb / 20.f)); }
+	LSWOptions::ApplyAudio();  // the mix lift times the player's master volume
+	if (UGameplayStatics::GetCurrentLevelName(this) != TEXT("Title")) { SpawnLook(); }
 	bPerf = FParse::Param(FCommandLine::Get(), TEXT("LSWPerf"));
 	GapNext = UGameplayStatics::ParseOption(OptionsString, TEXT("lswnext"));
 	SetActorTickEnabled(bPerf || !GapNext.IsEmpty());
 	if (bPerf) { ShotHandle = FScreenshotRequest::OnScreenshotRequestProcessed().AddWeakLambda(this, [this] { bShotFrame = true; }); }
 }
 
+/**
+ * The game's look (art bible: "light on black glass"): one unbound post-process volume under each map's own (priority -1,
+ * so the Prologue's tuned volume still wins where it sets a value). Deeper toe and a little contrast so the white rooms have
+ * shadows, highlights held back by local exposure so walls never clip, cool shadows and warm highlights, AO, vignette, grain.
+ * Every value is in DefaultGame.ini [/Script/LastSeenWell.Look] so the grade is tuned without a build.
+ */
+void ALSWGameMode::SpawnLook()
+{
+	auto F = [](const TCHAR* Key, float Default) { float V = Default; GConfig->GetFloat(TEXT("/Script/LastSeenWell.Look"), Key, V, GGameIni); return V; };
+	if (F(TEXT("Enabled"), 1.f) <= 0.f) { return; }
+	APostProcessVolume* V = GetWorld()->SpawnActor<APostProcessVolume>();
+	if (!V) { return; }
+	V->SetFlags(RF_Transient);
+	V->bUnbound = true;
+	V->Priority = -1.f;
+	FPostProcessSettings& S = V->Settings;
+	const float Contrast = F(TEXT("Contrast"), 1.08f), Saturation = F(TEXT("Saturation"), 0.94f), Cool = F(TEXT("ShadowCool"), 0.03f), Warm = F(TEXT("HighlightWarm"), 0.03f);
+	S.bOverride_ColorContrast = true;        S.ColorContrast = FVector4(Contrast, Contrast, Contrast, 1.f);
+	S.bOverride_ColorSaturation = true;      S.ColorSaturation = FVector4(Saturation, Saturation, Saturation, 1.f);
+	S.bOverride_ColorGainShadows = true;     S.ColorGainShadows = FVector4(1.f - Cool, 1.f, 1.f + Cool, 1.f);
+	S.bOverride_ColorGainHighlights = true;  S.ColorGainHighlights = FVector4(1.f + Warm, 1.f, 1.f - Warm, 1.f);
+	// white balance between the homes' 3000-3500 K lamps and the clinic's 5000 K tubes, as a camera would set it: at the
+	// default 6500 K every lamp-lit room rendered amber and the lamps' cream and butter walls came up orange
+	S.bOverride_WhiteTemp = true;            S.WhiteTemp = F(TEXT("WhiteTemp"), 5000.f);
+	S.bOverride_FilmToe = true;              S.FilmToe = F(TEXT("FilmToe"), 0.62f);
+	S.bOverride_FilmShoulder = true;         S.FilmShoulder = F(TEXT("FilmShoulder"), 0.24f);
+	S.bOverride_LocalExposureHighlightContrastScale = true; S.LocalExposureHighlightContrastScale = F(TEXT("HighlightContrast"), 0.72f);
+	S.bOverride_LocalExposureShadowContrastScale = true;    S.LocalExposureShadowContrastScale = F(TEXT("ShadowContrast"), 1.f);
+	S.bOverride_AutoExposureBias = true;     S.AutoExposureBias = F(TEXT("ExposureBias"), -0.35f);
+	S.bOverride_AmbientOcclusionIntensity = true; S.AmbientOcclusionIntensity = F(TEXT("AOIntensity"), 0.7f);
+	S.bOverride_AmbientOcclusionRadius = true;    S.AmbientOcclusionRadius = F(TEXT("AORadius"), 120.f);
+	S.bOverride_VignetteIntensity = true;    S.VignetteIntensity = F(TEXT("Vignette"), 0.42f);
+	S.bOverride_FilmGrainIntensity = true;   S.FilmGrainIntensity = F(TEXT("Grain"), 0.12f);
+	S.bOverride_BloomIntensity = true;       S.BloomIntensity = F(TEXT("Bloom"), 0.55f);
+	// the world sorts volumes by priority only when they register, which spawning already did at priority 0 (tied with a
+	// map's own volume and inserted after it, so the prologue's manual exposure went black): register again at -1
+	V->ReregisterAllComponents();
+}
+
 void LSWOpenLevel(const UObject* WorldContext, FName Next)
 {
+	// a UI-only menu (title, pause, a choice) makes the viewport ignore game input, and that outlives the level: hand it back
+	if (APlayerController* PC = UGameplayStatics::GetPlayerController(WorldContext, 0))
+	{
+		PC->SetInputMode(FInputModeGameOnly());
+		PC->SetShowMouseCursor(false);
+	}
 	UGameplayStatics::OpenLevel(WorldContext, TEXT("/Engine/Maps/Entry"), true, TEXT("game=/Script/LastSeenWell.LSWGameMode?lswnext=") + Next.ToString());
 }
 
@@ -853,6 +1244,14 @@ void ALSWGameMode::Tick(float DeltaSeconds)
 	const bool bShot = bShotFrame;
 	bShotFrame = false;
 	if (PerfAge < 3.f || bShot) { return; }  // the map's first seconds are loading and shader warm-up, not play
+	static float ProfileAt = [] { float V = -1.f; FParse::Value(FCommandLine::Get(), TEXT("LSWProfileAt="), V); return V; }();  // one GPU pass breakdown, in the log
+	if (ProfileAt > 0.f && PerfAge >= ProfileAt)
+	{
+		ProfileAt = -1.f;
+		FString Cmd = TEXT("ProfileGPU");  // -LSWExec="<console command>" runs that instead
+		FParse::Value(FCommandLine::Get(), TEXT("LSWExec="), Cmd, false);
+		GEngine->Exec(GetWorld(), *Cmd);
+	}
 	const float Ms = DeltaSeconds * 1000.f;
 	for (FPerf* P : {&Window, &Map})
 	{
@@ -913,8 +1312,21 @@ void ALSWPlayerController::TogglePause()
 	Menu->OnPick = [this](int32 Pick)
 	{
 		if (Pick == 0) { TogglePause(); return; }
+		if (Pick == 1)
+		{
+			Options = SNew(SOptionsMenu);
+			Options->OnBack = [this]
+			{
+				if (GEngine && GEngine->GameViewport && Options) { GEngine->GameViewport->RemoveViewportWidgetContent(Options.ToSharedRef()); }
+				Options.Reset();
+				FocusMenu(this, Menu);
+			};
+			if (GEngine && GEngine->GameViewport) { GEngine->GameViewport->AddViewportWidgetContent(Options.ToSharedRef(), 51); }
+			FocusMenu(this, Options);
+			return;
+		}
 		SetPause(false);
-		if (Pick == 1) { LSWOpenLevel(this, TEXT("Title")); }
+		if (Pick == 2) { LSWOpenLevel(this, TEXT("Title")); }
 		else { FPlatformMisc::RequestExit(false); }
 	};
 	if (GEngine && GEngine->GameViewport) { GEngine->GameViewport->AddViewportWidgetContent(Menu.ToSharedRef(), 50); }
@@ -927,6 +1339,8 @@ void ALSWPlayerController::TogglePause()
 
 void ALSWPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	if (Options && GEngine && GEngine->GameViewport) { GEngine->GameViewport->RemoveViewportWidgetContent(Options.ToSharedRef()); }
+	Options.Reset();
 	if (Menu && GEngine && GEngine->GameViewport) { GEngine->GameViewport->RemoveViewportWidgetContent(Menu.ToSharedRef()); }
 	Menu.Reset();
 	Super::EndPlay(EndPlayReason);
@@ -943,9 +1357,33 @@ void ATitleDirector::BeginPlay()
 {
 	Super::BeginPlay();
 	Menu = SNew(STitleMenu);
+	if (Backdrop) { Menu->SetBackdrop(Backdrop); }
+	for (const FTitleChapter& C : Chapters) { Menu->ChapterTitles.Add(C.Title); }
+	Menu->OnChapter = [this](int32 I)
+	{
+		UStoryState* Story = UStoryState::Of(this);
+		if (bStarted || Menu->Alpha < 0.9f || !Story || !Chapters.IsValidIndex(I)) { return; }
+		bStarted = true;
+		Story->Reset();
+		Story->SetSlot(UStoryState::NoSlot);  // the three slots keep the player's own runs
+		LSWOpenLevel(this, Chapters[I].Level);
+	};
 	Score = LSWSound::Score(this, TEXT("mus_title"));
 	LSWSound::RecordStart(this);
 	Menu->OnQuit = [] { FPlatformMisc::RequestExit(false); };
+	LSWOptions::ApplyAudio();
+	Menu->OnOptions = [this]
+	{
+		Options = SNew(SOptionsMenu);
+		Options->OnBack = [this]
+		{
+			if (GEngine && GEngine->GameViewport && Options) { GEngine->GameViewport->RemoveViewportWidgetContent(Options.ToSharedRef()); }
+			Options.Reset();
+			FocusMenu(GetWorld()->GetFirstPlayerController(), Menu);
+		};
+		if (GEngine && GEngine->GameViewport) { GEngine->GameViewport->AddViewportWidgetContent(Options.ToSharedRef(), 31); }
+		FocusMenu(GetWorld()->GetFirstPlayerController(), Options);
+	};
 	Menu->OnStart = [this](bool bNew, int32 Slot)
 	{
 		if (bStarted || Menu->Alpha < 0.9f) { return; }
@@ -958,6 +1396,12 @@ void ATitleDirector::BeginPlay()
 		Story->SetSlot(Slot);
 		LSWOpenLevel(this, FirstLevel);
 	};
+	if (UStoryState* Story = UStoryState::Of(this); Story && Story->bCredits && Menu->Credits.Num())
+	{
+		Story->bCredits = false;
+		bRolled = true;
+		Menu->Go(STitleMenu::EPage::Credits);
+	}
 	if (GEngine && GEngine->GameViewport) { GEngine->GameViewport->AddViewportWidgetContent(Menu.ToSharedRef(), 30); }
 	if (APlayerController* PC = GetWorld()->GetFirstPlayerController())
 	{
@@ -970,6 +1414,7 @@ void ATitleDirector::BeginPlay()
 
 void ATitleDirector::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	if (Options && GEngine && GEngine->GameViewport) { GEngine->GameViewport->RemoveViewportWidgetContent(Options.ToSharedRef()); }
 	if (Menu && GEngine && GEngine->GameViewport) { GEngine->GameViewport->RemoveViewportWidgetContent(Menu.ToSharedRef()); }
 	LSWSound::RecordStop(this);
 	Super::EndPlay(EndPlayReason);
@@ -979,9 +1424,45 @@ void ATitleDirector::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	Clock += DeltaSeconds;
-	if (Menu) { Menu->Alpha = FMath::Clamp(Clock / 1.5f, 0.f, 1.f); }
+	if (Menu) { Menu->Alpha = FMath::Clamp(Clock / 1.5f, 0.f, 1.f); Menu->Time = Clock; }
+	if (Menu && Menu->Page == STitleMenu::EPage::Credits)
+	{
+		Menu->CreditsTime += DeltaSeconds;
+		const float C = Menu->CreditsTime;
+		if ((bRolled && FParse::Param(FCommandLine::Get(), TEXT("PrologueAutoPlay"))) || FParse::Param(FCommandLine::Get(), TEXT("ShowCredits")))
+		{
+			for (const float At : {4.f, 16.f, 30.f})  // self-play evidence of the roll
+			{
+				if (C > At && C - DeltaSeconds <= At)
+				{
+					const FString File = FString::Printf(TEXT("credits_%02d"), int32(At));
+					LSWClip::Shot(File);
+					if (!FParse::Param(FCommandLine::Get(), TEXT("NoShots"))) { FScreenshotRequest::RequestScreenshot(File, true, false); }
+				}
+			}
+		}
+		if (Menu->CreditsDone()) { Menu->Go(STitleMenu::EPage::Main); }
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShowCredits")) && Menu && Clock > 1.6f && Clock - DeltaSeconds <= 1.6f) { Menu->Go(STitleMenu::EPage::Credits); }
 	LSWSound::Ride(Score, 1.f - FMath::Clamp(Clock / 4.f, 0.f, 1.f));  // the piece rises slower than the name
-	if (FParse::Param(FCommandLine::Get(), TEXT("PrologueAutoPlay")) && Clock > 2.5f && !bStarted && Menu)
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShowOptions")) && Menu)  // self-play evidence of the options screen
+	{
+		if (Clock > 1.6f && Clock - DeltaSeconds <= 1.6f && Menu->OnOptions) { Menu->OnOptions(); }
+		if (Clock > 2.1f && Clock - DeltaSeconds <= 2.1f) { FScreenshotRequest::RequestScreenshot(TEXT("options"), true, false); }
+		if (Clock > 2.4f && Clock - DeltaSeconds <= 2.4f && Options && Options->OnBack) { Options->OnBack(); }
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("ShowChapters")) && Menu)  // self-play evidence: the page, then its 15th level
+	{
+		if (Clock > 1.6f && Clock - DeltaSeconds <= 1.6f) { Menu->Go(STitleMenu::EPage::Chapters); Menu->Sel = 14; }
+		if (Clock > 2.1f && Clock - DeltaSeconds <= 2.1f) { FScreenshotRequest::RequestScreenshot(TEXT("chapters"), true, false); }
+		if (Clock > 2.4f && Clock - DeltaSeconds <= 2.4f && Menu->OnChapter) { Menu->OnChapter(Menu->Sel); }
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("PrologueAutoPlay")) && bRolled && Menu && Menu->Page == STitleMenu::EPage::Main)
+	{
+		FPlatformMisc::RequestExit(false);  // self-play reached an ending and the credits: done
+		return;
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("PrologueAutoPlay")) && Clock > 2.5f && !bStarted && Menu && !bRolled)
 	{
 		// self-play: a new run in slot 1 (or -Continue the latest)
 		if (Clock < 2.6f) { FScreenshotRequest::RequestScreenshot(TEXT("title"), true, false); }

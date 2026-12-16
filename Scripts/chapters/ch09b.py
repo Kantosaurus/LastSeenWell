@@ -9,7 +9,7 @@ ch = Chapter("Ch09b", "Chapter 9 · The Night Desk", pov="Julian", ambience="off
 
 # The Floor (L2): booths along the north wall, the key-room door on the west wall, the pantry through the east wall.
 # 9 x 10 m of the open-plan floor (it runs on south, past the booths and desks).
-ch.room("Floor", 0, -400, 900, 600, h=300, floor="carpet", walls="white", light="cold")
+ch.room("Floor", 0, -400, 900, 600, h=300, floor="carpet", walls="white", light="cold", place="aegis_floor")
 ch.opening("Floor", "E", 250, 350)
 ch.prop("KeyRoomDoor", (0, 180, 0), (8, 300, 210), "metal")
 ch.prop("BoothDesk", (100, 480, 0), (400, 560, 75), "metal")
@@ -17,7 +17,10 @@ ch.prop("BoothScreen", (200, 545, 75), (300, 552, 130), "screen")
 ch.prop("BoothDivider", (400, 420, 0), (408, 600, 140), "fabric")
 ch.prop("BoothDesk2", (500, 480, 0), (800, 560, 75), "metal")
 ch.prop("BoothScreen2", (600, 545, 75), (700, 552, 130), "screen")
-ch.thing("Reader", (15, 320, 110), "Try the badge", size=(4, 10, 14), mat="dark")
+ch.thing("Reader", (4, 320, 110), "Try the badge", size=(4, 10, 14), mat="dark")
+ch.prop("DoorFrame", (0, 174, 0), (4, 306, 216), "dark")   # the key-room door read as a slab on a bare wall: frame, sign, extinguisher
+ch.prop("ExitSign", (2, 215, 226), (6, 265, 240), "green")
+ch.prop("Extinguisher", (0, 350, 15), (26, 366, 75), "red", "/Game/Custom/Models/lsw_extinguisher/@180")   # tools/blender/extinguisher.py, on its bracket
 ch.thing("Booth", (250, 492, 77), "Search row 27", size=(40, 20, 2), mat="screen")
 ch.point("ReaderSpot", (60, 320), yaw=180)
 ch.point("BoothAisle", (250, 380), yaw=90)
@@ -25,7 +28,7 @@ ch.point("PantryDoor", (850, 320), yaw=0)
 ch.camera("ReaderCam", (220, 430, 180), look_at=(15, 300, 110))
 ch.camera("BoothCam", (110, 300, 170), look_at=(250, 520, 110))
 
-ch.room("Pantry", 900, 0, 1200, 400, h=300, floor="tile", walls="white", light="cold")
+ch.room("Pantry", 900, 0, 1200, 400, h=300, floor="tile", walls="white", light="cold", place="aegis_pantry")
 ch.opening("Pantry", "W", 250, 350)
 ch.prop("Counter", (1110, 40, 0), (1190, 360, 90), "wood")
 ch.thing("Kettle", (1118, 200, 98), "Make a coffee", size=(16, 16, 22), mat="metal", shape="cylinder")
@@ -33,7 +36,7 @@ ch.person("Vance", (1000, 330), yaw=295, hidden=True)
 ch.camera("PantryCam", (950, 70, 170), look_at=(1040, 280, 150))
 
 # Julian and Leo's flat: the table with the radio, the washing machine.
-ch.room("Flat", 0, 1000, 500, 1400, floor="floor", walls="paint", light="warm")  # HDB kitchen-dining, 5 x 4 m
+ch.room("Flat", 0, 1000, 500, 1400, floor="floor", walls="paint", light="warm", place="leo_kitchen")  # HDB kitchen-dining, 5 x 4 m
 ch.window("Flat", "N", 200, 400, time="day")
 ch.prop("Table", (100, 1230, 0), (260, 1360, 74), "wood")
 ch.prop("Radio", (150, 1280, 74), (185, 1298, 92), "dark")

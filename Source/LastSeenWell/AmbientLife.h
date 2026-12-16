@@ -40,6 +40,8 @@ private:
 	int32 Next = 0;
 	float Waited = 0.f;
 	float CurrentSpeed = 0.f;
+	float StepDistance = 0.f;  // walked since the last footstep
+	int32 LastStepTake = 0;
 };
 
 UENUM(BlueprintType)
@@ -90,4 +92,5 @@ private:
 	FRandomStream Random{4417};
 	FVector HopFrom, HopTo;
 	float HopClock = 0.f;
+	float CutAt = 0.f, CutLevel = 1.f;  // Flicker at a TV's rate: when the picture next cuts, and how bright it is now
 };

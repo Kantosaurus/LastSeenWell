@@ -6,6 +6,7 @@
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
 #include "Misc/Paths.h"
+#include "Options.h"
 #include "Rendering/DrawElements.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/SLeafWidget.h"
@@ -147,7 +148,7 @@ namespace LSW
 		const FVector2D G = Geo.GetLocalSize();
 		const float H = G.Y - Top;
 		const TArray<FSlateGradientStop> Stops{FSlateGradientStop(FVector2f(0, 0), FLinearColor(0, 0, 0, 0)),
-			FSlateGradientStop(FVector2f(0, H * 0.55f), FLinearColor(0, 0, 0, 0.42f * Alpha)), FSlateGradientStop(FVector2f(0, H), FLinearColor(0, 0, 0, 0.56f * Alpha))};
+			FSlateGradientStop(FVector2f(0, H * 0.45f), FLinearColor(0, 0, 0, 0.55f * Alpha)), FSlateGradientStop(FVector2f(0, H), FLinearColor(0, 0, 0, 0.72f * Alpha))};
 		FSlateDrawElement::MakeGradient(Out, Layer, Geo.ToPaintGeometry(FVector2f(G.X, H), FSlateLayoutTransform(FVector2f(0, Top))), Stops, Orient_Horizontal);
 	}
 
@@ -183,20 +184,21 @@ public:
 		using namespace LSW;
 		const float S = Geo.GetLocalSize().Y / 1080.f;
 		const FVector2D G = Geo.GetLocalSize();
-		LSW::Shade(Out, Layer, Geo, G.Y - 300 * S, FMath::Max(Scrim, Line.IsEmpty() ? 0.f : LineAlpha) * (1.f - Curtain));
+		LSW::Shade(Out, Layer, Geo, G.Y - 330 * S * LSWOptions::SubtitleScale(), FMath::Max(Scrim, Line.IsEmpty() ? 0.f : LineAlpha) * (1.f - Curtain));
 		if (Curtain > 0.f) { FSlateDrawElement::MakeBox(Out, Layer, Geo.ToPaintGeometry(), &Flat, ESlateDrawEffect::None, FLinearColor(0, 0, 0, Curtain)); }
 		if (CardAlpha > 0.f && !Card.IsEmpty()) { LSW::Card(Out, Layer + 1, Geo, Card, CardAlpha); }
 		if (LineAlpha > 0.f && !Line.IsEmpty())
 		{
-			// subtitles: plain sans, centred low, no box or shade; the speaker above in small spaced capitals
-			const FSlateFontInfo F = Type(25 * S), N = LabelFont(S);
+			// subtitles: centred low over the shade, sized by the player's option; the speaker above in spaced capitals, large enough to read at a glance
+			const float K = LSWOptions::SubtitleScale();
+			const FSlateFontInfo F = Type(26 * S * K), N = Type(16 * S * K, TEXT("SemiBold"), 220);
 			const TArray<FText> Rows = Wrap(Line, F, G.X * 0.5f);
 			const float RowH = F.Size * 1.36f * (96.f / 72.f);
 			const float Bottom = G.Y - 84 * S, TopRow = Bottom - Rows.Num() * RowH;
 			if (!Speaker.IsEmpty())
 			{
 				const FText Name = Caps(Speaker);
-				Lit(Out, Layer + 1, Geo, FVector2D((G.X - Measure(Name, N).X) / 2, TopRow - N.Size * 2.2f), Name, N, FLinearColor(Paper.R, Paper.G, Paper.B, 0.75f * LineAlpha));
+				Lit(Out, Layer + 1, Geo, FVector2D((G.X - Measure(Name, N).X) / 2, TopRow - N.Size * 2.1f), Name, N, FLinearColor(0.93f, 0.82f, 0.66f, 0.92f * LineAlpha));
 			}
 			for (int32 I = 0; I < Rows.Num(); ++I)
 			{

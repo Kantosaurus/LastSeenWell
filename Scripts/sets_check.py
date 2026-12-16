@@ -73,7 +73,7 @@ def check_b():
         DRESSERS[kind](ch, "Area", seed=0)
         problems = list(ch.check())
         looks = sum(1 for t in ch.things.values() if "examine" in t)
-        if len(ch.props) < 8:
+        if len(ch.props) < 5:  # a prop is a whole modelled piece now (a sofa, a rack), no longer a box part
             problems.append(f"only {len(ch.props)} props")
         if looks < 2:
             problems.append(f"only {looks} things to look at")

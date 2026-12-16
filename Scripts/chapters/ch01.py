@@ -7,9 +7,10 @@ from sets import dress
 ch = Chapter("Ch01", "Chapter 1 · Introduction", pov="Julian", ambience="room")
 
 # Leo's three-room flat in Jacinto: living room (upright piano), hall (the mat), kitchen (table, fruit bowl, calendar).
-ch.room("Living", 0, 0, 500, 450, light="warm")
-ch.room("Hall", 500, 0, 700, 450, light="dim")
-ch.room("Kitchen", 0, 450, 500, 800, floor="tile", light="dim")
+ch.room("Living", 0, 0, 500, 450, light="warm", place="leo_living")
+ch.room("Hall", 500, 0, 700, 450, light="dim", place="leo_hall")
+ch.room("Kitchen", 0, 450, 500, 800, floor="tile", light="dim", place="leo_kitchen")
+ch.window("Kitchen", "N", 150, 350, time="day")                # the block across, laundry on its poles
 ch.opening("Living", "E", 180, 280); ch.opening("Hall", "W", 180, 280)
 ch.opening("Living", "N", 140, 320); ch.opening("Kitchen", "S", 140, 320)
 ch.window("Living", "S", 150, 350, time="day")
@@ -29,7 +30,7 @@ ch.person("LeoKitchen", (300, 735), yaw=-90, hidden=True)
 ch.thing("Keys", (80, 225, 72), "Play the twelve bars", size=(20, 140, 6), mat="white")
 ch.thing("Letter", (220, 595, 76), "Read the letter", size=(21, 30, 2), mat="paper")
 ch.thing("Form", (305, 635, 75), "Read the form", size=(21, 30, 1), mat="paper", hidden=True, enabled=False)
-ch.thing("Calendar", (60, 462, 140), "Tear off today's page", size=(30, 2, 40), mat="paper")
+ch.thing("Calendar", (60, 452, 140), "Tear off today's page", size=(30, 2, 40), mat="paper")
 ch.thing("Chair", (250, 550, 23), "Sit down", size=(44, 40, 46), mat="wood")
 
 ch.point("Night", (250, 495), yaw=90)
@@ -45,11 +46,12 @@ ch.examine("NicheNotice", (651, 222, 2), "The columbarium's envelope. Niche C-4-
            verb="Look at the envelope", size=(22, 15, 1))
 dress(ch, "Living", "hdb_living")
 dress(ch, "Kitchen", "hdb_kitchen", entry="W")
+dress(ch, "Hall", "bare")
 
 # 07:10, the twelve bars. The input stops on the first chord of bar twelve whatever the player presses.
 ch.card("Day 1 · 07:10")
 ch.use("Keys")
-ch.lines([line("JULIAN", "Same place. Don't show me. I want to get there myself.", pause=1.2)])
+ch.lines([line("JULIAN", "Same place. Don't show me. I want to get there myself.", pause=13.5)])   # after the twelve bars (sfx_piano, 13 s)
 
 # Two envelopes on the mat. Leo opens Aegis's first, in the hall, his back to the room.
 ch.lines([line("LEO", "Give me a minute.", pause=1.0)], camera="HallBack", hide=["LeoPiano"], show=["LeoHall"])

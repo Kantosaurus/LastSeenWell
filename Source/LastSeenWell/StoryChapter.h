@@ -3,6 +3,7 @@
 #include "GameFramework/Actor.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/PlayerController.h"
+#include "LSWBodyAnim.h"
 #include "StoryChapter.generated.h"
 
 class AEveningCharacter;
@@ -11,6 +12,7 @@ class SCaption;
 class SChoiceScreen;
 class SPhoneScreen;
 class SPauseMenu;
+class SOptionsMenu;
 class STitleMenu;
 
 /** Holds when the fact Key equals Value (or does not, with bNegate). Key "band.PTL" reads a band. */
@@ -137,6 +139,26 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
+	/**
+	 * The people (design/gdd/characters.md): every story MetaHuman in the map gets ULSWBodyAnim (idle, head turns, blinks,
+	 * lip-sync). A line's speaker is found by its actor tags (the builder's label, e.g. "LeoFront") or its MetaHuman's name.
+	 */
+	FLSWCast People;
+	/** The speaker's face plays the line's bake (Scripts/bake_lipsync.py); everyone near turns toward the speaker. */
+	void Animate(const FText& Speaker, const FText& Text);
+	/**
+	 * A line with no authored camera is framed over the listener's shoulder onto the speaker's face (shot and reverse
+	 * shot, shallow focus). The camera is pulled in front of any wall between them; a beat's own camera always wins.
+	 */
+	void FrameShot(const AActor* Speaker, const AActor* Listener);
+	UPROPERTY(Transient) TObjectPtr<class ACineCameraActor> ShotCamera;
+	/**
+	 * The face light: a soft, shadowless lamp that rides beside whatever camera is live and lights the people only
+	 * (lighting channel 1, which every skeletal mesh in the map joins). Rooms keep their own light and mood; faces stop
+	 * going black against a window or a dark platform. lsw.FaceLight sets its candelas (0: off).
+	 */
+	UPROPERTY(Transient) TObjectPtr<class UPointLightComponent> FaceLight;
+	void RigFaceLight();
 	void Enter(int32 Index);
 	void Next() { Enter(Current + 1); }
 	void Jump(FName Label);
@@ -194,6 +216,7 @@ private:
 	 *  5 s and as a summary when the map ends, so self-play runs can be profiled map by map. */
 	struct FPerf { int32 Frames = 0; double Ms = 0, Game = 0, Render = 0, Gpu = 0; float Worst = 0; int32 Hitches = 0; };
 	void LogPerf(const TCHAR* Kind, const FPerf& P) const;
+	void SpawnLook();
 	bool bPerf = false;
 	float PerfAge = 0.f;
 	FPerf Window, Map;
@@ -217,9 +240,19 @@ protected:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 private:
 	TSharedPtr<SPauseMenu> Menu;
+	TSharedPtr<SOptionsMenu> Options;
 };
 
-/** The title screen: New game, Continue (when a save exists), Quit. -PrologueAutoPlay starts a new game. */
+/** One playable level on the title's Chapters page. */
+USTRUCT(BlueprintType)
+struct FTitleChapter
+{
+	GENERATED_BODY()
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Title") FName Level;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Title") FText Title;
+};
+
+/** The title screen: Continue (when a save exists), New game, Load, Chapters, Options, Credits, Quit. -PrologueAutoPlay starts a new game. */
 UCLASS()
 class ATitleDirector : public AActor
 {
@@ -227,13 +260,19 @@ class ATitleDirector : public AActor
 public:
 	ATitleDirector();
 	UPROPERTY(EditAnywhere, Category = "Title") FName FirstLevel = TEXT("Prologue");
+	/** Drawn behind the menu, fading in with it (Scripts/build_title.py imports assets/art/title_backdrop.jpg). */
+	UPROPERTY(EditAnywhere, Category = "Title") TObjectPtr<class UTexture2D> Backdrop;
+	/** Every level in play order (Scripts/build_title.py fills it); the Chapters page starts any of them. */
+	UPROPERTY(EditAnywhere, Category = "Title") TArray<FTitleChapter> Chapters;
 	virtual void Tick(float DeltaSeconds) override;
 protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 private:
 	TSharedPtr<STitleMenu> Menu;
+	TSharedPtr<SOptionsMenu> Options;
 	TWeakObjectPtr<class UAudioComponent> Score;
 	float Clock = 0.f;
 	bool bStarted = false;
+	bool bRolled = false;  // opened after an ending: the credits roll first
 };

@@ -8,7 +8,11 @@ ch = Chapter("Ch06", "Chapter 6 · The Wake", pov="Rhea", ambience="street")
 ch.sky("night")
 
 # Rhea's flat: the kitchen (HDB kitchen with a dining table, 5 x 3.8 m).
-ch.room("Flat", 0, 0, 500, 380, floor="tile", light="warm")
+ch.room("Flat", 0, 0, 500, 380, floor="tile", light="warm", place="rhea_kitchen")
+ch.window("Flat", "E", 90, 290, time="day", name="FlatDaylight")   # 07:40: morning through the frosted kitchen window (lamps alone read as evening)
+ch.prop("NightBlind", (493, 95, 92), (495, 285, 206), "fab_slate", hidden=True)  # Day 5, 03:00: drawn all the way down (linen read as a whiteboard)
+ch.prop("NightBlindRoll", (489, 92, 206), (496, 288, 215), "metal", hidden=True)  # the roller's cassette at the top
+ch.prop("NightBlindRail", (492, 93, 89), (496, 287, 93), "metal", hidden=True)  # its weighted bottom bar
 ch.prop("Counter", (20, 300, 0), (260, 370, 90), "wood")
 ch.prop("Table", (260, 130, 0), (400, 210, 74), "wood")  # 140 x 80 for four: a 90 cm walkway to the counter
 ch.prop("Chair", (290, 85, 0), (340, 130, 45), "wood")  # pushed in
@@ -17,10 +21,10 @@ ch.thing("Phone", (270, 195, 76), "Read the email", size=(8, 15, 1), mat="screen
 ch.thing("Letters", (350, 190, 76), "Open the letters", size=(22, 28, 2), mat="paper")
 ch.person("Maya", (80, 240), yaw=0, body="quinn")
 ch.person("MayaTable", (440, 180), yaw=180, hidden=True, body="quinn")
-ch.camera("Kitchen", (470, 355, 170), look_at=(340, 180, 110))
+ch.camera("Kitchen", (110, 285, 168), look_at=(410, 185, 125))   # Maya across the table faces it; Rhea in the foreground
 
 # The ambulance station crew room.
-ch.room("Station", 800, 0, 1400, 450, floor="concrete", light="cold")
+ch.room("Station", 800, 0, 1400, 450, floor="concrete", light="cold", place="jcd_crew")
 ch.prop("Bench", (1200, 150, 0), (1320, 260, 80), "metal")
 ch.prop("StockCupboard", (1330, 20, 0), (1395, 200, 200), "metal")
 ch.thing("DrugBag", (1225, 205, 92), "Count the stock", size=(40, 30, 25), mat="red")
@@ -30,7 +34,7 @@ ch.point("StationIn", (900, 205), yaw=0)
 ch.camera("Crew", (880, 420, 170), look_at=(1150, 260, 120))
 
 # The void deck under Irene's block: the wake tent.
-ch.ground("VoidDeck", 0, 700, 1200, 1300, mat="concrete")
+ch.ground("VoidDeck", 0, 700, 1200, 1300, mat="concrete", place="doyle_wake")
 ch.prop("DeckSlab", (0, 700, 300), (1200, 1300, 320), "concrete")
 ch.prop("PillarA", (60, 720, 0), (110, 770, 300), "concrete")
 ch.prop("PillarB", (1100, 720, 0), (1150, 770, 300), "concrete")
@@ -45,7 +49,7 @@ ch.thing("TentPole", (420, 990, 100), "Go in", size=(8, 8, 200), mat="metal", sh
 ch.thing("TeaUrn", (865, 895, 100), "Pour a tea", size=(25, 25, 40), mat="metal", shape="cylinder")
 ch.person("MayaWake", (180, 1080), yaw=0, body="quinn")
 ch.person("MayaLetterbox", (230, 1200), yaw=90, hidden=True, body="quinn")
-ch.person("Claire", (440, 900), yaw=180, body="quinn")
+ch.person("Claire", (440, 900), yaw=180, body="quinn", pose="hold")
 ch.person("ClaireUrn", (930, 800), yaw=180, hidden=True, body="quinn")
 ch.point("VDIn", (150, 1000), yaw=0)
 ch.lamp((250, 1000, 280), kelvin=3200, intensity=6, radius=700)
@@ -54,8 +58,8 @@ ch.camera("Tent", (300, 850, 170), look_at=(440, 910, 150))
 ch.camera("Urn", (760, 760, 170), look_at=(930, 810, 150))
 
 # A hawker centre at 3 a.m.
-ch.ground("Hawker", 1300, 700, 2700, 1700, mat="concrete")  # a hawker centre hall, 14 x 10 m
-ch.prop("HawkerTable", (1550, 900, 0), (1650, 1000, 75), "white")
+ch.ground("Hawker", 1300, 700, 2700, 1700, mat="concrete", place="hawker")  # a hawker centre hall, 14 x 10 m
+ch.prop("HawkerTable", (1550, 900, 0), (1650, 1000, 75), "white", shape="cylinder")   # on its pedestal, stools round it
 ch.prop("FoodStall", (1700, 720, 0), (1890, 820, 220), "metal")
 ch.thing("Tray", (1565, 950, 78), "Sit down", size=(35, 25, 4), mat="red")
 ch.person("MayaHawker", (1600, 1060), yaw=270, body="quinn")
@@ -73,7 +77,7 @@ ch.examine("Pencil", (300, 150, 76), "Mum's pencil, sharpened with a knife. She 
 ch.examine("Rosary", (520, 1085, 46), "A rosary on a folding chair. Nobody has claimed it.", size=(6, 12, 1), mat="dark")
 ch.examine("PeanutCups", (610, 1212, 76), "Peanuts in paper cups. Every wake has the same peanuts.",
            size=(30, 20, 6), mat="paper")
-ch.walker("Mourner", [(1060, 830), (1060, 1150)], body="manny", speed=60, pause=8)
+ch.walker("Mourner", [(1060, 830), (1060, 1150)], body="manny", speed=105, pause=8)
 ch.motion("Mynas", "bird", (600, 650, 280))
 dress(ch, "Flat", "hdb_kitchen")
 dress(ch, "Station", "crew_room")
@@ -92,7 +96,7 @@ ch.lines([line("AMBULANCE SERVICE", "A complaint has been received about the att
 
 # Day 5, 03:00: the letters, and Maya's trigger over them (R4, no hazard marker, no timer).
 ch.card("Day 5 · 03:00")
-ch.use("Letters", hide=["Maya"], show=["MayaTable"])
+ch.use("Letters", hide=["Maya", "FlatDaylight"], show=["MayaTable", "NightBlind", "NightBlindRail", "NightBlindRoll"])
 ch.lines([line("LETTER", "Arrears: licence. Arrears: loan, onboarding fee."),
           line("LETTER", "Mobile line (Mum): $12.90/month."),
           line("LETTER", "Niche lease (Mum): auto-renewed."),

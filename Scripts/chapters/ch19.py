@@ -13,54 +13,60 @@ TRUSTED, HID = [when("flag.Trusted")], [unless("flag.Trusted")]
 REFUSES = [unless("flag.MayasRefusal"), band("RS_Maya", "Nominal", True), band("RS_Maya", "Anomalous", True)]
 
 # ---- set 1: Rhea's kitchen
-ch.room("Kitchen", 0, 0, 600, 450, floor="tile", walls="paint", light="warm")
-ch.window("Kitchen", "N", 150, 350, time="day")
+ch.room("Kitchen", 0, 0, 600, 450, floor="tile", walls="paint", light="warm", place="rhea_kitchen")
+ch.window("Kitchen", "W", 120, 330, time="day")   # west, onto the city: the car park lies north of the old one, so it was a blank panel
 ch.prop("Table", (200, 150, 0), (400, 300, 74), "wood")
 ch.prop("Counter", (0, 50, 0), (60, 440, 90), "white")
-ch.prop("Calendar", (590, 200, 140), (600, 240, 180), "paper")       # the tear-off calendar
 ch.person("MayaK", (470, 330), yaw=180, body="quinn")
-ch.person("VanceK", (300, 110), yaw=90, hidden=True)
-ch.thing("Bag", (395, 160, 76), "Empty your bag", size=(30, 20, 20), mat="fabric")
-ch.thing("Pen", (398, 220, 76), "Hand her a pen", size=(14, 2, 2), mat="dark")
-ch.point("KitchenIn", (520, 80), yaw=180)
+ch.person("VanceK", (300, 110), yaw=90, hidden=True, pose="sit")    # "at the kitchen table, drinking your tea"
+ch.prop("VanceChair", (277, 82, 0), (323, 139, 84), "wood")
+for k, x in enumerate((256, 344)):
+    ch.prop(f"KitchenChair{k}", (x - 23, 304, 0), (x + 23, 361, 84), "wood")
+ch.thing("Bag", (372, 165, 84), "Empty your bag", size=(30, 20, 20), mat="fabric")   # z: centred, so it sits on the 74 cm top
+ch.thing("Pen", (385, 220, 76), "Hand her a pen", size=(14, 2, 2), mat="dark")
+ch.point("KitchenIn", (470, 205), yaw=180)   # off KitchenCam's line (it was 44 cm in front of the lens)
 ch.camera("KitchenCam", (560, 60, 170), look_at=(300, 250, 110))
 ch.camera("CostCam", (560, 430, 170), look_at=(300, 150, 120))
+ch.lamp((520, 230, 235), kelvin=3600, intensity=5.0, radius=450, name="CounterLight")   # the cameras look into the west window: faces were black against it
 
 # ---- set 2: the crew room at the ambulance station
-ch.room("Crew", 1000, 0, 1500, 400, floor="tile", walls="white", light="cold")
+ch.room("Crew", 1000, 0, 1500, 400, floor="tile", walls="white", light="cold", place="jcd_crew")
 ch.prop("CrewTable", (1150, 120, 0), (1300, 260, 74), "white")
-ch.person("Priya", (1350, 200), yaw=180, body="quinn")
+ch.person("Priya", (1350, 200), yaw=180, body="quinn", pose="hold")
 ch.person("MayaS", (1250, 320), yaw=0, body="quinn")
 ch.point("CrewIn", (1050, 200), yaw=0)
 ch.camera("CrewCam", (1080, 60, 170), look_at=(1320, 240, 120))
 
 # ---- set 3 (Hid branch): a bench at the continuity station
-ch.room("Bench", 2000, 0, 2600, 400, floor="concrete", walls="concrete", light="dim")
+ch.room("Bench", 2000, 0, 2600, 400, floor="concrete", walls="concrete", light="dim", place="station_bench")
 ch.prop("BenchSeat", (2250, 330, 0), (2450, 380, 45), "wood")
-ch.person("MayaB", (2420, 300), yaw=180, body="quinn")
+ch.person("MayaB", (2400, 355), yaw=-90, body="quinn", pose="sit")   # on the bench
 ch.person("VanceB", (2520, 180), yaw=180, hidden=True)
 ch.thing("Glove", (2300, 300, 50), "Ring the number on your glove", size=(14, 20, 4), mat="white")
 ch.point("BenchIn", (2100, 200), yaw=0)
 ch.camera("BenchCam", (2150, 80, 160), look_at=(2420, 280, 120))
 
 # ---- set 4: a car park at dawn
-ch.ground("CarPark", 0, 1000, 1200, 1800, mat="asphalt")
-ch.sky("day")
-ch.prop("Car", (100, 1550, 0), (300, 1700, 140), "blue")
-ch.prop("Trunk", (900, 1380, 0), (940, 1420, 300), "wood")
-ch.prop("Canopy", (800, 1280, 300), (1040, 1520, 520), "green")
+ch.ground("CarPark", 0, 1000, 1200, 1800, mat="asphalt", place="myna_carpark")
+ch.sky("day", sun=(4200, 4.0, -14))   # a low warm sun: "Day 28 · Dawn" in the car park read as noon (the kitchen scenes are morning and 17:00)
+ch.prop("Car", (100, 1530, 0), (600, 1730, 150), "blue", shape="/Game/Envato/KB3D_Sedan/@270#KB3D_CEV_SedanExteriorBody=carpaint_blue")  # nose to +X
 ch.person("MayaC", (260, 1500), yaw=0, body="quinn")
 ch.thing("Tree", (860, 1400, 120), "Listen", size=(30, 30, 30), mat="wood")
 ch.point("CarIn", (200, 1450), yaw=0)
 ch.camera("TreeCam", (300, 1300, 160), look_at=(920, 1400, 350))
-ch.player((520, 80), yaw=180)
+ch.camera("CarCam", (760, 1260, 160), look_at=(280, 1500, 125))   # "Stop the car": on her first, then up into the tree
+ch.player((470, 205), yaw=180)
 
 # ---- her eye, life, dressing (the Hid bench at the station has no dresser that fits a 6 m room: a tired tube only)
-ch.examine("CalendarPage", (588, 220, 150), "Mum tears the page off before I'm up.", size=(4, 30, 30))
+ch.examine("CalendarPage", (597, 220, 150), "Mum tears the page off before I'm up.", size=(4, 30, 30))
 ch.examine("Mugs", (30, 400, 90), "Two mugs by the kettle. She still puts mine out first.", size=(20, 10, 10), mat="white")
 dress(ch, "Kitchen", "hdb_kitchen")
 dress(ch, "Crew", "crew_room")
+dress(ch, "Bench", "bare")  # its tired tube
 dress(ch, "CarPark", "car_park")
+# The tree she listens to, after the dressing (its wide box would refuse all of it): sized by its height, 6 m.
+ch.prop("Jacaranda", (-80, 400, 0), (1920, 2400, 600), "green",
+        shape="/Game/PolyHaven/Models/jacaranda_tree/jacaranda_tree/StaticMeshes/jacaranda_tree@0")
 ch.lamp((2300, 200, 250), kelvin=4500, intensity=2.0, radius=500, name="BenchTube")
 ch.motion("BenchTubeFlicker", "flicker", (2300, 200, 255), light="BenchTube")
 for i, at in enumerate([(990, 1320, 6), (1040, 1460, 6), (930, 1480, 525)]):   # the mynas
@@ -127,7 +133,7 @@ ch.lines([line("MAYA", "Priya. Will you witness something for me?"),
 # ---- Day 28, dawn: the mynas
 ch.card("Day 28 · Dawn")
 ch.teleport("CarIn")
-ch.lines([line("MAYA", "Stop the car. Stop, love.")], camera="TreeCam")
+ch.lines([line("MAYA", "Stop the car. Stop, love.")], camera="CarCam")
 ch.use("Tree")
 ch.lines([line("MAYA", "Listen to them."), line("RHEA", "They're mynas, Mum. They do it every morning."),
           line("MAYA", "I know.", pause=2),

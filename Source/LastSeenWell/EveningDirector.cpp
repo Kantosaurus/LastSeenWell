@@ -7,6 +7,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Interactable.h"
+#include "LSWClip.h"
 #include "PrologueDirector.h"
 #include "Sound/AmbientSound.h"
 #include "StoryState.h"
@@ -128,13 +129,36 @@ void AEveningDirector::Tick(float DeltaSeconds)
 	{
 		CurtainHome();
 	}
+	if (Player) { Player->SetGoal(NextGoal(), GoalText); }
 	if (bAutoPlay) { AutoPlay(DeltaSeconds); }
+}
+
+AActor* AEveningDirector::NextGoal()
+{
+	// the waypoint follows the self-play order: the first thing not yet used that can be (home: nothing back on the street)
+	if (bStroke) { return nullptr; }
+	int32 Start = 0;
+	for (int32 I = 0; bHome && I < AutoSteps.Num(); ++I) { if (AutoSteps[I].Target == StreetExit) { Start = I + 1; } }
+	for (int32 I = Start; I < AutoSteps.Num(); ++I)
+	{
+		const FEveningAutoStep& S = AutoSteps[I];
+		if (S.Target && S.Target == StreetExit)
+		{
+			if (!bHome) { GoalText = NSLOCTEXT("Evening", "WalkHome", "Walk home"); return StreetExit; }
+			continue;
+		}
+		AInteractable* It = Cast<AInteractable>(S.Target);
+		if (S.bUse && It && !It->WasUsed() && It->IsUsable()) { GoalText = It->Verb; return It; }
+	}
+	return nullptr;
 }
 
 void AEveningDirector::Shot(const FString& Name)
 {
 	if (Name.IsEmpty() || ShotsTaken.Contains(Name)) { return; }
 	ShotsTaken.Add(Name);
+	LSWClip::Shot(Name);
+	if (FParse::Param(FCommandLine::Get(), TEXT("NoShots"))) { return; }  // a recorded run: no screenshot hitches, no stolen clip frame
 	FScreenshotRequest::RequestScreenshot(Name, true, false);
 }
 

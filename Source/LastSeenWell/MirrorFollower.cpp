@@ -27,17 +27,22 @@ void AMirrorFollower::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if (!Capture) { return; }
 	USceneCaptureComponent2D* C = Capture->GetCaptureComponent2D();
-	const bool bSeen = !Glass || Glass->WasRecentlyRendered(0.2f);
-	C->bCaptureEveryFrame = bSeen;
 	APlayerController* PC = GetWorld()->GetFirstPlayerController();
-	if (!bSeen || !PC || !PC->PlayerCameraManager) { return; }
+	const APlayerCameraManager* Cam = PC ? PC->PlayerCameraManager.Get() : nullptr;
+	// Rendered recently AND the camera is in the room in front of the glass: the capture itself (and the street through
+	// the walls) also count as "rendered", which kept a second full scene render running all evening.
+	const FVector Eye = Cam ? Cam->GetCameraLocation() : FVector::ZeroVector;
+	const bool bSeen = Cam && (!Glass || Glass->WasRecentlyRendered(0.2f)) && FVector::Dist(Eye, PlanePoint) < 800.f &&
+		FVector::DotProduct(Eye - PlanePoint, PlaneNormal) > 0.f;
+	C->bCaptureEveryFrame = bSeen;
+	if (!bSeen) { return; }
 
-	const APlayerCameraManager* Cam = PC->PlayerCameraManager;
 	FVector Loc;
 	FRotator Rot;
 	ReflectView(PlanePoint, PlaneNormal, Cam->GetCameraLocation(), Cam->GetCameraRotation(), Loc, Rot);
 	Capture->SetActorLocationAndRotation(Loc, Rot);
 	C->FOVAngle = Cam->GetFOVAngle();
+	C->bAlwaysPersistRenderingState = true;  // keeps last frame for temporal AA: without it her slump smears in the glass
 	C->bEnableClipPlane = true;  // only the room side of the glass
 	C->ClipPlaneBase = PlanePoint;
 	C->ClipPlaneNormal = PlaneNormal.GetSafeNormal();

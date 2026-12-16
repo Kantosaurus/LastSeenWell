@@ -195,3 +195,10 @@ $RECYCLE.BIN/
 /.swarm/
 # Next.js (website/)
 .next/
+
+# Poster render intermediates (the final PDFs are named AinsleyWoo_*)
+/poster/poster_*.pdf
+/poster/prev_*.png
+
+# glTF exports of the custom models: rebuilt by tools/blender/*.py, imported into Content/
+/assets/blender/models/

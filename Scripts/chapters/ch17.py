@@ -7,24 +7,24 @@ from sets import dress
 ch = Chapter("Ch17", "Chapter 17 · The Mediation Room", pov="Rhea", ambience="office")
 
 # ---- set: a corridor and Resolution Room 2 at service headquarters
-ch.room("Corridor", 0, 0, 500, 300, floor="carpet", walls="white", light="cold")
-ch.room("Room2", 500, -40, 1050, 440, floor="carpet", walls="white", light="cold")   # 5.5 x 4.8 m
+ch.room("Corridor", 0, 0, 500, 300, floor="carpet", walls="white", light="cold", place="jcd_hq_corridor")
+ch.room("Room2", 500, -40, 1050, 440, floor="carpet", walls="white", light="cold", place="jcd_hq_room")   # 5.5 x 4.8 m
 ch.opening("Corridor", "E", 100, 200)
+ch.opening("Corridor", "W", 100, 200)   # the stairwell door she came in by (a dead-end box read as nowhere she could have come from)
 ch.opening("Room2", "W", 100, 200)
 ch.window("Room2", "N", 750, 950, time="day")
 ch.prop("WaitBench", (100, 250, 0), (400, 295, 45), "fabric")
 ch.prop("Table", (700, 80, 0), (900, 320, 74), "wood")
-ch.prop("Tissues", (780, 180, 74), (810, 205, 86), "white")
-ch.prop("Tissue", (790, 188, 86), (800, 196, 100), "paper")       # one pulled halfway out
+ch.prop("Tissues", (780, 180, 74), (810, 205, 100), "white", shape="/Game/Custom/Models/lsw_tissues/")   # tools/blender/tissues.py: one pulled up
 ch.prop("ClaireChair", (930, 170, 0), (980, 230, 45), "fabric")
 ch.prop("RheaChair", (600, 175, 0), (650, 225, 45), "fabric")
-ch.person("Claire", (960, 200), yaw=180, body="quinn")
+ch.person("Claire", (958, 200), yaw=180, body="quinn", pose="sit")
 ch.person("Manager", (800, 380), yaw=-90)
-ch.thing("Sign", (490, 150, 160), "Go in", size=(2, 30, 20), mat="white")
 ch.thing("Chair", (640, 200, 45), "Sit down", size=(40, 40, 10), mat="fabric")
 ch.thing("Phone", (712, 200, 76), "Turn your phone towards her", size=(8, 15, 1), mat="screen")
-ch.thing("Out", (520, 150, 110), "Leave", size=(4, 30, 20), mat="white")
+ch.thing("RheaBag", (625, 250, 0), "Take your bag and go", size=(30, 15, 25), mat="dark")   # "Leave" floated in the doorway
 ch.camera("TableCam", (560, 420, 170), look_at=(880, 200, 120))
+ch.reserve((560, 330, 0), (760, 440, 200))   # TableCam's corner: a floor lamp there filled the right of the frame
 ch.camera("Close", (700, 230, 150), look_at=(960, 200, 145))
 ch.player((100, 150), yaw=0)
 
@@ -32,12 +32,14 @@ ch.player((100, 150), yaw=0)
 ch.examine("Leaflets", (300, 8, 120), "A leaflet rack: Making a complaint. Most of the slots are empty.", size=(40, 10, 50))
 ch.examine("Finding", (850, 300, 74), "The finding by his elbow. Her mother's name on the first page, and mine.", size=(21, 30, 1))
 ch.examine("ClaireBag", (955, 250, 0), "Claire's bag at her feet, zipped shut. Her coat still on.", size=(30, 15, 25), mat="dark")
-ch.door("Room2Door", (500, 100), width=100, yaw=90, open=True)
+ch.door("StairDoor", (0, 100), width=100, height=210, yaw=90, mat="metal", enabled=False)
+ch.door("Room2Door", (500, 100), width=100, yaw=90, swing=-90, verb="Knock and go in")   # shut: going in is the objective
+dress(ch, "Corridor", "bare")
 dress(ch, "Room2", "mediation")
 
 # ---- beats
 ch.card("Day 22 · Service headquarters")
-ch.use("Sign")
+ch.use("Room2Door")
 ch.use("Chair")
 ch.lines([line("MANAGER", "The finding. The crew's care was appropriate to the presentation. The outcome was not preventable."),
           line("MANAGER", "A device licensed to the paramedic was present in the vehicle. No breach of procedure is found."),
@@ -74,6 +76,6 @@ ch.lines([line("MANAGER", "Shall we go through next steps?", show=["Manager"]),
           line("MANAGER", "And there's a query about your vehicle."),
           line("MANAGER", "So not four weeks off nights. You're suspended, pending an inquiry.")], camera="TableCam",
          requires=[when("flag.Theft")], effects=[metric("FMS", -20), fact("state.Day22.Sanction", "Suspended")])
-ch.use("Out")
+ch.use("RheaBag")
 ch.end(next="Ch18")
 ch.build()

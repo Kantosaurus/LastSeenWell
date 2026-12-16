@@ -33,23 +33,25 @@ def session(day, caught=None):
 ch = Chapter("Ch15", "Chapter 15 · Row Six", pov="Vance", ambience="office")
 
 # Vance's lab, with the review Floor through the north wall
-ch.room("Lab", 0, 0, 800, 600, light="cold", floor="carpet", walls="white")
+ch.room("Lab", 0, 0, 800, 600, light="cold", floor="carpet", walls="white", place="aegis_lab")
 ch.opening("Lab", "N", 100, 700)
 ch.prop("Desk", (20, 200, 0), (100, 420, 74), "wood")
 ch.prop("Monitor", (30, 270, 74), (50, 370, 130), "screen")
 ch.thing("Memo", (110, 220, 76), "Read the memo", size=(20, 28, 2))
-ch.thing("Keel19", (110, 260, 76), "Open KEEL", size=(25, 15, 2), mat="screen")
-ch.thing("Keel22", (110, 300, 76), "Open KEEL", size=(25, 15, 2), mat="screen")
-ch.thing("Keel24", (110, 340, 76), "Open KEEL", size=(25, 15, 2), mat="screen")
-ch.thing("DryRun", (110, 390, 76), "Open the dry-run view", size=(25, 15, 2), mat="screen")
+ch.thing("Keel19", (84, 260, 76), "Open KEEL", size=(25, 15, 2), mat="screen")
+ch.thing("Keel22", (84, 300, 76), "Open KEEL", size=(25, 15, 2), mat="screen")
+ch.thing("Keel24", (84, 340, 76), "Open KEEL", size=(25, 15, 2), mat="screen")
+ch.thing("DryRun", (84, 390, 76), "Open the dry-run view", size=(25, 15, 2), mat="screen")
 # the door lamp: green underneath, amber (Watched / terminal locked) and red (Lockdown) in front of it
-ch.thing("LampGreen", (400, 12, 170), "", size=(10, 4, 10), mat="screen", enabled=False)
-ch.thing("LampAmber", (400, 16, 170), "", size=(12, 4, 12), mat="sodium", enabled=False, hidden=True)
-ch.thing("LampRed", (400, 20, 170), "", size=(14, 4, 14), mat="alarm", enabled=False, hidden=True)
+ch.thing("LampGreen", (400, 3, 170), "", size=(10, 4, 10), mat="screen", enabled=False)
+ch.thing("LampAmber", (400, 7, 170), "", size=(12, 4, 12), mat="sodium", enabled=False, hidden=True)
+ch.thing("LampRed", (400, 11, 170), "", size=(14, 4, 14), mat="alarm", enabled=False, hidden=True)
 ch.person("KesslerLab", (600, 250), yaw=180, hidden=True, body="quinn")
 ch.camera("LabCam", (720, 80, 180), look_at=(200, 300, 100))
 
-ch.room("Floor", 0, 600, 1400, 1600, light="dim", floor="carpet", walls="white")   # an open-plan floor, 14 x 10 m
+ch.room("Floor", 0, 600, 1400, 1600, light="cold", floor="carpet", walls="white", place="aegis_floor")   # an open-plan floor, 14 x 10 m
+for k, (x, y) in enumerate((x, y) for x in (250, 700, 1150) for y in (850, 1350)):   # a 3 x 2 grid of office battens: two left the 14 x 10 m floor dim brown at 17:00
+    ch.lamp((x, y, 240), kelvin=4800, intensity=6.0, radius=650, name=f"FloorBatten{k}")
 ch.opening("Floor", "S", 100, 700)
 for i, x in enumerate((250, 400, 550)):
     ch.prop(f"BoothDesk{i}", (x - 50, 870, 0), (x + 50, 940, 74), "wood")
@@ -64,10 +66,10 @@ ch.person("KesslerFloor", (1180, 1020), yaw=90, hidden=True, body="quinn")
 ch.camera("FloorCam", (1350, 680, 170), look_at=(1150, 960, 120))
 
 # St Anne's, Day 28
-ch.room("StAnnes", 1500, 0, 2200, 600, light="warm", floor="floor")
-ch.window("StAnnes", "N", 1700, 2000, time="day")
+ch.room("StAnnes", 1500, 0, 2200, 600, light="warm", floor="floor", place="st_annes")
+ch.window("StAnnes", "E", 150, 450, time="day", z0=100)   # sill over the handrail; on the open side: the north one looked across at the Floor set's bare wall, a flat blue slab
 ch.prop("Armchair", (1820, 300, 0), (1900, 400, 45), "fabric")
-ch.person("Agnes", (1860, 350), yaw=180, body="quinn")
+ch.person("Agnes", (1860, 362), yaw=-90, body="quinn", pose="sit")   # in her armchair (it faces S): stood in it, she was cut off at the seat
 ch.point("StAnnesDoor", (1640, 350), yaw=0)
 ch.camera("AgnesCam", (2120, 120, 160), look_at=(1820, 330, 110))
 
@@ -79,7 +81,7 @@ ch.examine("Whiteboard", (797, 300, 110), "Last week's batch count on the whiteb
 ch.prop("SideTable", (1915, 310, 0), (1955, 360, 50), "wood")
 ch.examine("BiscuitTin", (1935, 335, 50), "Her biscuit tin. Lighter than last Sunday.",
            size=(14, 14, 10), mat="red", shape="cylinder")
-ch.walker("Reviewer", [(150, 1300), (1300, 1300), (1300, 1500)], body="quinn", speed=80.0, pause=6.0)  # a reviewer, daytime
+ch.walker("Reviewer", [(150, 1300), (1300, 1300), (1300, 1500)], body="quinn", speed=120, pause=6.0)  # a reviewer, daytime
 dress(ch, "Lab", "lab")
 dress(ch, "Floor", "office_floor")
 dress(ch, "StAnnes", "care_lounge")

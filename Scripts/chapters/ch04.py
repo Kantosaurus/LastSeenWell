@@ -8,15 +8,16 @@ from sets import dress
 ch = Chapter("Ch04", "Chapter 4 · 08:14", pov="Vance", ambience="office")
 
 # ---- Vance's flat, 23:00: dark, the preview open (a condo living room, about 6 x 4.5 m) ----
-ch.room("VanceFlat", 0, 0, 600, 450, light="dim")
-ch.window("VanceFlat", "N", 100, 500, time="night")
+ch.room("VanceFlat", 0, 0, 600, 450, light="dim", place="vance_condo")
+ch.window("VanceFlat", "W", 100, 350, time="night")   # on the open side: from the north one the office set stood a metre off, a bare wall
 ch.prop("FlatDesk", (40, 140, 0), (140, 260, 74), "wood")
 ch.prop("Bed", (250, 20, 0), (390, 120, 50), "fabric")
-ch.thing("Laptop", (148, 200, 78), "Read the preview", size=(4, 30, 22), mat="screen")
-ch.camera("Preview", (300, 280, 150), look_at=(130, 200, 90))
+ch.thing("Laptop", (110, 200, 78), "Read the preview", size=(4, 30, 22), mat="screen")
+ch.camera("Preview", (250, 330, 150), look_at=(110, 200, 85))   # from the bed side: Vance walks in along y 200 to reach it; from (300, 280) he stood in the shot
 
 # ---- the Floor ----
-ch.room("Floor", 600, 0, 2100, 1000, h=280, floor="carpet", walls="white", light="cold")
+ch.room("Floor", 600, 0, 2100, 1000, h=280, floor="carpet", walls="white", light="cold", place="aegis_floor")
+ch.window("Floor", "N", 700, 2000, time="day", z0=100, z1=250)   # 08:14: the morning over the desks
 ch.prop("Desk", (900, 250, 0), (1060, 330, 74), "wood")
 ch.prop("DeskB", (700, 400, 0), (860, 480, 74), "wood")
 ch.prop("DeskC", (1150, 400, 0), (1310, 480, 74), "wood")
@@ -24,7 +25,7 @@ ch.thing("Batch", (980, 244, 80), "Open the batch", size=(40, 4, 25), mat="scree
 ch.person("Kessler", (1120, 180), yaw=180, hidden=True, body="quinn")
 ch.point("FloorDesk", (980, 130), yaw=90)
 ch.camera("Screen", (870, 40, 190), look_at=(990, 250, 95))  # past her right shoulder (FloorDesk is at 980, 130): the sightline clears her by 25 cm
-ch.camera("Report", (870, 90, 170), look_at=(1100, 190, 150))
+ch.camera("Report", (1000, 60, 165), look_at=(1120, 180, 150))   # clears FloorDesk (980, 130) by 64 cm: from (870, 90) the player's shoulder filled the frame
 
 ch.player((300, 200), yaw=180)
 
@@ -33,9 +34,9 @@ ch.examine("VisitorSlip", (90, 170, 74), "St Anne's visitor slip. Name: ETHAN. V
            verb="Look at the slip", size=(8, 12, 1))
 ch.examine("ProtocolBinder", (1030, 305, 74), "Anomaly Protocol v4, bound. The no-deferral clause was mine.",
            verb="Look at the binder", size=(22, 30, 5), mat="blue")
-ch.walker("Colleague", [(700, 600), (1950, 600)], body="quinn", speed=80, pause=5)   # in with a coffee, 08:14
+ch.walker("Colleague", [(700, 600), (1950, 600)], body="quinn", speed=120, pause=5)   # in with a coffee, 08:14
 dress(ch, "VanceFlat", "condo_living")
-dress(ch, "Floor", "office_floor")
+dress(ch, "Floor", "office_floor", day=True)
 
 # 1. The preview (Day 2, 23:00)
 ch.card("Day 2 · 23:00")

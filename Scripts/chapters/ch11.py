@@ -8,7 +8,7 @@ from sets import dress
 ch = Chapter("Ch11", "Chapter 11 · Nothing Would Have Changed the Outcome", pov="Rhea", ambience="kitchen")
 
 # The manager's office at the ambulance station.
-ch.room("Office", 0, 0, 600, 450, floor="carpet", walls="paint", light="cold")
+ch.room("Office", 0, 0, 600, 450, floor="carpet", walls="paint", light="cold", place="jcd_office")
 ch.window("Office", "E", 120, 330, time="day")
 ch.prop("ManagerDesk", (200, 250, 0), (450, 330, 75), "wood")
 ch.prop("Folder", (240, 270, 75), (300, 310, 78), "paper")
@@ -17,7 +17,7 @@ ch.thing("Reply", (325, 262, 78), "Read the reply", size=(21, 28, 1), mat="paper
 ch.camera("OfficeCam", (90, 70, 165), look_at=(325, 360, 140))
 
 # Rhea's kitchen: the table, the sink under the black window.
-ch.room("Kitchen", 0, 800, 500, 1200, floor="tile", walls="paint", light="dim")  # HDB kitchen-dining, 5 x 4 m
+ch.room("Kitchen", 0, 800, 500, 1200, floor="tile", walls="paint", light="dim", place="rhea_kitchen")  # HDB kitchen-dining, 5 x 4 m
 ch.window("Kitchen", "N", 100, 400, time="night")
 ch.prop("Table", (150, 920, 0), (350, 1050, 74), "wood")
 ch.prop("Sink", (60, 1120, 0), (460, 1200, 90), "white")
@@ -30,13 +30,13 @@ ch.point("KitchenDoor", (90, 870), yaw=15)
 ch.camera("WindowCam", (250, 825, 175), look_at=(250, 1195, 150))
 
 # Maya's old A&E: a corridor (2.4 m bed corridor with 3 m trolley bays on the south side, 12 m long).
-ch.room("Corridor", 1000, 0, 2200, 540, floor="tile", walls="white", light="cold")
+ch.room("Corridor", 1000, 0, 2200, 540, floor="tile", walls="white", light="cold", place="hospital_corridor")
 ch.prop("Bench", (1300, 470, 0), (1500, 530, 45), "wood")
 ch.person("MayaAE", (1430, 380), yaw=0, body="quinn")
 ch.person("Colleague", (1560, 380), yaw=180, body="quinn")
 ch.thing("BenchSeat", (1350, 485, 46), "Sit down", size=(40, 30, 2), mat="wood")
-ch.point("CorridorEnd", (1060, 390), yaw=0)
-ch.camera("CorridorCam", (1120, 280, 170), look_at=(1490, 390, 140))
+ch.point("CorridorEnd", (1060, 350), yaw=0)   # off the wall: the dresser's seats go behind her
+ch.camera("CorridorCam", (1495, 110, 165), look_at=(1495, 385, 140))   # side-on two-shot: down the corridor, Maya, the colleague and the passers-by stacked in one file
 
 ch.player((325, 80), yaw=90)
 
@@ -44,8 +44,10 @@ ch.player((325, 80), yaw=90)
 ch.examine("PRF", (270, 290, 79), "The PRF from the Doyle call, in the folder. One box circled in red.", size=(21, 28, 1))
 ch.examine("Apron", (497, 1000, 95), "Mum's apron on its hook. Washed since, still folded her way.", size=(2, 30, 40),
            mat="fabric")
-ch.examine("StaffPhoto", (1700, 537, 95), "Staff photo, years old. Mum in the second row, laughing at something.",
+# the staff photo at the far end: the rail and wheelchair stand under its old spot
+ch.examine("StaffPhoto", (2120, 537, 95), "Staff photo, years old. Mum in the second row, laughing at something.",
            size=(60, 2, 40))
+dress(ch, "Office", "bare")
 dress(ch, "Kitchen", "hdb_kitchen")
 dress(ch, "Corridor", "ae_corridor")
 
