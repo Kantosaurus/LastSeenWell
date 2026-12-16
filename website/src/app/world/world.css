@@ -1,0 +1,1177 @@
+/* The world page's opening and contents: Details variation 06 "Heading and sidebar"
+   (details-variations/world-zypsy-s2k/06), a mix of two references.
+   S-2K (s-2k.webflow.io, s-2k.webflow.shared.css): the two-line display heading with its "gear" label, the title set
+   three times (ember, light ember, paper), the specification rows, and the progress nav's 1px indicator.
+   Zypsy (zypsy.com, zypsy-5.shared.css): the article's two tracks (40.6977% | 42.5rem) with the sidebar sticky at 10rem.
+   motion.tsx runs the title, the rows, the indicator and Zypsy's colour scroll. */
+
+.w-soft { color: color-mix(in srgb, var(--color-paper) 62%, transparent); }
+.w-line { border-color: color-mix(in srgb, var(--color-paper) 16%, transparent); }
+
+/* ---------- Heading (S-2K .formula rows) ---------- */
+.wh { overflow-x: clip; }
+.wh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; }
+.wh-kicker { font: 400 clamp(1.75rem, 7.5vw, 6.75rem) / 1 var(--font-anton); text-transform: uppercase; letter-spacing: 0; }
+.wh-gear { display: flex; gap: 0.4rem; align-items: center; padding-top: 0.6em; font: 400 13px / 1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; white-space: nowrap; }
+.wh-tri { width: 0; height: 0; border-left: 4px solid var(--color-ember); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+
+/* The title: two coloured copies stacked behind the front one (S-2K's .f-anim.f-yellow / .f-anim / .f-black). */
+.wt { display: flex; justify-content: flex-end; margin: 0; font: 400 clamp(3.5rem, 12vw, 11rem) / 1 var(--font-anton); text-transform: uppercase; letter-spacing: 0; }
+.wt-wrap { position: relative; display: inline-flex; }
+.wt-l { display: block; }
+.wt-1, .wt-2 { position: absolute; inset: 0; }
+.wt-2 { color: color-mix(in srgb, var(--color-ember) 55%, var(--color-paper)); }
+.wt-1 { color: var(--color-ember); }
+.wt-0 { position: relative; }
+
+/* ---------- Facts beside the premise, on the article's tracks ---------- */
+.wi, .we { display: grid; grid-template-columns: 40.6977% minmax(0, 42.5rem); gap: 1.5rem; align-items: start; }
+.wi { margin-top: 4rem; }
+.ws { display: flex; flex-direction: column; gap: 1rem; max-width: 26rem; }
+.ws-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-top: 1rem; border-top: 1px solid; }
+.ws-row p { font: 400 13px / 1.4 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+.ws-label { white-space: pre; }
+.ws-value { text-align: right; white-space: pre-wrap; }
+.wi-lead { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.6; color: color-mix(in srgb, var(--color-paper) 78%, transparent); }
+.wi-lead > p:first-child { margin-top: 0; }
+
+.whero { margin-top: 5rem; }
+.whero img { aspect-ratio: 2.4 / 1; }
+
+/* ---------- Article: the sidebar holds the contents ---------- */
+.wside { position: sticky; top: 10rem; }
+.wr-list { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; overflow: hidden; }
+.wr-btn { position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 0.2rem 0.2rem 0.2rem 0.9rem; font-size: 15px; line-height: 1.25; white-space: nowrap; transition: color 0.2s; }
+.wr-btn:hover, .wr-btn:focus-visible { color: var(--color-paper); }
+.wr-btn.is--before { height: 0; padding: 0; overflow: hidden; }
+.wr-n { font: 500 12px / 1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--color-ember); font-variant-numeric: tabular-nums; }
+/* S-2K's .progress-nav__indicator; motion.tsx moves it by percentages of the list. */
+.wr-ind { position: absolute; z-index: 2; top: 0; left: 0; width: 1px; height: 1em; background: var(--color-paper); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@media (max-width: 991px) {
+  .wi, .we { grid-template-columns: minmax(0, 1fr); }
+  .we { gap: 3rem; }
+  .whero img { aspect-ratio: 3 / 2; }
+  .wside { position: static; }
+  .wr-list { flex-flow: row wrap; gap: 0.4rem 1.2rem; }
+}
+
+/* The title and rows are typed in by motion.tsx; hold them until it starts each one. If it never runs, they show at 4s. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] .wt-l, [data-js] [data-scramble] { visibility: hidden; animation: w-show 0s 4s forwards; }
+}
+@keyframes w-show { to { visibility: visible; } }
+@media (prefers-reduced-motion: reduce) {
+  .wr-ind { transition: none; }
+}
+
+/* ---------- Part 01, Jacinto: Details variation "06 Mix of 01 and 02" ----------
+   details-variations/jacinto-santalarch-indigo-ledger/06, from Santalarch (santalarch.com), Indigo Laboratory
+   (indigo-laboratory.it) and Ledger (ledger.com). jacinto.tsx is the markup, motion.tsx moves it. Full width, so it
+   sits above the contents sidebar's grid. Everything that moves holds still with reduced motion; the stage, the
+   door and the sliding words fall back to a plain stacked layout there, on phones and without script. */
+.jx {
+  --soft: color-mix(in srgb, var(--color-paper) 62%, transparent);
+  --text: color-mix(in srgb, var(--color-paper) 78%, transparent);
+  --line: color-mix(in srgb, var(--color-paper) 16%, transparent);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --pad: 1.5rem;
+  position: relative;
+}
+@media (min-width: 768px) { .jx { --pad: 2.5rem; } }
+.jx [id] { scroll-margin-top: 6rem; }
+
+/* Six sizes: giant, big, mid (Anton), 17px prose, 15px labels, 13px mono. */
+.jx .t-giant { font: 400 clamp(4.5rem, 12vw, 11.5rem) / 0.86 var(--font-anton); text-transform: uppercase; }
+.jx .t-big { font: 400 clamp(2.75rem, 5.5vw, 5rem) / 0.9 var(--font-anton); text-transform: uppercase; }
+.jx .t-mid { font: 400 clamp(1.6rem, 2.2vw, 2.1rem) / 1 var(--font-anton); text-transform: uppercase; }
+.jx .p { max-width: 64ch; font-size: 17px; line-height: 1.7; color: var(--text); }
+.jx .p + .p { margin-top: 1.1em; }
+.jx .p strong { color: var(--color-paper); font-weight: 600; }
+.jx .mono, .jx .part-n { font: 500 13px / 1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.jx .part-n { color: var(--color-ember); }
+
+/* Indigo's bracket label; on a photo it keeps the dark theme on a dark chip. */
+.jx .br { display: inline-flex; gap: 0.15em; font: 500 13px / 1.2 var(--mono); color: var(--soft); white-space: nowrap; }
+.jx .br-l, .jx .br-r { display: inline-block; color: var(--color-ember); }
+.jx .on-photo { padding: 0.4rem 0.55rem; border-radius: 2px; color: #edebe7; background: rgb(11 11 12 / 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.jx .on-photo .br-l, .jx .on-photo .br-r { color: #ff9a3c; }
+
+/* Ledger: ember square, short dash, labels, the framed panel with a rust wash and corner marks. */
+.jx .lab { display: flex; align-items: center; gap: 0.6rem; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--color-paper); }
+.jx .dot { flex: none; width: 0.3rem; height: 0.3rem; background: var(--color-ember); }
+.jx .dash { display: block; width: 1rem; height: 1px; margin: 0.9rem 0; background: var(--color-ember); }
+.jx .frame { position: relative; background: linear-gradient(155deg, color-mix(in srgb, var(--color-ember) 20%, var(--color-ink-2)) 0%, var(--color-ink-2) 62%); }
+.jx .frame::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  --c: var(--color-ember); --l: 12px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 1px, linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 1px, linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px, linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px, linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+  background-repeat: no-repeat;
+}
+.jx .num { font: 400 2.8rem / 1 var(--mono); letter-spacing: -0.04em; color: var(--color-paper); font-variant-numeric: tabular-nums; }
+.jx .pic { position: relative; overflow: hidden; border-radius: 2px; }
+.jx .pic img { object-fit: cover; }
+
+/* Santalarch's crosshair over the whole part: sticky one screen tall, 1px at 50% both ways, under the site header. */
+.jx .xl { position: sticky; top: 0; z-index: 6; height: 100lvh; margin-bottom: -100lvh; pointer-events: none; }
+.jx .xl::before, .jx .xl::after { content: ""; position: absolute; background: color-mix(in srgb, var(--color-paper) 9%, transparent); }
+.jx .xl::before { left: 50%; top: 0; bottom: 0; width: 1px; }
+.jx .xl::after { top: 50%; left: 0; right: 0; height: 1px; }
+
+/* Indigo's title screen: the giant word centred, the topics along the bottom. */
+.jx .ih { position: relative; min-height: 100svh; display: grid; place-items: center; padding: 6rem var(--pad) 9rem; text-align: center; }
+.jx .ih-list { position: absolute; left: var(--pad); right: var(--pad); bottom: 2.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2.25rem; }
+.jx .ih-list a { display: flex; overflow: hidden; font-size: 15px; color: var(--soft); transition: color 0.2s; }
+.jx .ih-list a:hover, .jx .ih-list a:focus-visible { color: var(--color-paper); }
+.jx .ih-list span { display: block; }
+.jx .ih-list .mono { display: inline; color: var(--color-ember); }
+
+/* Indigo's centred chapter (the city): a 36rem column, photos at the outer edges from 1200px. The 25vh below the
+   text is the room Julian's cover needs: the city starts to sink and dim when the cover is 35% up the screen, by
+   which time its last line is in the top fifth. */
+.jx .ii { position: relative; padding: 14rem var(--pad) 25vh; }
+.jx .ii-col { max-width: 36rem; margin: 0 auto; display: grid; row-gap: 24px; }
+.jx .ii-col > .br, .jx .ii-col > .t-big { justify-self: center; text-align: center; }
+.jx .side { position: absolute; width: 220px; aspect-ratio: 3 / 4; }
+.jx .side-l { left: var(--pad); top: 30%; }
+.jx .side-r { right: var(--pad); top: 52%; }
+@media (max-width: 1199px) { .jx .side { display: none; } .jx .ii { padding-top: 8rem; } }
+
+/* Indigo's cover: Julian pinned full screen, then a panel in the other theme scrolls over him. */
+.jx .cv { position: relative; }
+.jx .cv-pin { position: sticky; top: 0; height: 100lvh; overflow: hidden; background: #0b0b0c; }
+.jx .cv-pin img { object-fit: cover; }
+.jx .cv-pin::after { content: ""; position: absolute; inset: 0; background: rgb(11 11 12 / 0.25); pointer-events: none; }
+.jx .cv-l, .jx .cv-r { position: absolute; z-index: 1; bottom: 50%; }
+.jx .cv-l { left: 140px; }
+.jx .cv-r { right: 140px; }
+/* The site's other theme: the palette the page is not in. Part 02's collage (.lv .ink, below) is in it too. */
+.jx .cv-panel, .lv .ink {
+  --color-ink: #f7f6f3; --color-ink-2: #edebe7; --color-paper: #0b0b0c; --color-ember: #a14a0c;
+  --soft: color-mix(in srgb, var(--color-paper) 62%, transparent);
+  --text: color-mix(in srgb, var(--color-paper) 78%, transparent);
+}
+[data-theme="light"] :is(.jx .cv-panel, .lv .ink) { --color-ink: #0b0b0c; --color-ink-2: #141416; --color-paper: #edebe7; --color-ember: #ff9a3c; }
+.jx .cv-panel { position: relative; z-index: 2; padding: 2rem var(--pad) 7rem; background: var(--color-ink); color: var(--color-paper); }
+.jx .cv-corners { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 7rem; }
+.jx .cv-panel .ii-col { max-width: 40rem; text-align: center; }
+.jx .cv-panel .ii-col > .t-big { justify-self: center; }
+@media (max-width: 767px) { .jx .cv-l { left: 1rem; } .jx .cv-r { right: 1rem; } .jx .cv-corners { margin-bottom: 4rem; } }
+
+/* Ledger's stage for the seven Echo terms: numbered panels open one at a time beside a still and an index.
+   Stacked and all open below 992px, with reduced motion and without script. */
+.jx .lg { position: relative; padding: 0 var(--pad); --lp-delay: 0.3s; --lp-fade: 0.6s; }
+.jx .lg-stage { display: grid; gap: 1rem; max-width: 1400px; margin: 0 auto; padding: 6rem 0; }
+.jx .lg-visual, .jx .lg-index { display: none; }
+.jx .lg-panels { display: grid; gap: 1rem; }
+.jx .lp-row { display: flex; align-items: baseline; gap: 1rem; }
+.jx .lp-n { font: 400 2rem / 1 var(--mono); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.jx .lp-l { display: flex; align-items: center; gap: 0.6rem; font-size: 15px; font-weight: 600; }
+.jx .lp-body { display: grid; margin-top: 0.75rem; }
+.jx .lp-frame { min-height: 0; overflow: hidden; }
+.jx .lp-in { padding: 1.5rem 1.6rem 1.75rem; }
+.jx .lp-in .dash { margin-top: 0; }
+.jx .lp-in .p { font-size: 16px; }
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  [data-js] .jx .lg { height: calc(var(--steps) * 70vh + 100vh); padding: 0; }
+  [data-js] .jx .lg-stage { position: sticky; top: 0; height: 100vh; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr) 13rem; gap: 2.5rem; align-items: center; padding: 0 var(--pad); }
+  [data-js] .jx .lg-panels { gap: 0.4rem; align-self: center; }
+  [data-js] .jx .lp-row { opacity: 0.4; transition: opacity 0.4s; }
+  [data-js] .jx .lp.is-on .lp-row { opacity: 1; }
+  [data-js] .jx .lp:not(.is-on) .lp-l { visibility: hidden; }
+  [data-js] .jx .lp-body { grid-template-rows: 0fr; margin-top: 0; transition: grid-template-rows 0.5s cubic-bezier(0.87, 0, 0.13, 1), margin 0.5s cubic-bezier(0.87, 0, 0.13, 1); }
+  [data-js] .jx .lp.is-on .lp-body { grid-template-rows: 1fr; margin: 0.6rem 0 0.8rem; }
+  [data-js] .jx .lp-frame { clip-path: inset(0 100% 100% 0); transition: clip-path 0.5s cubic-bezier(0.87, 0, 0.13, 1); }
+  [data-js] .jx .lp.is-on .lp-frame { clip-path: inset(0); }
+  [data-js] .jx .lp-in { opacity: 0; transition: opacity 0.25s; }
+  [data-js] .jx .lp.is-on .lp-in { opacity: 1; transition: opacity var(--lp-fade) var(--lp-delay); }
+  [data-js] .jx .lg-visual { display: block; position: relative; aspect-ratio: 4 / 3; max-height: 72vh; overflow: hidden; border-radius: 2px; background: #0b0b0c; }
+  [data-js] .jx .lg-visual img { object-fit: cover; opacity: 0; transition: opacity 0.8s; }
+  [data-js] .jx .lg-visual img.is-on { opacity: 1; }
+  [data-js] .jx .lg-index { display: grid; gap: 0.55rem; justify-items: start; }
+  [data-js] .jx .lg-index button { display: flex; gap: 0.7rem; align-items: baseline; font-size: 15px; text-align: left; color: var(--color-paper); opacity: 0.32; transition: opacity 0.4s; cursor: pointer; }
+  [data-js] .jx .lg-index li.is-on button, [data-js] .jx .lg-index button:hover { opacity: 1; }
+}
+
+/* Santalarch's approach (Aegis): the giant word stays at mid-screen while its rules slide in from the right. */
+.jx .sl { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 1.5rem; max-width: 1400px; margin: 0 auto; padding: 22vh var(--pad) 24vh; }
+.jx .sl-title { grid-column: 1 / 5; position: sticky; top: calc(50lvh - 6.36rem); align-self: start; display: grid; justify-items: start; gap: 2rem; }
+.jx .sl-title .p { max-width: 30rem; }
+.jx .sl-big { font: 400 clamp(4.5rem, 11vw, 10.5rem) / 0.87 var(--font-anton); text-transform: uppercase; }
+.jx .sl-list { grid-column: 5 / 9; display: grid; gap: 5rem; padding: 6vh 0; overflow: hidden; }
+.jx .sl-w { display: block; }
+.jx .sl-list .num { margin-bottom: 1rem; color: var(--color-ember); }
+.jx .sl-list .lab { font: 400 clamp(1.6rem, 2.2vw, 2.1rem) / 1 var(--font-anton); text-transform: uppercase; }
+.jx .sl-list .lab .dot { width: 0.45rem; height: 0.45rem; }
+.jx .layer { padding: 1.75rem 1.75rem 2rem; }
+.jx .layer .num { margin-bottom: 2rem; }
+.jx .layer .p { font-size: 16px; }
+@media (max-width: 1023px) {
+  .jx .sl { grid-template-columns: minmax(0, 1fr); row-gap: 3rem; padding: 7rem var(--pad); }
+  .jx .sl-title, .jx .sl-list { grid-column: 1 / -1; }
+  .jx .sl-title { position: static; }
+  .jx .sl-list { gap: 3rem; padding: 0; }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  [data-js] .jx .sl-w { opacity: 0.2; transition: opacity 0.3s cubic-bezier(0.25, 1, 0.5, 1); }
+  [data-js] .jx .sl-w.is-on { opacity: 1; }
+}
+
+/* Santalarch's title-left, text-right blocks (the Chorus, the Seventh Month); the Chorus fills a screen. */
+.jx .desc { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: 1.5rem; max-width: 1400px; margin: 0 auto; padding: 9rem var(--pad); }
+.jx .desc > .d-title { grid-column: 1 / 4; align-self: start; display: grid; gap: 1.5rem; }
+.jx .desc > .d-body { grid-column: 5 / 9; }
+.jx .d-title .pic { aspect-ratio: 4 / 3; margin-top: 1.5rem; }
+.jx .d-body > .p:first-child { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; color: var(--color-paper); }
+.jx .screen { min-height: 100lvh; align-content: center; }
+@media (max-width: 1023px) {
+  .jx .desc { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; padding: 6rem var(--pad); }
+  .jx .desc > .d-title, .jx .desc > .d-body { grid-column: 1 / -1; }
+}
+
+/* Santalarch's door into the Seventh Month: the getai rises over the Chorus and grows to full bleed. */
+.jx .door { position: relative; z-index: 3; }
+.jx .door-pin { position: relative; height: 80vh; overflow: hidden; background: #0b0b0c; }
+.jx .door-pin img { object-fit: cover; }
+.jx .door-pin::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(11 11 12 / 0.6), transparent 40%); pointer-events: none; }
+.jx .door-cap { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: 1.5rem; font-size: 15px; color: rgb(237 235 231 / 0.75); }
+.jx .door-l, .jx .door-r { position: absolute; z-index: 1; bottom: 50%; }
+.jx .door-l { left: 140px; }
+.jx .door-r { right: 140px; }
+@media (max-width: 767px) { .jx .door-l { left: 1rem; } .jx .door-r { right: 1rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] .jx .door { margin-top: -100lvh; height: 240lvh; }
+  [data-js] .jx .door-pin { position: sticky; top: 0; height: 100lvh; }
+}
+
+/* The world's secrets, folded; its points in two columns. */
+.jx .sp-wrap { padding-top: 6rem; }
+.jx .sp { border-block: 1px solid color-mix(in srgb, var(--color-ember) 40%, transparent); }
+.jx .sp summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1.4rem 0; cursor: pointer; list-style: none; }
+.jx .sp summary::-webkit-details-marker { display: none; }
+.jx .sp summary:focus-visible { outline: 1px solid var(--color-ember); outline-offset: 4px; }
+.jx .sp-s { flex: none; font-size: 15px; color: var(--color-ember); }
+.jx .sp-hide, .jx .sp[open] .sp-show { display: none; }
+.jx .sp[open] .sp-hide { display: inline; }
+.jx .sp-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 3rem; padding: 1rem 0 3rem; }
+.jx .pt .p { font-size: 16px; }
+@media (max-width: 767px) { .jx .sp-body { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Part 02, Three lives: Details variation "06 Collage, then stills" ----------
+   details-variations/lives-ink-aust-orior/06 (06.css): INK Games' collage (inkgames.com/studio, reference-ink.css) as
+   a section of its own, then Michael Aust's split header (balance.michael-aust.com, home; 04.css) once per lead with
+   that lead's stills drifting round the text, then the people. lives.tsx is the markup, motion.tsx moves it. Full
+   width, so it sits above the contents sidebar's grid. The collage is in the site's other theme, as INK's section is
+   in a colour the page around it doesn't use; the panels and the people follow in the page's theme, so the change of
+   colour marks where the collage ends and Rhea's panel begins. The view's tokens are the site's: --ink, --ink-2,
+   --paper and --ember are --color-*, --display is --font-anton, --sans the body's font; --soft, --text and --line
+   are mixed from --color-paper as .jx mixes them. Everything that moves holds still with reduced motion. */
+.lv {
+  --soft: color-mix(in srgb, var(--color-paper) 62%, transparent);
+  --text: color-mix(in srgb, var(--color-paper) 78%, transparent);
+  --line: color-mix(in srgb, var(--color-paper) 16%, transparent);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --pad: clamp(20px, 3vw, 40px);
+  --gut: max(12px, 0.94vw);
+  /* The source's pale grey studio behind a light page: a few percent of the text colour in the page colour. */
+  --studio: color-mix(in srgb, var(--color-paper) 7%, var(--color-ink));
+  /* The site's fixed header, which the view has no counterpart for: a 64px bar, floating 16px down from 1024px. */
+  --hdr: 64px;
+  position: relative;
+  /* Above Part 01's crosshair (.jx .xl, z-index 6): its -100lvh margin lets it stay stuck for one screen past Part 01,
+     where it would rule lines across the collage's headline. */
+  z-index: 7;
+}
+@media (min-width: 1024px) { .lv { --hdr: 80px; } }
+/* The collage and the panels fill the screen, so a link lands on their top edge; the people's title clears the header. */
+.lv #people { scroll-margin-top: 6rem; }
+
+/* ==================== 1. The collage (reference-ink.css) ==================== */
+
+/* INK's section is 160vh in a colour the page around it doesn't use; here that is the site's other theme. Its inner
+   100vh stage stays put for the last 60vh (INK pins it with ScrollTrigger, top top to bottom bottom; position: sticky
+   does the same here), then the section scrolls away and Rhea's panel follows straight on. Sizes and gaps follow
+   INK's clamp formulas, in the site's own fonts and colours (INK's root font-size is 62.5%, so its rem values are
+   converted to px). */
+.lv .ink {
+  --out: cubic-bezier(0.2, 0.715, 0.205, 0.99);
+  --vmin: min(100vw, 177.778vh);
+  position: relative;
+  height: 160svh;
+  overflow: clip; /* clip, not hidden: hidden would make the section the sticky stage's scroller */
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.lv .ink-stage {
+  position: sticky; top: 0; height: 100svh;
+  overflow: hidden; /* INK's WebGL view ends at the frame, so stills near the edges are cut off */
+  display: grid; place-items: center; padding: 48px var(--pad);
+}
+
+/* The centred column: kicker, headline, paragraph, 15px apart on phones growing to 20.8px. Full width, so SplitText
+   measures the headline's lines unwrapped. */
+.lv .ink-col {
+  position: relative; z-index: 10; width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: clamp(15px, 15px + 0.0136612 * (var(--vmin) - 402px), 20.8px);
+}
+.lv .ink-kick { display: flex; align-items: center; gap: 8px; }
+.lv .ink-kick p { font: 500 13px / 1 var(--mono); color: var(--soft); }
+.lv .ink-n { color: var(--color-ember); }
+.lv .ink-sq { width: 8px; height: 8px; background: var(--color-ember); }
+/* INK's headline size. Its leading is tighter (0.85 to 0.9), where Anton's long comma would touch the line below. */
+.lv .ink-h {
+  font: 400 min(170px, max(86px, 86px + 0.229508 * (var(--vmin) - 402px))) / 1 var(--font-anton);
+  letter-spacing: -0.01em; text-transform: uppercase;
+}
+.lv .ink-skew { display: inline-block; }
+.lv .ink-p {
+  max-width: 500px; font-size: min(17px, max(15px, 15px + 0.00546448 * (var(--vmin) - 402px))); line-height: 1.45;
+  color: var(--text); text-wrap: balance;
+}
+
+/* Eight stills at INK's slots: x and y are fractions of the frame from its centre (y up), width a fraction of
+   its width times the plane's 0.8 portal scale. Mobile, tablet (768px) and desktop (1024px) presets. */
+.lv .ink-imgs { position: absolute; inset: 0; }
+.lv .ink-img {
+  position: absolute; z-index: var(--z);
+  left: calc(50% + var(--x) * 100%); top: calc(50% - var(--y) * 100%); width: calc(var(--s) * 80%);
+  margin: calc(var(--s) * -40%) 0 0 calc(var(--s) * -40%); /* % margins follow the width, so this centres it */
+  aspect-ratio: 1; overflow: hidden;
+  border-radius: calc(var(--r) * clamp(5px, 5px + 0.0136612 * (var(--vmin) - 402px), 10px));
+  will-change: transform;
+}
+.lv .ink-img img { object-fit: cover; }
+@media (min-width: 768px) {
+  /* The 1024px rule below, for tablets: the tablet slots' bottom-left still ends 25.6% in from the left, so a
+     paragraph under 46vw clears it as the stills rise past the leaving text (at 500px it runs under it). */
+  .lv .ink-p { max-width: min(500px, 46vw); }
+  .lv .ink-img {
+    left: calc(50% + var(--tx) * 100%); top: calc(50% - var(--ty) * 100%); width: calc(var(--ts) * 80%);
+    margin: calc(var(--ts) * -40%) 0 0 calc(var(--ts) * -40%);
+  }
+}
+@media (min-width: 1024px) {
+  /* Narrower than INK's 500px so the bottom-left still clears it as the stills rise past the leaving text. */
+  .lv .ink-p { max-width: min(500px, 30vw); }
+  .lv .ink-img {
+    left: calc(50% + var(--dx) * 100%); top: calc(50% - var(--dy) * 100%); width: calc(var(--ds) * 80%);
+    margin: calc(var(--ds) * -40%) 0 0 calc(var(--ds) * -40%);
+  }
+}
+/* Below 1024px the screen's height also limits the headline, so a tall column stays clear of the stills above
+   and below it (INK's own formula only caps by height on wide screens). */
+@media (max-width: 1023px) {
+  .lv .ink-h { font-size: min(170px, max(86px, 86px + 0.229508 * (var(--vmin) - 402px)), 10.2svh); }
+}
+
+/* INK's SplitText reveal. Each line rises from translateY(105%) inside its mask, 0.8s, 0.1s apart; the headline
+   block also straightens from skewX(20deg) rotateX(40deg) rotateY(20deg); the kicker's square fades in 0.3s.
+   .ink-anim is set only when motion is allowed, so reduced motion keeps everything in place. SplitText names
+   each mask after its line. INK's masks reach 0.07em below the line box; these stop at it, which also trims the
+   tail of Anton's long comma before it reaches the line below. */
+.lv .ink-line-mask, .lv .ink-line { display: block; }
+.lv .ink-wait .ink-rev { opacity: 0; }
+/* The transitions sit on the shown state only: the lines exist before they are hidden, and must not ease out. */
+.lv .ink-anim .ink-line { transform: translateY(105%); }
+.lv .ink-anim .ink-skew { transform: skewX(20deg) rotateX(40deg) rotateY(20deg); }
+.lv .ink-anim .ink-sq { opacity: 0; }
+.lv .ink-anim .is-in .ink-line { transform: none; transition: transform 0.8s var(--out) var(--d, 0s); }
+.lv .ink-anim .is-in .ink-skew { transform: none; transition: transform 0.8s var(--out); }
+.lv .ink-anim .is-in .ink-sq { opacity: 1; transition: opacity 0.3s var(--out); }
+
+/* Reduced motion: no pin. The section is one screen of collage, the stills at rest in their slots. */
+@media (prefers-reduced-motion: reduce) {
+  .lv .ink { height: auto; }
+  .lv .ink-stage { position: relative; height: auto; min-height: 100svh; }
+}
+
+/* ==================== 2. The panels and the people (04.css) ==================== */
+
+/* Michael Aust's split header once per lead with that lead's game stills drifting round the left column the way
+   INK Games' stills drift round its text: INK's rounded corners, square crops and 0.8 slot scale. The stills rest
+   in the column's free space, which motion.tsx measures, and sit under the portrait column, so one placed over its
+   edge tucks behind it. Below 640px they drift in a strip between the name and the text.
+
+   Aust's notes: the source sets html { font-size: 1vw }, so its rem values appear here as vw. From 640px the
+   portrait fills an absolute 52vw column on the right on a studio tone, the name runs huge across the bottom (cropped
+   by the edge), role and text sit at lower left, and the three names are listed at the top of the portrait column.
+   Below 640px: the name centred at the top, the text at the bottom of an 85svh block, the portrait 90svh. */
+
+/* 04's opener (part number, giant title, premise) is not here: the collage opens the part. That leaves the lead's
+   name, big, mid (Anton), 16px text and 13px mono. */
+.lv .t-big { font: 400 clamp(2.75rem, 5.5vw, 5rem) / 0.9 var(--font-anton); text-transform: uppercase; text-wrap: balance; }
+.lv .t-mid { font: 400 clamp(1.5rem, 2.03vw, 2.1rem) / 1.15 var(--font-anton); text-transform: uppercase; }
+
+/* ---------- The header ---------- */
+.lv .au { --vmin: min(100vw, 177.778vh); position: relative; isolation: isolate; overflow: clip; background: var(--color-ink); }
+.lv .au-col { padding: 0 var(--gut); }
+.lv .au-name { font-family: var(--font-anton); font-weight: 400; text-transform: uppercase; white-space: nowrap; }
+.lv .au-name-in { display: block; }
+.lv .au-intro p { font-size: 16px; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.lv .au-intro .au-role { font-weight: 500; color: var(--color-paper); }
+.lv .au-pic { position: relative; overflow: hidden; background: var(--studio); }
+.lv .au-pic-ct { position: absolute; inset: 0; overflow: hidden; }
+.lv .au-pic img { object-fit: cover; }
+/* The source's loading screen in the page colour, shown only while a header waits to play (motion.tsx sets it). */
+.lv .au-veil { position: absolute; inset: 0; z-index: 3; background: var(--color-ink); opacity: 0; visibility: hidden; pointer-events: none; }
+.lv .au-nav { display: none; }
+
+/* INK's stills (reference-ink.css .ink-img): square, rounded by INK's radius formula times the slot's radius factor.
+   motion.tsx sets each one's left, top and width. Under the portrait column (z-index -1), and under the veil until
+   the header plays. They repeat what the text says, so the layer is hidden from screen readers. */
+.lv .au-stills { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.lv .au-still {
+  position: absolute; aspect-ratio: 1; overflow: hidden;
+  border-radius: calc(var(--r) * clamp(5px, 5px + 0.0136612 * (var(--vmin) - 402px), 10px));
+  will-change: transform;
+}
+.lv .au-still img { object-fit: cover; }
+
+@media (min-width: 640px) {
+  .lv .au { display: flex; min-height: 100svh; }
+  .lv .au-col { flex: 1; display: flex; flex-flow: column-reverse; }
+  /* The source's line box is its font's cap height (0.72em for Inter Tight); Anton's caps are 0.87em, so its
+     line box is 0.87em, and the foot of the letters sits a hair under the header's bottom edge. */
+  .lv .au-name { font-size: min(21.5vw, 36svh); line-height: 0.87; letter-spacing: -0.01em; margin-bottom: -0.02em; }
+  /* Wider than the source's 18rem so ~150 words stay a short block, but never past the split. */
+  .lv .au-intro { max-width: min(clamp(20rem, 27vw, 26rem), 48vw - 2 * var(--gut)); margin-bottom: max(20px, 1.88vw); }
+  .lv .au-pic { position: absolute; top: 0; right: 0; width: 52vw; height: 100%; z-index: -1; }
+
+  /* The source's list: white in difference mode, so it reads on the studio tone and on the portrait. It starts below
+     the site's header, which would otherwise cover it whenever the panel fills the screen. */
+  .lv .au-nav {
+    display: block; position: absolute; z-index: 2; top: calc(var(--hdr) + max(20px, 1.88vw)); left: calc(50% + var(--gut));
+    color: #fff; mix-blend-mode: difference;
+  }
+  .lv .au-nav li { overflow: hidden; width: fit-content; transition: opacity 0.6s cubic-bezier(0, 0, 0, 1); }
+  .lv .au-nav ul:hover li:not(:hover) { opacity: 0.25; }
+  .lv .au-nav a { position: relative; display: block; font: 400 clamp(1.5rem, 2.03vw, 2.1rem) / 1.15 var(--font-anton); }
+  /* The current lead is underlined, as the source marks the current page; hover draws the line in. */
+  .lv .au-nav a::before {
+    content: ""; position: absolute; bottom: 0; right: 0; width: 0; height: max(2px, 0.1vw); background: currentColor;
+    transition: width 0.7s cubic-bezier(0, 0, 0.2, 1);
+  }
+  .lv .au-nav a:hover::before, .lv .au-nav a:focus-visible::before, .lv .au-nav a[aria-current]::before { left: 0; right: auto; width: 100%; }
+  .lv .au-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+}
+
+@media (max-width: 639px) {
+  /* The source's top offset (its fixed bar's height, as the site's is) before the name, and the 85vh block. The gap
+     between the name and the text is at least 40vw (Aust's is 3rem), so the stills have a strip to drift in at any
+     text length: INK's phone sizes with their drift need about that much. */
+  .lv .au-col { display: flex; flex-flow: column; justify-content: space-between; gap: max(3rem, 40vw); min-height: 85svh; padding-top: max(64px, 16vw); }
+  .lv .au-name { overflow: hidden; text-align: center; font-size: 32vw; line-height: 1; }
+  .lv .au-intro { margin-bottom: max(20px, 5vw); }
+  .lv .au-pic { height: 90svh; }
+}
+
+/* ---------- The people around them ---------- */
+.lv .au-people { padding: clamp(6rem, 12vw, 11rem) var(--gut) clamp(6rem, 10vw, 9rem); }
+.lv .au-people-list { display: grid; gap: 3rem clamp(1.5rem, 2.5vw, 2.5rem); margin-top: clamp(4rem, 6vw, 6rem); }
+.lv .au-people-list li { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.lv .au-people-list h4 { margin-bottom: 1rem; }
+.lv .au-people-list p { max-width: 60ch; font-size: 16px; line-height: 1.55; color: var(--text); text-wrap: pretty; }
+@media (min-width: 640px) { .lv .au-people-list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .lv .au-people-list { grid-template-columns: repeat(3, 1fr); } }
+
+/* The view builds its page in script, so nothing it hides is ever painted first. This page is rendered ahead of the
+   script, so until motion.tsx marks the part .lv-on, the collage's words and each panel's veil hold their hidden
+   state; a direct link to #characters or #rhea would otherwise show them, then hide them, then reveal them. If the
+   script never runs they let go at 4s, as the heading's title does (w-show). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] .lv:not(.lv-on) .ink-rev { visibility: hidden; animation: w-show 0s 4s forwards; }
+  [data-js] .lv:not(.lv-on) .au-veil { opacity: 1; visibility: visible; animation: lv-lift 0s 4s forwards; }
+}
+@keyframes lv-lift { to { opacity: 0; visibility: hidden; } }
+
+/* ---------- Part 03, The story: Details variation "reference-gkc" ----------
+   details-variations/story-gkc-spyker (reference-gkc.css): GKC Architecture & Design's About-page timeline
+   (gkc.ca/en/about-us) rebuilt with the story. story.tsx is the markup, motion.tsx moves it (story()). Full width, so
+   it sits above the contents sidebar's grid. The tile, year and image rules are GKC's main.css (1869fc…css) as cited
+   per block, in the site's colours and fonts: GKC's grey on white becomes the site's paper on ink, its ABCDiatype
+   becomes Instrument Sans, and its 100 * var(--vw) is 100vw. GKC's grid formula
+   calc(F * (100vw - 2 * margin) - (1 - F) * gutter + k * gutter) is kept as written. The view's tokens are the site's:
+   --ink, --paper and --ember are --color-*, --display is --font-anton, --sans --font-instrument-sans; --soft, --text
+   and --line are mixed from --color-paper as .jx mixes them. GKC's class names are kept, under .gkc. */
+.gkc {
+  --soft: color-mix(in srgb, var(--color-paper) 62%, transparent);
+  --text: color-mix(in srgb, var(--color-paper) 78%, transparent);
+  --line: color-mix(in srgb, var(--color-paper) 16%, transparent);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* main.css 18-43 and 74-80 */
+  --grid-margin: 20px;
+  --grid-gutter: 20px;
+  --color-light: color-mix(in srgb, var(--color-paper) 38%, transparent); /* GKC #a2a2a2 on white, #3a4349 on dark */
+  --media-wire-color: var(--line);
+  --media-wire-width: 1px;
+  --transition-fast: 0.25s;
+  --leave-translate-menu-duration: 1s;
+  padding-bottom: clamp(120px, 14vw, 200px);
+  /* The view clips its body sideways; here the part does, as a long numeral is wider than the screen until
+     motion.tsx fits it. clip, not hidden, so the numerals' sticky layer keeps the page as its scroller. */
+  overflow-x: clip;
+}
+/* main.css 62-72: reduced motion zeroes every transition */
+@media (prefers-reduced-motion: reduce) {
+  .gkc { --transition-fast: 0s; --leave-translate-menu-duration: 0s; }
+}
+.gkc .sp { scroll-margin-top: 6rem; }
+
+/* Before the moments: part number and title, the prologue still. */
+.gkc-head { padding: clamp(96px, 10vw, 160px) var(--grid-margin) 0; }
+.gkc .part-n { font: 500 13px / 1.2 var(--mono); color: var(--color-ember); font-variant-numeric: tabular-nums; }
+.gkc-title { margin-top: 16px; font: 400 clamp(2.75rem, 5.5vw, 5rem) / 0.9 var(--font-anton); letter-spacing: -0.01em; }
+.gkc-fig { width: min(100%, 680px); margin-top: clamp(64px, 6vw, 96px); }
+.gkc-fig img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2px; }
+.gkc-fig figcaption { margin-top: 12px; font-size: 15px; color: var(--soft); }
+
+/* One sans heading style inside the part: GKC's centred heading, and the group titles. */
+.gkc-h3 { font: 500 clamp(1.5rem, 2.2vw, 2rem) / 1.1 var(--font-instrument-sans); letter-spacing: -0.02em; text-wrap: balance; }
+
+/* ==================== The timeline (main.css 8493-8614) ==================== */
+.gkc .c-timeline { --year-fontsize: calc(440 / 1440 * 100vw); position: relative; min-height: 100svh; margin-top: clamp(96px, 9vw, 140px); background-color: var(--color-ink); }
+.gkc .sp-body .c-timeline { margin-top: 0; }
+/* GKC's --color-light rule, which here is the numerals' grey: the line takes the site's --line. */
+.gkc .c-timeline::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background-color: var(--line); }
+.gkc .c-timeline_header { display: flex; justify-content: center; position: absolute; top: 0; left: 0; width: 100%; text-align: center; z-index: 1; }
+.gkc .c-timeline_heading { max-width: 360px; padding-top: var(--grid-margin); padding-bottom: var(--grid-margin); }
+.gkc .c-timeline_list { position: relative; z-index: 1; }
+.gkc .c-timeline_item { position: relative; }
+@media (max-width: 999px) {
+  /* GKC's 4em of --font-size-h3 leaves room for the heading above the first tile; only a headed timeline has one. */
+  .gkc .c-timeline.-headed .c-timeline_list { padding-top: 6rem; }
+  .gkc .c-timeline_item:nth-child(n+2)::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background-color: var(--line); }
+  .gkc .c-timeline_years { display: none; }
+}
+@media (min-width: 1000px) {
+  .gkc .c-timeline_years {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.4; pointer-events: none;
+    overflow: clip; /* clip, not hidden: hidden would make it the sticky wrapper's scroller */
+  }
+  .gkc .c-timeline_year_wrapper { position: sticky; top: 0; left: 0; width: 100%; min-height: 100svh; }
+}
+
+/* The numeral. GKC leaves its line height to the page; here the box is set to one --year-fontsize, so the clip below
+   is measured on a known box. --fit (motion.tsx) shrinks a numeral too long for the width without changing the box,
+   so tiles keep GKC's proportions. white-space: pre keeps the space in "Day 1" as a character. */
+.gkc .c-timeline_year, .gkc .c-tile-timeline_year {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: var(--year-fontsize);
+  font: 400 calc(var(--year-fontsize) * var(--fit, 1)) / 1 var(--font-instrument-sans);
+  color: var(--color-light); letter-spacing: -0.03em; white-space: pre;
+}
+.gkc .c-timeline_year > span, .gkc .c-tile-timeline_year > span { flex: none; }
+@media (min-width: 1000px) {
+  /* GKC's inset(14% 0 24% 0) is a window from just above its digits' tops to their baseline: the slot the characters
+     rise out of and into, each sliding 0.7 of its line box. Ours also hold "Day", "Maya" and "Doyle", so the window
+     runs down to the descenders, and the line box is 1.45em so that the 0.7 slide still carries a whole glyph clear of
+     it. Measured in Instrument Sans (cap 0.735em, ascent 0.97, descent 0.25, "y" 0.219): cap tops at 24% of the box,
+     descenders at 90%; the window is 22% to 92%. The box scales with --fit, so a shrunk numeral keeps the same window. */
+  .gkc .c-timeline_year, .gkc .c-tile-timeline_year {
+    position: absolute; top: 50%; left: 0; height: auto; line-height: 1.45;
+    transform: translate3d(0, -50%, 0); clip-path: inset(22% 0 8% 0);
+  }
+  /* main.css 8617-8638. GKC maps nth-child(1-4) to --progress-0..3; each character here reads its own --progress-N
+     inline, so numerals of any length work. */
+  .gkc .c-timeline_year_char {
+    --line-height-gap: 0.7;
+    display: inline-block;
+    opacity: calc(var(--progress) * 2);
+    transform: translate3d(0, calc(100% * var(--line-height-gap) - 200% * var(--line-height-gap) * var(--progress)), 0);
+  }
+}
+
+/* ==================== The tile (main.css 8641-8894) ==================== */
+.gkc .c-tile-timeline { display: flex; }
+.gkc .c-tile-timeline_inner { width: 100%; }
+.gkc .c-tile-timeline_gallery { width: 100%; height: 100%; }
+@media (max-width: 999px) {
+  .gkc .c-tile-timeline_inner { padding: var(--grid-margin); }
+  .gkc .c-tile-timeline_data { position: relative; padding-bottom: calc(var(--year-fontsize) * 0.5); padding-top: calc(var(--year-fontsize) * 0.75); }
+  .gkc .c-tile-timeline_gallery { position: absolute; top: 0; left: 0; }
+}
+@media (min-width: 1000px) {
+  .gkc .c-tile-timeline { min-height: 100svh; }
+  .gkc .c-tile-timeline_inner {
+    display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end;
+    padding: 70svh var(--grid-margin) var(--grid-margin) var(--grid-margin);
+  }
+  .gkc .c-tile-timeline_data { position: absolute; top: 0; left: 0; width: 100%; height: 100svh; padding: var(--grid-margin); }
+  .gkc .c-tile-timeline_gallery { position: relative; }
+  /* No scrub (reduced motion, or no script): the shared layer goes, and each tile shows its own numeral where the
+     layer would have it, still, at the layer's opacity (the narrow-screen branch, at full width). */
+  .gkc .c-timeline_years { display: none; }
+  .gkc .c-tile-timeline_year { opacity: 0.4; }
+}
+/* GKC hides the tile's own year on wide screens (display: none) as the shared layer shows it. Here it is only
+   visually hidden, so screen readers still hear an act's span. */
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  [data-js] .gkc .c-timeline_years { display: block; }
+  [data-js] .gkc .c-tile-timeline_year { opacity: 1; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+.gkc .c-tile-timeline_picture { position: absolute; }
+.gkc .c-tile-timeline_picture.-square { aspect-ratio: 1 / 1; }
+.gkc .c-tile-timeline_picture.-portrait { aspect-ratio: 3 / 4; }
+.gkc .c-tile-timeline_picture.-landscape { aspect-ratio: 8 / 5; }
+@media (max-width: 999px) {
+  .gkc .c-tile-timeline_picture.-square, .gkc .c-tile-timeline_picture.-portrait { width: calc(0.25 * (100vw - 2 * var(--grid-margin)) - (1 - 0.25) * var(--grid-gutter)); }
+  .gkc .c-tile-timeline_picture.-landscape { width: calc(0.5 * (100vw - 2 * var(--grid-margin)) - (1 - 0.5) * var(--grid-gutter)); }
+}
+@media (min-width: 1000px) {
+  .gkc .c-tile-timeline_picture.-square, .gkc .c-tile-timeline_picture.-portrait { width: calc(0.125 * (100vw - 2 * var(--grid-margin)) - (1 - 0.125) * var(--grid-gutter)); }
+  .gkc .c-tile-timeline_picture.-landscape { width: calc(0.375 * (100vw - 2 * var(--grid-margin)) - (1 - 0.375) * var(--grid-gutter)); }
+}
+
+/* The three layouts, main.css 8735-8857 */
+.gkc .-alpha .c-tile-timeline_picture.-square { bottom: 0; left: calc(0.0625 * (100vw - 2 * var(--grid-margin)) - (1 - 0.0625) * var(--grid-gutter) + 1 * var(--grid-gutter)); }
+.gkc .-beta .c-tile-timeline_picture.-square { top: 0; right: 0; }
+.gkc .-gamma .c-tile-timeline_picture.-square { top: 50%; right: 0; }
+.gkc .-alpha .c-tile-timeline_picture.-portrait { top: 0; right: 0; }
+.gkc .-beta .c-tile-timeline_picture.-portrait { top: 50%; left: 0; }
+.gkc .-gamma .c-tile-timeline_picture.-portrait { top: 0; left: calc(0.1875 * (100vw - 2 * var(--grid-margin)) - (1 - 0.1875) * var(--grid-gutter) + 1 * var(--grid-gutter)); }
+.gkc .-alpha .c-tile-timeline_picture.-landscape { left: 0; }
+.gkc .-gamma .c-tile-timeline_picture.-landscape { left: 0; bottom: 0; }
+@media (max-width: 999px) {
+  .gkc .-gamma .c-tile-timeline_picture.-square { transform: translate3d(0, calc(-50% - var(--year-fontsize) * 0.25), 0); }
+  .gkc .-beta .c-tile-timeline_picture.-portrait { transform: translate3d(0, calc(-50% - var(--year-fontsize) * 0.5), 0); }
+  .gkc .-alpha .c-tile-timeline_picture.-landscape { top: 50%; transform: translate3d(0, calc(-50% - var(--year-fontsize) * 0.5), 0); }
+  .gkc .-beta .c-tile-timeline_picture.-landscape { left: 50%; bottom: 0; transform: translate3d(-50%, 0, 0); }
+}
+@media (min-width: 1000px) {
+  .gkc .-gamma .c-tile-timeline_picture.-square { transform: translate3d(0, calc(-50% - var(--year-fontsize) * 0.1), 0); }
+  .gkc .-beta .c-tile-timeline_picture.-portrait { transform: translate3d(0, calc(-50% - var(--year-fontsize) * 0.25), 0); }
+  .gkc .-alpha .c-tile-timeline_picture.-landscape { top: 0; }
+  .gkc .-beta .c-tile-timeline_picture.-landscape { top: 60%; left: 50%; transform: translate3d(-50%, -50%, 0); }
+}
+
+/* The endings' opening tile holds five stills: alpha's three, a second landscape at the bottom centre (beta's
+   narrow-screen landscape rule) and a second square at the top centre, both clear of alpha's and of the text. */
+.gkc .-group .c-tile-timeline_picture.-landscape.-second { top: auto; left: 50%; bottom: 0; transform: translate3d(-50%, 0, 0); }
+.gkc .-group .c-tile-timeline_picture.-square.-second { top: 0; bottom: auto; left: 50%; transform: translate3d(-50%, 0, 0); }
+@media (max-width: 999px) {
+  .gkc .-group .c-tile-timeline_picture.-landscape.-second { left: auto; right: 0; transform: none; }
+  .gkc .-group .c-tile-timeline_picture.-square.-second { transform: none; }
+}
+
+/* The text block, main.css 8859-8894. GKC caps its description at 248px for a two-line caption; ours run to five
+   paragraphs, so they take the block's full width, a quarter of the grid. */
+.gkc .c-tile-timeline_content { position: relative; display: flex; flex-direction: column; gap: 20px; } /* above the stills, should one reach it */
+@media (max-width: 999px) {
+  .gkc .c-tile-timeline_content { max-width: 290px; padding-top: 40px; }
+}
+@media (min-width: 700px) and (max-width: 999px) {
+  .gkc .c-tile-timeline_content { margin-right: 0; margin-left: auto; }
+}
+@media (min-width: 1000px) {
+  .gkc .c-tile-timeline_content { width: max(248px, calc(0.25 * (100vw - 2 * var(--grid-margin)) - (1 - 0.25) * var(--grid-gutter))); }
+}
+.gkc .c-tile-timeline_title { font: 500 20px / 1.2 var(--font-instrument-sans); letter-spacing: -0.015em; text-wrap: balance; }
+.gkc .c-tile-timeline_description p { font-size: 16px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.gkc .c-tile-timeline_description p + p { margin-top: 1em; } /* main.css 6820: .c-wysiwyg > * + * */
+.gkc .c-tile-timeline_description em { color: var(--color-paper); }
+
+/* ==================== GKC's lazy image with its wire frame (main.css 4197-4335) ==================== */
+.gkc .c-image { position: relative; height: 100%; }
+.gkc .c-image_inner { position: relative; width: 100%; height: 100%; }
+.gkc .c-image[data-wire] .c-image_inner::before, .gkc .c-image[data-wire] .c-image_inner::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+.gkc .c-image[data-wire] .c-image_inner::before { border: var(--media-wire-width) solid var(--media-wire-color); }
+.gkc .c-image[data-wire] .c-image_inner::after {
+  background: linear-gradient(to bottom right, transparent calc(50% - var(--media-wire-width)),
+    var(--media-wire-color) calc(50% - var(--media-wire-width)), var(--media-wire-color) 50%, transparent 50%);
+}
+.gkc .c-image_anim { position: relative; z-index: 2; width: 100%; height: 100%; }
+/* The overlay is GKC's #151f26 at 0.2; the site's ink stays dark in both themes, as photos do. */
+.gkc .c-image.-overlay .c-image_anim::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.2; background-color: #0b0b0c; z-index: 2; }
+/* next/image places the img (fill); GKC's position: relative is its absolute fill here, still under the overlay. */
+.gkc .c-image_img { z-index: 1; object-fit: cover; transition: opacity var(--leave-translate-menu-duration) cubic-bezier(0.23, 1, 0.32, 1); }
+/* GKC's reveal: the photo and its overlay wait for .is-loaded and .is-inview, which motion.tsx sets on the .c-image (the
+   view also set .is-loaded on the img; next/image owns that element, so it stays on the wrapper). Reduced motion has no
+   reveal: a still shows as soon as it has loaded. Without script both show at once. */
+[data-js] .gkc .c-image:not(.is-loaded) .c-image_img, [data-js] .gkc .c-image:not(.is-loaded) .c-image_anim::before { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] .gkc .c-image:not(.is-inview) .c-image_img, [data-js] .gkc .c-image:not(.is-inview) .c-image_anim::before { opacity: 0; }
+}
+
+/* ==================== After the moments: the note, then the spoiler rows ==================== */
+.gkc-note { max-width: 36rem; margin: clamp(72px, 8vw, 120px) var(--grid-margin) 40px; font-size: 17px; line-height: 1.6; color: var(--text); text-wrap: pretty; }
+.gkc .sp { border-top: 1px solid color-mix(in srgb, var(--color-ember) 40%, transparent); }
+.gkc .sp:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-ember) 40%, transparent); }
+.gkc .sp summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 1.4rem var(--grid-margin); cursor: pointer; list-style: none; }
+.gkc .sp summary::-webkit-details-marker { display: none; }
+.gkc .sp summary:focus-visible { outline: 1px solid var(--color-ember); outline-offset: -4px; }
+.gkc .sp-t::first-letter { text-transform: uppercase; } /* the group titles are lower case in story.md: sentence case */
+.gkc .sp-s { flex: none; font-size: 15px; color: var(--color-ember); }
+.gkc .sp-hide, .gkc .sp[open] .sp-show { display: none; }
+.gkc .sp[open] .sp-hide { display: inline; }
+
+/* ---------- Part 04, What it asks: Details variation 04 "Rail as index" ----------
+   details-variations/asks-sons-monument/04 (04.css): Sons & Daughters' opening and items (reference-sons.css, its
+   467d… and 4f70… citations kept) inside Monument's rail and boxes (reference-monument.css, its main.css citations
+   kept). asks.tsx is the markup, motion.tsx moves it (asks()). Full width, between Part 03 and Part 05. The view's class names are kept, under .ask. Its tokens are the site's: --ink, --paper and --ember are
+   --color-*, --display is --font-anton, --sans the body's font; --soft, --text and --line are mixed from --color-paper
+   as .jx mixes them. Its serif stays the view's system stack (Georgia), in which its lines were set. The base rules are
+   the still page that reduced motion and no script get; the pinned stage and its crop need [data-js].
+   Not in the view: the site's fixed header (--hdr). The opening, the sticky titles and the rail start below it. */
+.ask {
+  --soft: color-mix(in srgb, var(--color-paper) 62%, transparent);
+  --text: color-mix(in srgb, var(--color-paper) 78%, transparent);
+  --line: color-mix(in srgb, var(--color-paper) 16%, transparent);
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --serif: Georgia, "Times New Roman", serif;
+  --pad: clamp(20px, 3vw, 40px);
+  --hdr: 64px; /* header.css: a 64px bar, floating 16px down from 1024px */
+  --gx: 1rem; /* S&D's px-16 */
+  --gap: 0.75rem;
+  --cols: 8;
+  --t: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); /* a title to what it introduces */
+  --s: clamp(4rem, 2rem + 6vw, 7.5rem); /* S&D's small spacer */
+  --l: clamp(6rem, 3rem + 9vw, 12rem); /* S&D's large spacer, between items */
+  padding-bottom: var(--l);
+  /* The view clips its body sideways; here the part does, for the wordmark before motion.tsx fits it. clip, not
+     hidden, so the stage, the rail and the titles keep the page as their scroller. */
+  overflow-x: clip;
+}
+@media (min-width: 1024px) { .ask { --hdr: 80px; } }
+@media (min-width: 1100px) {
+  .ask { --gx: 1.5rem; --gap: 1.25rem; --cols: 16; } /* lg:px-24 and the 16-column site-grid from 68.75rem */
+}
+/* The part lands on its own top edge, its opening clearing the header; a box or the spoiler row clears it. */
+.ask .mr-group, .ask .sd-spoil { scroll-margin-top: 6rem; }
+.ask .sd-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gap); padding: 0 var(--gx); }
+.ask .sd-grid > * { grid-column: 1 / -1; }
+.ask .sd-grid .sd-grid { padding: 0; } /* a grid inside a grid lines up with it */
+
+/* ==================== Type: S&D's scale, in the site's Anton for the display lines and a serif for theirs ==================== */
+
+/* S&D's micro-1: 16px at 375 to 24px at 1730 */
+.ask :is(.sd-upper, .sd-lower, .sd-say) {
+  font: 400 clamp(16px, calc(16px + 8 * (100vw - 375px) / 1355), 24px) / 1.3 var(--serif);
+  letter-spacing: -0.01em; text-align: center; text-wrap: balance;
+}
+/* S&D's display-6: 24px at 375 to 54px at 1730 */
+.ask .sd-h {
+  font: 400 clamp(24px, calc(24px + 30 * (100vw - 375px) / 1355), 54px) / 1.3 var(--serif);
+  letter-spacing: -0.02em; text-align: center; text-wrap: balance;
+}
+/* S&D's paragraph-s: 16px to 18px */
+.ask .sd-col p { font-size: clamp(16px, calc(16px + 2 * (100vw - 375px) / 1355), 18px); line-height: 1.47; color: var(--text); text-wrap: pretty; }
+.ask .sd-col p + p { margin-top: 1.5rem; }
+@media (min-width: 768px) {
+  .ask .sd-h { line-height: 1.1; }
+  .ask .sd-col p { line-height: 1.6; }
+  .ask .sd-col p + p { margin-top: 2rem; }
+}
+.ask :is(.sd-col, .sd-h) em { font-style: italic; }
+
+/* ==================== The hero ==================== */
+
+.ask .sd-hero { padding-top: calc(var(--hdr) + 1.5rem); }
+.ask .sd-head { margin: 0 var(--gx); }
+.ask .sd-label { font-size: 14px; font-weight: 400; color: var(--soft); }
+.ask .sd-n { font: 13px var(--mono); font-variant-numeric: tabular-nums; color: var(--color-ember); }
+/* The wordmark runs edge to edge like S&D's logo; motion.tsx sets its size. Trimmed to its capitals so the space under
+   it is S&D's gap, not Anton's line box. */
+.ask .sd-word {
+  width: max-content; margin-top: 0.75rem;
+  font: 400 18vw / 1 var(--font-anton); letter-spacing: -0.02em; white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+}
+.ask .sd-stage { display: flex; flex-direction: column; align-items: center; padding: 0 var(--gx); }
+.ask .sd-stage > .sd-head { display: none; }
+.ask .sd-upper { margin-top: 2.5rem; color: var(--color-paper); }
+.ask .sd-lower { margin-top: 1rem; color: var(--color-paper); }
+.ask .sd-arrow { display: block; margin-top: 2rem; color: var(--color-paper); }
+.ask .sd-arrow svg { display: block; width: 10px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* next/image fills the figure; the view's 33% 50% crop is on the img (asks.tsx), so the blur placeholder has it too */
+.ask .sd-pic { position: relative; width: calc(100% + 2 * var(--gx)); aspect-ratio: 16 / 9; margin-top: 2rem; overflow: hidden; }
+.ask .sd-pic img { object-fit: cover; }
+/* S&D's image-caption: under the photo, at its right */
+.ask .sd-cap { margin: 0.75rem var(--gx) 0; font-size: 13px; color: var(--soft); text-align: right; }
+.ask .sd-cap::before { content: "\2022\00a0"; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* intro-hero (467d 157-167): the wordmark sits in row 2, the 250svh track spans rows 1-3 under it, and the caption
+     takes row 5 once the track has passed. Row 1 also clears the site's header. */
+  [data-js] .ask .sd-hero { display: grid; grid-template: calc(var(--hdr) + 1.5rem) auto auto 0.75rem auto / minmax(0, 1fr); padding-top: 0; }
+  [data-js] .ask .sd-hero > .sd-head { grid-area: 2 / 1; }
+  [data-js] .ask .sd-wrap { grid-area: 1 / 1 / 4; height: 250svh; } /* image-wrapper, 467d 213-218 */
+  [data-js] .ask .sd-cap { grid-area: 5 / 1; margin-top: 0; }
+  /* image-container (467d 220-224) with its own grid (170-179): an invisible copy of the wordmark holds row 2 so the
+     question sits just under the real one, which scrolls away */
+  [data-js] .ask .sd-stage {
+    position: sticky; top: 0; height: 100svh;
+    display: grid; grid-template-rows: calc(var(--hdr) + 1.5rem) auto 1rem auto 1fr auto 3.125rem auto 1.5rem;
+    justify-items: center; overflow: hidden;
+  }
+  [data-js] .ask .sd-stage > .sd-head { display: block; grid-row: 2; justify-self: stretch; margin: 0; visibility: hidden; }
+  [data-js] .ask :is(.sd-upper, .sd-lower, .sd-arrow) { position: relative; z-index: 1; margin: 0; }
+  [data-js] .ask .sd-upper { grid-row: 4; }
+  [data-js] .ask .sd-lower { grid-row: 6; }
+  [data-js] .ask .sd-arrow { grid-row: 8; }
+  /* background-picture (467d 186-210): the whole stage, cut to a centred slit 35-80% down */
+  [data-js] .ask .sd-pic {
+    position: absolute; inset: 0; width: auto; margin: 0; aspect-ratio: auto;
+    clip-path: polygon(30% 35%, 70% 35%, 70% 80%, 30% 80%);
+  }
+  @media (min-width: 1100px) {
+    [data-js] .ask .sd-stage { grid-template-rows: calc(var(--hdr) + 1.5rem) auto 2rem auto 1fr auto 3.75rem auto 1.5rem; }
+    [data-js] .ask .sd-pic { clip-path: polygon(43% 35%, 57% 35%, 57% 80%, 43% 80%); }
+  }
+}
+
+/* ==================== After the hero: S&D's centred statements over a narrow column ==================== */
+
+.ask .sd-intro { margin-top: var(--s); }
+/* text-column, data-style default (467d 396-409): six columns, from the 2nd of 8 or the 6th of 16. Below 1100px six of
+   eight columns run past 70 characters on a tablet, so the column stops at 40rem there. */
+.ask .sd-grid > .sd-col { grid-column: 2 / span 6; justify-self: center; width: 100%; max-width: 40rem; }
+@media (min-width: 1100px) {
+  .ask .sd-grid > .sd-col { grid-column: 6 / span 6; max-width: none; }
+}
+.ask .sd-item { row-gap: var(--t); }
+.ask .sd-item + .sd-item { margin-top: var(--l); }
+
+/* Stills that open from the hero's slit, the full width of their box. next/image fills each figure. */
+.ask :is(.sd-open, .sd-wipe) { position: relative; overflow: hidden; }
+.ask .sd-open { aspect-ratio: 16 / 9; }
+.ask :is(.sd-open, .sd-wipe) img { object-fit: cover; }
+.ask .sd-bleed { width: 100%; margin-top: var(--t); }
+
+/* centered-image (467d 736-766): the middle six of sixteen columns; the box's whole width below 1100px */
+.ask .sd-grid > .sd-portrait { aspect-ratio: 4 / 5; }
+@media (min-width: 1100px) {
+  .ask .sd-grid > .sd-portrait { grid-column: 6 / span 6; }
+}
+
+/* images-grid (467d 610-705): stacked 3.75rem apart, then laid out across the sixteen columns from 1100px. layout_c for
+   a pair, layout_a for three. */
+.ask .sd-pics { row-gap: 3.75rem; align-items: start; }
+.ask .sd-pics > * { aspect-ratio: 16 / 9; }
+@media (min-width: 1100px) {
+  .ask .sd-pair > :nth-child(1) { grid-column: 1 / span 8; }
+  .ask .sd-pair > :nth-child(2) { grid-column: 11 / span 4; }
+  .ask .sd-trio { row-gap: 0; }
+  .ask .sd-trio > :nth-child(1) { grid-column: 9 / span 8; }
+  .ask .sd-trio > :nth-child(2) { grid-column: 3 / span 4; }
+  .ask .sd-trio > :nth-child(3) { grid-column: 6 / span 6; }
+}
+
+.ask .sd-say { margin-top: var(--s); color: var(--color-paper); }
+
+/* ==================== The body: Monument's rail and boxes ==================== */
+
+.ask .mb {
+  position: relative;
+  margin-top: var(--l);
+  /* Monument's layout variables (site-style: --global-padding, --box-padding, --content-padding). The rail is half
+     Monument's 5.5rem: it carries no logo or menu here, so the content clears a narrower bar. */
+  --gp: 0.75rem;
+  --box-padding: 3rem;
+  --rail-w: 2.75rem;
+  --content-padding: calc(3.75rem + var(--gp) * 2);
+  --navbar-padding: calc(var(--gp) * 3 + var(--rail-w));
+  --vt: 2.75rem;
+  --rule: color-mix(in srgb, var(--color-paper) 42%, transparent);
+  /* The rail's negative margin lets it stay a full screen past the body's end; the view ends there, but here Part 05
+     follows, so the rail is cut at the body's end instead (clip makes no scroll box, so the sticky parts still hold). */
+  overflow-y: clip;
+}
+
+/* The rail (main.css 958-990, 1131-1155). Sticky inside the body rather than fixed, so it arrives and leaves with the
+   boxes on the long page. A thin bar across the top up to 1024px, as Monument's rail turns horizontal there, held under
+   the site's header; a tall bar down the left edge above. */
+.ask .mrail { position: sticky; top: var(--hdr); z-index: 3; height: 4px; margin-bottom: -4px; pointer-events: none; }
+.ask .mrail-bar { position: absolute; inset: 0; overflow: hidden; background: var(--color-ember); }
+.ask .mrail-bar::before {
+  content: ""; position: absolute; inset: 0; background: #020202; opacity: 0.24;
+  translate: calc(-100% + 100% * var(--scroll-p, 0)) 0;
+}
+/* The view's: a tick across the bar at the middle of each argument's stretch, cut in the page's ink. Once the fill
+   reaches it, the tick turns to paper: (fill - place) is above zero only for ticks behind the reader, and clamp makes
+   that a switch. */
+.ask .mrail-tick { position: absolute; top: 0; bottom: 0; left: calc(var(--at) * 100%); width: 3px; margin-left: -1.5px; background: var(--color-ink); }
+.ask .mrail-tick::after {
+  content: ""; position: absolute; inset: 0; background: var(--color-paper);
+  opacity: clamp(0, (var(--scroll-p, 0) - var(--at)) * 1000, 1);
+}
+
+.ask .mr { padding: 0 var(--gp); }
+.ask .mr-group { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+.ask .mr-group + .mr-group { margin-top: var(--l); }
+.ask .mr-left { position: relative; padding: 0 var(--gp) 0 calc(var(--gp) * 0.3); overflow-x: clip; }
+/* The vertical hairline at the column's edge, grown down the box as it is read */
+.ask .mr-left::after {
+  content: ""; position: absolute; top: 0; right: 0; width: 1px; height: calc(100% * var(--p, 1)); background: var(--rule);
+}
+.ask .mr-vt-hold { position: sticky; top: calc(var(--hdr) + 1.5rem); }
+/* Vertical, read bottom to top like the scene's title; writing-mode sizes the column to the lines it has. --r is the
+   tilt motion.tsx slides it in with; declared so the tween has a value to end on. */
+.ask .mr-vt {
+  --r: 0deg;
+  max-height: calc(100svh - var(--hdr) - 3rem);
+  padding-left: 0.1166em;
+  writing-mode: vertical-rl;
+  rotate: calc(180deg + var(--r));
+  font: 400 var(--vt) / 0.85 var(--font-anton);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+/* S&D's items fill the box to the hairline's right, their grids inside it */
+.ask .mr-right { min-width: 0; padding-left: var(--gx); }
+.ask .mr-right .sd-grid { padding: 0; }
+/* Below 700px the box is too narrow for S&D's six of eight columns: the column takes the box's width, which is about
+   what S&D's own column is on a phone. */
+@media (max-width: 699px) {
+  .ask .mr-right .sd-grid > .sd-col { grid-column: 1 / -1; }
+}
+/* From 1100px the box is narrower than S&D's page by the rail and the title, so six of its sixteen columns come to
+   ~400px. The column and the portraits take the middle eight instead, held to the ~32rem S&D's column measures. */
+@media (min-width: 1100px) {
+  .ask .mr-right .sd-grid > :is(.sd-col, .sd-portrait) { grid-column: 5 / span 8; justify-self: center; width: 100%; max-width: 32rem; }
+}
+
+/* The site's spoiler row: shut until it is opened */
+.ask .sd-spoil { margin-top: var(--l); border-block: 1px solid color-mix(in srgb, var(--color-ember) 40%, transparent); }
+.ask .sd-spoil > summary {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem;
+  padding: 1.25rem 0; list-style: none; cursor: pointer;
+}
+.ask .sd-spoil > summary::-webkit-details-marker { display: none; }
+.ask .sd-spoil > summary:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 4px; }
+.ask .sd-sp-t { font: 400 clamp(18px, calc(16px + 8 * (100vw - 375px) / 1355), 24px) / 1.3 var(--serif); letter-spacing: -0.01em; }
+.ask .sd-sp-t::first-letter { text-transform: uppercase; } /* "what the twists mean" once the "Spoilers:" label is off */
+.ask .sd-sp-s { flex: none; font-size: 15px; color: var(--color-ember); }
+.ask .sd-spoil[open] .sd-show, .ask .sd-spoil:not([open]) .sd-hide { display: none; }
+/* The row is inset by the box's gutter, so its grids drop theirs */
+.ask .sd-spoil .sd-grid { padding: 0; }
+.ask .sd-sp-body { padding: var(--t) 0 var(--s); }
+.ask .sd-sp-body > .sd-pics { margin-top: var(--s); }
+.ask .sd-sp-body strong { color: var(--color-paper); font-weight: 600; }
+
+@media (min-width: 700px) {
+  .ask .mr { padding: 0 var(--pad); }
+}
+
+/* ==================== Desktop: Monument's composition (1025px and up) ==================== */
+@media (min-width: 1025px) {
+  /* The view's 11vh makes the longest title just fill the screen's height; here that height is less the header's. */
+  .ask .mb { --vt: min(7rem, calc(11vh - 0.11 * var(--hdr))); }
+  .ask .mrail { top: 0; height: 100vh; margin-bottom: -100vh; }
+  /* The bar starts below the floating header, whose rounded end would otherwise sit over its top */
+  .ask .mrail-bar { inset: calc(var(--hdr) + var(--gp)) auto var(--gp) var(--gp); width: var(--rail-w); }
+  .ask .mrail-bar::before { translate: 0 calc(-100% + 100% * var(--scroll-p, 0)); }
+  .ask .mrail-tick { inset: auto 0; top: calc(var(--at) * 100%); width: auto; height: 3px; margin: -1.5px 0 0; }
+  .ask .mr { padding: 0 var(--content-padding) 0 var(--navbar-padding); }
+  .ask .mr-right { padding-left: var(--box-padding); }
+}
+
+/* The view builds its page in script, so nothing it hides is ever painted first. This page is rendered ahead of the
+   script, so until motion.tsx marks the part .ask-on, the text it splits holds its hidden state; a direct link to a box
+   would otherwise show the lines, then hide them, then reveal them. If the script never runs they let go at 4s, as the
+   heading's title does (w-show). The spoiler's text is split only once it is opened, so it is not held. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-js] .ask:not(.ask-on) :is(.sd-intro, .mr-group) .sd-anim :is(p, h4) { visibility: hidden; animation: w-show 0s 4s forwards; }
+}
+
+/* ---------- Part 05, Inspiration: Details variation 05 "Reading room" ----------
+   details-variations/insp-everwonder-champ/05 (05.css): Champ's services block for every section, copied from
+   reference-champ.css with Champ's own vw values from d.css (ab30…, lines 2084-2218); EverWonder's heading, subtitles
+   and clip layer from reference-everwonder.css (Webflow stylesheet d779…: .capabilities_subtitles 6948-6953,
+   .capabilities_videos 8163-8180). Type keeps a readable floor because this part's text is long. inspiration.tsx is the
+   markup, motion.tsx moves it (inspiration()). Full width, after Part 04. The view's class names are kept, under .ins.
+   Its tokens are the site's: --ink, --paper and --ember are --color-*, --display is --font-anton, --sans the body's
+   font; --soft, --text and --line are mixed from --color-paper as .ask mixes them. Every dimming, pinning, opening and
+   transition rule sits under prefers-reduced-motion: no-preference, so with reduced motion the part is plain, static,
+   fully lit and fully open.
+   Not in the view: the site's fixed header (--hdr), which the pinned index and a group's contents jump clear; the
+   stills under Other influences (.ip); and, as .ask has, a release at 4s for what the script would light or open. */
+.ins {
+  --soft: color-mix(in srgb, var(--color-paper) 62%, transparent);
+  --text: color-mix(in srgb, var(--color-paper) 78%, transparent);
+  --line: color-mix(in srgb, var(--color-paper) 16%, transparent);
+  --display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --pad: clamp(20px, 3vw, 40px);
+  --hdr: 64px; /* header.css: a 64px bar, floating 16px down from 1024px */
+  --fs-s: clamp(13px, 0.9vw, 14px); /* index, labels and "(n)" marks: Champ's .7634vw at weight 570 */
+  --fs-b: clamp(16px, 1.1vw, 17px); /* the lines under a statement */
+  /* Statements: Champ's 3.1924vw at 600, sized down and set at 500, since here they carry the whole part. */
+  --fs-st: clamp(19px, 1.5vw, 24px);
+  --d-r: clamp(2.125rem, 3.7vw, 3.75rem); /* reading titles: EverWonder's capability headings, a size down */
+  --d-s: clamp(1.625rem, 2.5vw, 2.5rem); /* session titles, one size down again */
+  --osmo: cubic-bezier(0.625, 0.05, 0, 1); /* EverWonder's CustomEase "osmo", bundle line 23 */
+  /* The view ends on half a screen of padding so its last statement can reach the middle and light up; here the
+     poster and the glossary follow, so the part ends on the services block's own spacing instead. */
+  padding: 0 var(--pad) clamp(80px, 10.5488vw, 180px);
+  font-family: var(--sans);
+}
+@media (min-width: 1024px) { .ins { --hdr: 80px; } }
+.ins a:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; border-radius: 2px; }
+.ins .n { font-variant-numeric: tabular-nums; }
+/* Links inside the statements are plain underlined links, quiet until pointed at; the index entries stay bare. */
+.ins .st-b a {
+  text-decoration: underline; text-decoration-thickness: max(1px, 0.04em); text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 38%, transparent);
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+.ins .st-b a:hover { color: var(--color-ember); text-decoration-color: currentColor; }
+/* A heading that is a link keeps EverWonder's bare heading: an underline would run between its wrapped lines. */
+.ins .st-b .ew-h a { text-decoration: none; }
+
+/* ==================== The services block ==================== */
+
+.ins .se { padding-top: clamp(80px, 10.5488vw, 180px); }
+.ins .se-grp { padding-top: clamp(56px, 6vw, 104px); scroll-margin-top: var(--hdr); } /* its padding alone is under the header */
+.ins .se-h { font: 600 var(--fs-s)/1.3 var(--sans); letter-spacing: 0; }
+.ins .se-pn { color: var(--soft); }
+.ins .se-ix {
+  display: flex; flex-direction: column; row-gap: 4px; margin-top: 16px;
+  font: 500 var(--fs-s)/1.36 var(--sans); letter-spacing: 0;
+}
+.ins .se-ix a { display: flex; column-gap: 0.3em; text-wrap: balance; } /* a wrapped title hangs after its mark */
+.ins .se-de { display: grid; grid-template-columns: 1fr; row-gap: max(36px, 2.776vw); }
+.ins .st { display: flex; align-items: flex-start; column-gap: 8px; }
+.ins .st > .n { flex: none; margin-top: calc(var(--fs-st) * 0.3); font: 600 var(--fs-s)/1 var(--sans); letter-spacing: 0; }
+.ins .st:has(.st-h) > .n { margin-top: calc(var(--fs-b) * 0.3); } /* level with the title, not the statement under it */
+.ins .st-b { flex: 1; min-width: 0; }
+/* Champ hides a statement's title on the desktop, where the index beside lists it. Here every title stays: several
+   carry links, and in a part this long the title beside the text is the quicker read. */
+.ins .st-h { margin: 0 0 10px; font: 600 var(--fs-b)/1.3 var(--sans); letter-spacing: -0.005em; text-wrap: balance; }
+.ins .st-t { font: 500 var(--fs-st)/1.32 var(--sans); letter-spacing: -0.015em; text-wrap: pretty; }
+.ins .st-lead { display: grid; row-gap: 0.8em; }
+.ins .st-b > :not(.st-h, .ew-h) + * { margin-top: 14px; }
+.ins :is(.row-gave, .row-game) {
+  max-width: 40em; font-size: var(--fs-b); line-height: 1.55; color: var(--text); text-wrap: pretty;
+}
+.ins :is(.lead, .row-game > em:first-child) { font-style: normal; font-weight: 600; color: var(--color-paper); }
+.ins .row-src { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-s); letter-spacing: 0; }
+
+/* ==================== EverWonder's heading and subtitles ==================== */
+
+/* The readings and the sessions: Anton headings in the case their words have, upright, with the lines that open
+   under them. More room between rows than Champ's statements, since a closed row is a heading alone. */
+.ins :is(.rd, #inspiration-sessions) .se-de { row-gap: max(44px, 3.4vw); }
+.ins .ew-h { font: 400 var(--d-r)/0.95 var(--display); letter-spacing: -0.005em; text-wrap: balance; }
+.ins .ew-h em { font-style: normal; } /* headings stay upright; the quotes and the <em> still mark titles */
+.ins .ew-h-s { font-size: var(--d-s); }
+.ins .st:has(.ew-h) > .n { margin-top: calc(var(--d-r) * 0.1); }
+.ins .st:has(.ew-h-s) > .n { margin-top: calc(var(--d-s) * 0.1); }
+.ins .st-oi { padding-top: 14px; }
+.ins .st-oi > * + * { margin-top: 14px; }
+/* .capabilities_subtitles: the three small lines spread left, centre and right under the heading. Capped near the
+   width a line of the heading takes, as in the EverWonder rebuild, so the year stays under the words. */
+.ins .ew-subs {
+  display: flex; justify-content: space-between; gap: 2rem; max-width: 40rem;
+  font-size: 0.9375rem; line-height: 1.3; color: var(--soft);
+}
+.ins .ew-subs > p:nth-child(2) { text-align: center; }
+.ins .ew-subs > p:last-child { text-align: right; }
+.ins .ew-subs + .st-t { margin-top: 18px; }
+
+/* ==================== The readings' clip layer ==================== */
+
+/* The readings block runs edge to edge, so its clip and its dark theme reach the screen's sides. */
+.ins .rd {
+  position: relative; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad);
+  padding-bottom: clamp(96px, 12vw, 200px);
+}
+.ins .rd > :not(.rd-bg) { position: relative; z-index: 1; }
+/* EverWonder's theme-dark, which motion.tsx sets while a clip shows: the dark palette in either site theme, light
+   text over the scrim. The view got it from its base's [data-theme] rules; the site has only a light one. */
+.ins .rd[data-theme="dark"] {
+  --color-ink: #0b0b0c; --color-ink-2: #141416; --color-paper: #edebe7; --color-ember: #ff9a3c;
+  --soft: color-mix(in srgb, var(--color-paper) 62%, transparent);
+  --text: color-mix(in srgb, var(--color-paper) 78%, transparent);
+  --line: color-mix(in srgb, var(--color-paper) 16%, transparent);
+  background: var(--color-ink); color: var(--color-paper); color-scheme: dark;
+}
+/* .capabilities_videos: stacked clips, each hidden until its reading is active. The layer spans the block; its frame
+   is one screen tall and held to the screen while the block passes (pinned under reduced motion is not allowed, so
+   there it stays at the block's head; see the end of this block). */
+.ins .rd-bg { position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+.ins .rd-bg-in { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.ins .rd-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+/* The view's addition, as in its EverWonder rebuild: a dark scrim so light text stays readable on any frame. Darker
+   than there, because here whole paragraphs sit on the clip, not a few headings, and darker again behind the
+   statements than at the left, where only the index sits. It fades with the theme. */
+.ins .rd-scrim {
+  position: absolute; inset: 0; opacity: 0;
+  background:
+    linear-gradient(90deg, rgb(8 8 9 / 0.15), rgb(8 8 9 / 0.5) 42%, rgb(8 8 9 / 0.55)),
+    rgb(8 8 9 / 0.7);
+}
+.ins .rd[data-theme] .rd-scrim { opacity: 1; }
+
+/* ==================== Not in the view: the stills under Other influences ==================== */
+
+/* Two to a row inside the statement, a lone last still across the row; one to a row on a phone. */
+.ins .ip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+.ins .st-b > .ip { margin-top: 24px; }
+.ins .ip-wide { grid-column: 1 / -1; }
+.ins .ip-fig img { width: 100%; height: auto; border-radius: 2px; }
+.ins .ip-fig figcaption {
+  margin-top: 8px; font-size: var(--fs-s); line-height: 1.4; letter-spacing: 0; color: var(--soft); text-wrap: pretty;
+}
+@media (max-width: 639px) { .ins .ip { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==================== Side by side, as on Champ's desktop (#ab-se's lower row is a flex row, space-between) ==================== */
+
+@media (min-width: 1024px) {
+  .ins .se { display: flex; justify-content: space-between; }
+  .ins .se-ti { flex: none; width: 16.4755vw; margin-left: 15.4275vw; padding-top: 3.9836vw; }
+  .ins .se-de { flex: none; width: 57.6642vw; padding-top: 2.1028vw; }
+  /* The five-step stagger: full width, right, two shifted left by 9.2857vw, right again. */
+  .ins .st { position: relative; justify-self: end; }
+  .ins .st:nth-child(5n + 1) { width: 100%; }
+  .ins .st:nth-child(5n + 2), .ins .st:nth-child(5n + 5) { width: 41.3275vw; }
+  .ins .st:nth-child(5n + 3), .ins .st:nth-child(5n + 4) { width: 41.3275vw; right: 9.2857vw; }
+}
+
+/* Stacked, as on Champ's phone bundle: the index lists only the contents, and EverWonder's three lines wrap from the
+   left, as its own 991px rule lets them wrap (pretty lines 9046-9052). */
+@media (max-width: 1023.98px) {
+  .ins .se-ti { margin-bottom: 32px; }
+  .ins .se-ix-items { display: none; }
+  .ins .ew-subs { flex-wrap: wrap; justify-content: flex-start; gap: 4px 20px; }
+  .ins .ew-subs > p { text-align: left !important; }
+  .ins .ew-subs > p:empty { display: none; }
+  .ins .rd-scrim { background: rgb(8 8 9 / 0.82); } /* the statements run the full width here */
+}
+
+/* ==================== Motion ==================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Index entries at 0.6 and statements at 0.3 until lit; the first statement is always lit (d.css 2103-2138). */
+  [data-js] .ins .se-ix a { opacity: 0.6; transition: opacity 0.3s; }
+  [data-js] .ins .se-ix a:is(.o, :hover, :focus-visible) { opacity: 1; }
+  [data-js] .ins .st { opacity: 0.3; transition: opacity 0.3s; }
+  [data-js] .ins .st:is(.o, :first-child, :has(:focus-visible)) { opacity: 1; }
+  /* Le() keeps every subtitle closed until its row is entered; set here too, so a row is closed from the first paint
+     rather than once the script runs. A row opens once (the script's is-open) and stays open. The lines stay in the
+     page for screen readers; only their height and opacity are closed. */
+  .ins .st-o { overflow: clip; }
+  [data-js] .ins .st-x:not(.is-open) .st-o { height: 0; opacity: 0; }
+  /* The stills open with their statement the first time it lights (the script's is-in) and stay open: Le()'s 0.4s on
+     "osmo", drawn down from the top as its rows open, one after another, without moving the text below. */
+  .ins .ip-fig { clip-path: inset(0); transition: clip-path 0.4s var(--osmo) calc(var(--i) * 0.1s); }
+  [data-js] .ins .st-p:not(.is-in) .ip-fig { clip-path: inset(0 0 100% 0); }
+  /* If the script never runs (motion.tsx marks the part .ins-on), all of it lets go at 4s, as .ask's text does. */
+  [data-js] .ins:not(.ins-on) :is(.se-ix a, .st, .st-o, .ip-fig) { animation: ins-free 0s 4s forwards; }
+  /* ke()'s theme toggle, eased: the block's ground, its text and the scrim turn together over 0.4s. */
+  .ins :is(.rd, .rd .ew-subs, .rd .row-gave, .rd .lead) { transition: color 0.4s var(--osmo), background-color 0.4s var(--osmo); }
+  .ins .rd-scrim { transition: opacity 0.4s var(--osmo); }
+}
+@keyframes ins-free { to { opacity: 1; height: auto; clip-path: inset(0); } }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .ins .se-ti-in { position: sticky; top: calc(var(--hdr) + var(--pad)); }
+}
+/* Reduced motion: no pinned layer and no clip playing. The block stays dark with the first clip's poster at its head,
+   fading into the ground, the way Champ's reduced branch keeps its strip's first picture still. */
+@media (prefers-reduced-motion: reduce) {
+  .ins .rd-bg-in { position: relative; mask-image: linear-gradient(#000 35%, transparent); }
+  .ins .rd-v:first-child { opacity: 1; }
+}

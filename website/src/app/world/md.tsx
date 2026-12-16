@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Fragment, type ReactNode } from "react";
+import { LinkPreview } from "../link-preview";
 
 /*
   The world page's copy lives in src/content/world/*.md, condensed from the SUTD Worldbuilding notes.
@@ -38,7 +39,7 @@ export function inline(s: string): ReactNode[] {
     const k = m.index;
     if (m[1] !== undefined) out.push(<strong key={k} className="font-semibold text-paper">{inline(m[1])}</strong>);
     else if (m[2] !== undefined) out.push(<em key={k}>{inline(m[2])}</em>);
-    else if (m[4].startsWith("http")) out.push(<a key={k} href={m[4]} target="_blank" rel="noreferrer" className={link}>{inline(m[3])}</a>);
+    else if (m[4].startsWith("http")) out.push(<LinkPreview key={k} url={m[4]} className={link}>{inline(m[3])}</LinkPreview>);
     else out.push(<a key={k} href={m[4]} className={link}>{inline(m[3])}</a>);
   }
   if (last < s.length) out.push(smart(s.slice(last)));

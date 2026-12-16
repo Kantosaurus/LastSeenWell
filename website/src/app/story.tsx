@@ -18,8 +18,7 @@ import "./story.css";
 /* "Welcome to Jacinto": the three you play standing in front of the city's name, the premise in front of them;
    then Iceberg's pinned photo stack and coloured sentence (icebergdoc.org), with the story tree under it.
    The cast is a render of the game's MetaHumans (Scripts/web_cast.py, cut out by tools/cast_cutout.py).
-   Photos are Pexels stand-ins until the game has exteriors of Jacinto: 5391879 (housing blocks at night),
-   32533880 (canal at night), 32339582 (storm). */
+   Photos are frames from the game: the Ch20 void deck at night, the Aegis floor (Ch04) and the Ch20 getai. */
 // Name tags on each chest, as % of the cast box (cast_cutout.py prints them for the full image; the box shows 74%).
 const TAGS = [
   { name: "Julian", role: "the Echo", left: "14.7%", top: "33.4%" },

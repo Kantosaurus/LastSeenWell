@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import { DownloadSimple, GithubLogo, LinuxLogo } from "@phosphor-icons/react/ssr";
 
 import rhea from "@/assets/rhea.jpg";
 import playDesk from "@/assets/play_desk.jpg";
@@ -12,19 +11,22 @@ import stillVance from "@/assets/still_vance.jpg";
 // The Aegis still on the links to the other pages, also cut above its subtitle.
 import stillAegis from "@/assets/still_aegis.jpg";
 // Behind the Play it card.
-import phoneOnSlats from "@/assets/screens/02.jpg";
+import phoneOnFloor from "@/assets/screens/02.jpg";
+// The trailer's title card (Saved/Trailer/clips/credits_04), its poster until it plays.
+import trailerStill from "@/assets/trailer.jpg";
 
-import { Download } from "./download";
+import { PlayIt } from "./builds";
 import { HashScroll } from "./hash-scroll";
 import { Hero } from "./hero";
 import { Links, type MorePage } from "./links";
 import { Plays, type Play } from "./plays";
 import { Screens } from "./screens";
 import { Story } from "./story";
-import { REPO, btn, itemTitle, subTitle, wrap } from "./site";
+import { itemTitle, subTitle, wrap } from "./site";
 
-/** The Linux build lives in GitHub Releases (Scripts/ue.sh release). Empty = the button says "coming soon". */
-const DOWNLOAD_URL = `${REPO}/releases/latest`;
+/** Install steps' file names and commands, in the Install tab. */
+const code = "rounded-[2px] bg-paper/10 px-1.5 py-0.5 text-[0.92em] [overflow-wrap:anywhere]";
+const stepN = "mr-3 font-serif text-xl italic text-ember";
 
 const plays: Play[] = [
   {
@@ -51,9 +53,9 @@ const plays: Play[] = [
   {
     img: playBatch,
     alt: "Vance's Wednesday batch: forty rows of Echoes with their Fidelity scores and an Approve all (40) button",
-    title: "Morning: Approving the deletions",
+    title: "Morning: Approving the batch",
     body: [
-      "By morning, your decisions are in Vance’s hands. Playing as Vance, you can review each case individually or approve all forty deletions at once.",
+      "By morning, your stamps are rows in Vance’s batch: memory purges, rollbacks and flags to confirm. Playing as Vance, you can open each row or approve all forty at once.",
       "Julian is one of them. Somewhere, Leo is still waiting for him to come home.",
     ],
     still: stillVance,
@@ -78,11 +80,12 @@ const controls = [
   ["Pause", "Esc", "Start / Options"],
 ];
 
+// The Windows rows are the engine's defaults until the build session confirms them (RHI, minimum GPU, prerequisites).
 const specs = [
-  ["OS", "64-bit Linux"],
-  ["Graphics", "A recent GPU with Vulkan drivers. Tested on an NVIDIA RTX 3070 Ti."],
+  ["OS", "64-bit Linux, or 64-bit Windows 10 or 11"],
+  ["Graphics", "A recent GPU: Vulkan drivers on Linux, DirectX 12 on Windows. Tested on an NVIDIA RTX 3070 Ti."],
   ["Memory", "Tested with 32 GB RAM"],
-  ["Disk space", "10 GB free while unpacking, 5 GB after you delete the parts"],
+  ["Disk space", "Twice the download free while unpacking on Linux, three times on Windows (the parts and the joined zip sit beside the game). Delete them afterwards."],
 ];
 
 /** The two other pages, linked from the home page so they're reachable on mobile too (the nav hides them there). */
@@ -104,24 +107,29 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
   );
 }
 
-function DownloadButton({ className = "" }: { className?: string }) {
-  if (!DOWNLOAD_URL)
-    return (
-      <span aria-disabled className={`${btn} cursor-not-allowed bg-paper/10 text-paper/60 ${className}`}>
-        <LinuxLogo size={20} /> Download link coming soon
-      </span>
-    );
-  return (
-    <a href={DOWNLOAD_URL} className={`${btn} bg-ember text-ink hover:brightness-110 ${className}`}>
-      <DownloadSimple size={20} weight="bold" /> Download for Linux
-    </a>
-  );
-}
-
 export default function Home() {
   return (
     <>
       <Hero cards={plays.slice(0, 2)} />
+
+      {/* The trailer from the game's own recorded play (Saved/Trailer/trailer.mp4, re-encoded for the web). It plays on
+          its own, so browsers require it muted; the native controls unmute it. Its lines are burned in, so it needs no
+          captions track. From 768px it fills the screen edge to edge, cropped to cover (a screen there is near 16:9).
+          Below, it runs full width at its own 16:9: covering a tall phone screen would cut off the sides and the
+          subtitles, and letterboxing it there leaves mostly black. The native fullscreen button is there for phones. */}
+      <section id="trailer" aria-labelledby="trailer-h" className="bg-black md:h-[100dvh]">
+        <h2 id="trailer-h" className="sr-only">Trailer</h2>
+        <video
+          src="/trailer.mp4"
+          poster={trailerStill.src}
+          controls
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="block aspect-video w-full object-cover md:aspect-auto md:h-full"
+        />
+      </section>
 
       <Screens />
 
@@ -147,42 +155,46 @@ export default function Home() {
       <Links pages={morePages} />
 
 
-      {/* Download: the build, how to run it, specs and controls behind tabs, and the content note up front. */}
-      <Download
-        badge="Released 9 December 2026"
-        badgeHref={DOWNLOAD_URL || REPO}
-        intro="Last Seen Well is free. The current build is for Linux; a Windows build is not available yet."
-        actions={
-          <>
-            <DownloadButton />
-            <a href={REPO} className={`${btn} bg-paper/10 text-paper hover:bg-paper/15`}>
-              <GithubLogo size={20} /> View the source
-            </a>
-          </>
-        }
+      {/* Download: each platform's newest build (builds.tsx reads them from GitHub Releases), how to run it, specs and
+          controls behind tabs, and the content note up front. */}
+      <PlayIt
         note={
           <p>
             <strong className="font-bold text-paper/80">Content note:</strong> this game deals with a parent’s stroke and death, grief,
             medical emergencies, a fatal road crash, dementia, debt and violence.
           </p>
         }
-        facts={["Linux x86-64", "4.7 GB download in 3 parts", "5 GB installed"]}
-        backdrop={phoneOnSlats}
+        backdrop={phoneOnFloor}
         tabs={[
           {
             id: "install",
             label: "Install",
             panel: (
-              <Panel title="Install">
+              <Panel title="Install" note="GitHub caps a file at 2 GB, so each build comes in parts you join first.">
+                <h4 className="mb-3 font-bold text-paper">Linux</h4>
                 <ol className="grid gap-4 text-[15px] text-paper/80">
-                  <li><span className="mr-3 font-serif text-xl italic text-ember">1</span>Download all three parts into one folder.</li>
+                  <li><span className={stepN}>1</span>Download every <code className={code}>LastSeenWell-Linux.tar.zst.part…</code> file into one folder.</li>
                   <li>
-                    <span className="mr-3 font-serif text-xl italic text-ember">2</span>Open a terminal in that folder and run{" "}
-                    <code className="rounded-[2px] bg-paper/10 px-1.5 py-0.5 text-[0.92em] [overflow-wrap:anywhere]">cat LastSeenWell-Linux.tar.zst.part* | tar --zstd -xf -</code>
+                    <span className={stepN}>2</span>Open a terminal in that folder and run{" "}
+                    <code className={code}>cat LastSeenWell-Linux.tar.zst.part* | tar --zstd -xf -</code>
                   </li>
                   <li>
-                    <span className="mr-3 font-serif text-xl italic text-ember">3</span>Start the game with{" "}
-                    <code className="rounded-[2px] bg-paper/10 px-1.5 py-0.5 text-[0.92em]">./LastSeenWell/LastSeenWell.sh</code>.
+                    <span className={stepN}>3</span>Start the game with <code className={code}>./LastSeenWell/LastSeenWell.sh</code>.
+                  </li>
+                </ol>
+                {/* The layout the Windows release follows (agreed with the build session): a Zip64 of LastSeenWell/ in
+                    1900 MiB binary parts named LastSeenWell-Windows.zip.001, .002, … (7-Zip's -v1900m volumes). */}
+                <h4 className="mt-8 mb-3 font-bold text-paper">Windows</h4>
+                <ol className="grid gap-4 text-[15px] text-paper/80">
+                  <li><span className={stepN}>1</span>Download every <code className={code}>LastSeenWell-Windows.zip.0…</code> file into one folder.</li>
+                  <li>
+                    <span className={stepN}>2</span>Open Command Prompt in that folder and run{" "}
+                    <code className={code}>copy /b LastSeenWell-Windows.zip.0* LastSeenWell.zip</code>, or open the{" "}
+                    <code className={code}>.001</code> file with 7-Zip.
+                  </li>
+                  <li>
+                    <span className={stepN}>3</span>Extract <code className={code}>LastSeenWell.zip</code> and start{" "}
+                    <code className={code}>LastSeenWell\LastSeenWell.exe</code>.
                   </li>
                 </ol>
               </Panel>

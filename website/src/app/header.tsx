@@ -25,7 +25,7 @@ const PANELS: { key: string; label: string; href: string; items: Item[] }[] = [
       { type: "text", href: "/#story", title: "Where", body: "Jacinto, an island city-state, in the late 2040s." },
       { type: "text", href: "/#story", title: "When", body: "The Seventh Month: thirty days that end in a storm." },
       { type: "text", href: "/#story", title: "How long", body: "A prologue and 22 chapters, played across three characters." },
-      { type: "text", href: "/#screens", title: "Screenshots", body: "Prologue, 21:52. You type her last message, one key at a time." },
+      { type: "text", href: "/#screens", title: "Screenshots", body: "Prologue, 21:52. Her last message types itself, slowing as her hand fails." },
     ],
   },
   {
@@ -33,10 +33,10 @@ const PANELS: { key: string; label: string; href: string; items: Item[] }[] = [
     items: [
       { type: "img", href: "/#play", img: playDesk, title: "Night shift: Checking the copies" },
       { type: "img", href: "/#play", img: playFlagged, title: "Julian is running out of time" },
-      { type: "img", href: "/#play", img: playBatch, title: "Morning: Approving the deletions" },
+      { type: "img", href: "/#play", img: playBatch, title: "Morning: Approving the batch" },
       {
         type: "list", title: "Play it", body: "Last Seen Well is free. The current build is for Linux.",
-        links: [["Download for Linux", "/#download"], ["Controls", "/#controls"], ["System requirements", "/#requirements"]],
+        links: [["Download", "/#download"], ["Controls", "/#controls"], ["System requirements", "/#requirements"]],
       },
     ],
   },

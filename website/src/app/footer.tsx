@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { LinkPreview } from "./link-preview";
 import { REPO, wrap } from "./site";
 import "./footer.css";
 
@@ -15,7 +16,8 @@ gsap.registerPlugin(ScrollTrigger);
    component-DGSlDuku.js 12484-12543). The footer scrolls up over a video fixed to the screen, which shows only through
    the footer's clip and brightens from 0.3 to 0.8 opacity as the footer comes in. The video plays once the footer's top
    reaches the screen and pauses when it scrolls back out; with reduced motion it stays on its poster.
-   Stock stand-in until the game has its own footage: Mixkit clip 51402 (free licence), public/footer.mp4 and .jpg. */
+   footer.mp4 is recorded play from the trailer's opening clip (Saved/Trailer/clips/e00_open, the void deck at night);
+   public/footer.jpg is a frame of it. */
 
 const columns: { name: string; title: string; links: [string, string][] }[] = [
   { name: "pages", title: "Pages", links: [["Home", "/"], ["Characters & world", "/world/"], ["The project", "/project/"]] },
@@ -86,7 +88,7 @@ export function Footer() {
             <p className="ftr-credit">
               Ainsley Woo, 02.180DH Worldbuilding
               <br />
-              <a href="https://wooainsley.com">wooainsley.com</a>
+              <LinkPreview url="https://wooainsley.com">wooainsley.com</LinkPreview>
             </p>
             <p>Singapore University of Technology and Design</p>
             <p>Summer 2026</p>

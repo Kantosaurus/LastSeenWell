@@ -7,26 +7,8 @@ import { gsap } from "gsap";
 import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import s01 from "@/assets/screens/01.jpg";
-import s02 from "@/assets/screens/02.jpg";
-import s03 from "@/assets/screens/03.jpg";
-import s04 from "@/assets/screens/04.jpg";
-import s05 from "@/assets/screens/05.jpg";
-import s06 from "@/assets/screens/06.jpg";
+import { SHOTS } from "./shots";
 import "./screens.css";
-
-/**
- * Stock stand-ins until the game's own captures exist (Mixkit, free licence: clips 43385, 1795, 39773, 39838, 3198, 10458).
- * To swap one: replace public/screens/NN.mp4 and src/assets/screens/NN.jpg, then fix its alt text.
- */
-const SHOTS = [
-  { still: s01, alt: "A woman on a sofa at night, lit by her phone", caption: "Prologue, 21:52. You type her last message, one key at a time." },
-  { still: s02, alt: "A black phone lying on wooden slats", caption: "The phone on the floor." },
-  { still: s03, alt: "Hands holding a phone open on a chat", caption: "Rhea and the message she says she never saw." },
-  { still: s04, alt: "A man in a shirt and tie at a computer in an office at night", caption: "Vance, Wednesday, 08:14." },
-  { still: s05, alt: "A man smiling over coffee at a kitchen counter", caption: "Leo’s kitchen." },
-  { still: s06, alt: "A woman tying her hair in front of a tiled bathroom wall", caption: "The evening before." },
-].map((s, i) => ({ ...s, video: `/screens/${String(i + 1).padStart(2, "0")}.mp4` }));
 
 const N = SHOTS.length;
 const LAST = N - 1;
