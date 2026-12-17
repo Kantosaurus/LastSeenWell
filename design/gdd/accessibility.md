@@ -1,6 +1,6 @@
 # Accessibility
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (accessibility-specialist)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -31,7 +31,7 @@ says what the story contains. Most of these options belong to other systems
 options exist, their values and defaults, the rules every system keeps (no colour
 alone, no flashing, nothing that requires hearing), and how each option preserves
 the design. The project-wide checklist that per-screen UX specs consult,
-`design/accessibility-requirements.md`, is a later `/ux-design` artifact built
+`design/accessibility-requirements.md`, is a later UX design artifact built
 from this GDD.
 
 ## Detailed Design
@@ -389,7 +389,7 @@ off, each key-down types one (Input Rule 7).
 | Scripted Sequences | Soft | The stroke unchanged; sequences pass the flash analysis | **Provisional** (no GDD) |
 
 **Downstream:** none. Accessibility is a leaf. The future
-`design/accessibility-requirements.md` (`/ux-design`) is derived from it.
+`design/accessibility-requirements.md` (the UX design pass) is derived from it.
 
 **Bidirectional check:** the systems index lists Input, Small-Hands Interactions,
 Menus & Settings and Subtitles. **Missing edges:** Dialogue & Choices →
@@ -436,7 +436,7 @@ Accessibility draws through other systems. Its own requirements:
 - Every screen readable at 200 % without truncation, checked by screenshot.
 
 > **📌 UX Flag — Accessibility**: this system has UI requirements. In
-> Pre-Production, run `/ux-design` for the Accessibility page, Before you start
+> Pre-Production, run the UX design pass for the Accessibility page, Before you start
 > and the content note card, and author `design/accessibility-requirements.md`
 > (contrast targets, `MinTextHeight`, the greyscale and flash checks) so every
 > per-screen spec consults it.
@@ -459,7 +459,7 @@ Accessibility draws through other systems. Its own requirements:
 | `design/quick-specs/prologue-stroke-sequence-2026-11-08.md`; `Source/LastSeenWell/SPhone.cpp` | Stroke stages; 0.4 s phone slide; `TypeInterval` 0.11 s; a 0.15 s key highlight (small, not a flash) | Written / Built |
 | Vault `design/Julian Hacking Puzzles.md` and `mechanics/Symbiosis Tracker.md`: Accessibility | Toggle holds, timer off, shape plus colour, list view, reduce motion, 200 % text, screen-reader lists | Owner's vault |
 | Game Accessibility Guidelines; Xbox Accessibility Guidelines; WCAG 2.1 AA | Named as the standards these rules follow | External |
-| `design/accessibility-requirements.md` | Project-wide checklist derived from this GDD | Future (`/ux-design`) |
+| `design/accessibility-requirements.md` | Project-wide checklist derived from this GDD | Future (the UX design pass) |
 
 ## Acceptance Criteria
 
@@ -538,7 +538,7 @@ Accessibility draws through other systems. Its own requirements:
 |---|----------|-------|------------|
 | 1 | MAJOR — confirmed 2026-11-08 (user accepted the pick): the stroke stays whole for every player; protection is a gentle content note on every New Game, Pause, and Watch needing no input (picked). Alternative: an Accessibility toggle that skips or softens distressing sequences (the stroke, the Doyle call). Menus Open Question 1 (no Skip in VS) stands either way. | User (creative-director) + narrative-director | Before VS sprint planning |
 | 2 | MAJOR — confirmed 2026-11-08 (user accepted the pick): holds keep their length and Hold to toggle is the only hold alternative; the 15 s pulse stays 15 s (picked). Alternative: a hold-length scale (for example 0.5×) on `VerbHoldTime`. Answers Small-Hands Open Question 7. | User + game-designer | Alpha |
-| 3 | MAJOR — confirmed 2026-11-08 (user accepted the pick): one Text size scales every overlay text surface, with the phone capped at 1.5× (picked). Alternative: a subtitle size and a separate interface size. Answers Subtitles Open Question 12. | User + ux-designer | Before `/ux-design` |
+| 3 | MAJOR — confirmed 2026-11-08 (user accepted the pick): one Text size scales every overlay text surface, with the phone capped at 1.5× (picked). Alternative: a subtitle size and a separate interface size. Answers Subtitles Open Question 12. | User + ux-designer | Before the UX design pass |
 | 4 | MAJOR — confirmed 2026-11-08 (user accepted the pick): no screen reader or spoken menu narration through Alpha; text-first views and full keyboard navigation instead (picked). Alternative: menu and Tracker narration at Alpha, as the vault proposes for the Night Desk queue and the Tracker. | User + ux-designer | Alpha |
 | 5 | Input changes requested: Rule 12's toggle must also cover Dialogue's Hold confirm in Choice (Dialogue Open Question 5); Rule 7 needs a held form of Advance for Hold to type; Look needs a key binding (arrow keys) for keyboard-only and one-handed play. | Input owner | Next Input revision |
 | 6 | Menus requests: Rule 16's Text page lacks Subtitles Rule 13's rows (Text size, Background, opacity, Sound captions, Reading speed) and Choice timers; Before you start and the content note card are new screens. | Menus designer | Before VS UI build |

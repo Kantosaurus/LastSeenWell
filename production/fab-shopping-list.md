@@ -2,7 +2,7 @@
 
 Two ways in, depending on the listing's formats:
 - **UE format** ("Unreal Engine" listed): fab.com → Add to My Library, then in the editor Window → Fab → My Library → Add to Project.
-- **FBX / GLB only**: fab.com → Download → pick FBX (or GLB) → save to ~/Downloads. Claude imports them headless.
+- **FBX / GLB only**: fab.com → Download → pick FBX (or GLB) → save to ~/Downloads. They are imported headless.
 
 ## Surfaces (Megascans, UE format) — HDB flats, void decks, corridors, wards
 - Concrete Floor — https://www.fab.com/listings/f4b85cb0-9e15-42b5-997e-604cd09cbcd0

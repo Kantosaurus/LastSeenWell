@@ -1,6 +1,6 @@
 # Phone UI
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer, UI systems; with ux-designer and ui-programmer in mind)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -448,7 +448,7 @@ Triggers depending on it, it is not.
 
 > **📌 UX Flag — Phone UI**: The thread, chat list and app panel need a screen
 > spec (layout in phone units, text sizes, colours, the miss points) before the
-> Vertical Slice draft and licensee app are built. Run /ux-design for
+> Vertical Slice draft and licensee app are built. Run the UX design pass for
 > `design/ux/phone.md`, sharing the app panel with `design/ux/aegis-prompt.md`.
 
 ## Cross-References
@@ -536,9 +536,9 @@ screen states and clock values directly (no world, no device).
 | 4 | NOT SOURCEABLE — whether Slate in 5.8 can clip child draw elements to a rounded rectangle (rather than matching brush radii, as built) is not covered by `docs/engine-reference/unreal/modules/ui.md`. → becomes an ADR if a clip is needed. | ui-programmer | Before the VS chat list |
 | 5 | NOT SOURCEABLE — how Slate font size units map to pixels is not covered by `docs/engine-reference/unreal/modules/ui.md`; Formula 8 is stated in scaled font units and checked by screenshot (AC 14). | ui-programmer | Before the prologue retrofit story |
 | 6 | Text keys and localisation (string tables, argument formatting for *Sent {Time}*) → becomes an ADR, shared with Subtitles Open Question 7. | lead-programmer | Before Vertical Slice build |
-| 7 | Colours (`Ink`, `Grey`, `Blue`, `KeyboardBg`, `SpecialKey`, body) are hardcoded in `SPhone.cpp`; they move to style data. `FPhoneTiming::GlassBrightness` 0.08 is removed; Reflections' 0.14 rules (its Open Question 10). | art-director | `/art-bible` |
+| 7 | Colours (`Ink`, `Grey`, `Blue`, `KeyboardBg`, `SpecialKey`, body) are hardcoded in `SPhone.cpp`; they move to style data. `FPhoneTiming::GlassBrightness` 0.08 is removed; Reflections' 0.14 rules (its Open Question 10). | art-director | The art bible |
 | 8 | The title backdrop is "the chat list in black glass": at what light level, and does the glass carry a reflection? | ux-designer + art-director | Before VS menus build |
 | 9 | Where a phone's data (contacts, threads, style) lives: a data asset per phone, or with the sequence data. → becomes an ADR (joins Scripted Sequences Open Question 3). | technical-director | Before the prologue retrofit story |
-| 10 | Should the mirror show the 3D phone's screen content (mirrored, unreadable) or light only? Light only is this GDD's default. | art-director | `/art-bible` |
+| 10 | Should the mirror show the 3D phone's screen content (mirrored, unreadable) or light only? Light only is this GDD's default. | art-director | The art bible |
 | 11 | Reflections' Interactions row says Phone UI gives "the moment the screen is fully black". Under Rule 2 that moment is Scripted Sequences' Glass stage start; Reflections' row should name Scripted Sequences. | game-designer | Next Reflections revision |
 | 12 | A phone text-size option for low resolutions and low vision. | Accessibility owner | Alpha |

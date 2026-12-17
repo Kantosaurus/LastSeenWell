@@ -1,6 +1,6 @@
 # Reflections & Black Glass
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (technical-artist)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -142,8 +142,7 @@ whether a reflection holds someone or no one is part of the story.
     adaptation half-way.
 
 12. **Budgets.** These are against the project's 60 fps / 16.6 ms frame, the
-    3,000 draw call placeholder and the 8 GB memory ceiling
-    (`.claude/docs/technical-preferences.md`).
+    3,000 draw call placeholder and the 8 GB memory ceiling.
     - **Resident capture targets** ≤ `ReflectionTargetBudgetMiB` (formula 6).
     - **Live capture GPU time** ≤ `ReflectionGpuBudgetMs` (data file: default
       3.0 ms, safe 1.5–4.0). This is a proposed share, not yet measured (Open
@@ -455,7 +454,7 @@ Interactions).
   `Source/LastSeenWell/Private/Tests/Reflections/`. Formulas 1–6, the cast
   filter, the live-capture arbiter and the glass state machine must be plain C++
   that takes injected poses, sizes and time, with no rendering.
-- **[Manual]** criteria leave a retained screenshot, or a `/perf-profile`
+- **[Manual]** criteria leave a retained screenshot, or a profiling capture
   capture, in `production/qa/evidence/`.
 
 **Rules**
@@ -495,8 +494,8 @@ Interactions).
     mirror in one frame **THEN** its reflected brightness is 0.9 × its direct
     brightness, ±10% (Rules 9 and 11).
 11. [Manual] **GIVEN** a packaged build on the RTX 3070 Ti at 1920×1080
-    **WHEN** the mirror shot and the evening's bathroom are profiled with
-    `/perf-profile` **THEN** all of these hold (Rule 12):
+    **WHEN** the mirror shot and the evening's bathroom are profiled
+    **THEN** all of these hold (Rule 12):
     - the frame is ≤ 16.6 ms;
     - the live capture is ≤ `ReflectionGpuBudgetMs`;
     - draw calls for the main view plus the capture are ≤ 3,000.
@@ -545,11 +544,11 @@ Interactions).
 | 2 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** a black glass is a still captured once at the black moment (Rule 6). The alternative is a live glass that captures every frame while dark: motion in the glass, at a full extra scene render per frame. | User + technical-director | Before the Phone UI GDD |
 | 3 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** mirrors never hide anyone, and "nobody else" is guaranteed by staging. A glass shows only an opt-in character cast (Rule 8). The alternative is one hide-list for both kinds: simpler, but it fails open when a new character (the pet) is added, and it lets a mirror lie. | User + narrative-director | Before the Scripted Sequences GDD |
 | 4 | Does the Day 2 cab glass need a second capture as Maya shifts (Rule 6 allows an explicit one), and what `GlassBrightness` ceiling makes "too dark to show where she is looking" true? | narrative-director + art-director | Before the cab chapter (Vertical Slice) |
-| 5 | NOT SOURCEABLE — whether Lumen GI and reflections are evaluated inside a scene capture in 5.8, and at what cost, is not covered by `docs/engine-reference/unreal/modules/rendering.md`. Criterion 10 checks the result by eye. Whether MegaLights or Substrate would change capture output is also not covered. | unreal-specialist | Before `/perf-profile` of the mirror shot |
+| 5 | NOT SOURCEABLE — whether Lumen GI and reflections are evaluated inside a scene capture in 5.8, and at what cost, is not covered by `docs/engine-reference/unreal/modules/rendering.md`. Criterion 10 checks the result by eye. Whether MegaLights or Substrate would change capture output is also not covered. | unreal-specialist | Before profiling of the mirror shot |
 | 6 | NOT SOURCEABLE — whether a scene capture's field of view is measured across the width (formula 3's assumption) is not covered by `rendering.md`. The installed 5.8.3 header says only "Camera field of view (in degrees)". | unreal-specialist | Before tuning `GlassFov` |
 | 7 | `r.AllowGlobalClipPlane=True` is commented "planar reflection for the bathroom mirror", but the planar reflection is gone. The installed 5.8.3 `SceneCaptureComponent2D.h` (`bEnableClipPlane`) says the capture's clip plane needs it, so it stays. Fix the comment, and add the fact to `rendering.md`. The ini also has `r.ReflectionMethod=1` (Lumen), while the script's history says the planar failed "with Lumen reflections off": record which was true. | technical-artist | Next config pass |
 | 8 | Quality tiers: should Menus & Settings expose `MirrorResScale` as Low 0.5 / Medium 0.667 / High 1.0? | technical-artist + ux-designer | Menus & Settings (Vertical Slice) |
-| 9 | Where surface and beat settings live: a data asset per surface, or properties on the director as today, with target sizes moved out of `BeginPlay` and `mirror_capture.py`. → becomes an ADR. | lead-programmer → `/create-architecture` | Before the evening's bathroom is built |
-| 10 | The glass tint (1, 1.06, 1.25) is hardcoded in `SPhone`. `GlassBrightness` is 0.14 in the level, while the quick spec and the class default say 0.08. Which value is art-directed? | art-director | `/art-bible` |
+| 9 | Where surface and beat settings live: a data asset per surface, or properties on the director as today, with target sizes moved out of `BeginPlay` and `mirror_capture.py`. → becomes an ADR. | lead-programmer → the architecture pass | Before the evening's bathroom is built |
+| 10 | The glass tint (1, 1.06, 1.25) is hardcoded in `SPhone`. `GlassBrightness` is 0.14 in the level, while the quick spec and the class default say 0.08. Which value is art-directed? | art-director | The art bible |
 | 11 | The anchor's design test is to show the face in a reflection before showing it directly. Should the playable evening first show her face in a reflection, such as the night bus window? That would pull the Window kind into the MVP. | art-director + narrative-director | Before the evening is blocked out |
-| 12 | `ReflectionGpuBudgetMs` 3.0 and `ReflectionTargetBudgetMiB` 32 are proposed, not measured, and the capture's temporary buffers are uncounted. Measure them on the RTX 3070 Ti. | performance-analyst | `/perf-profile` before the MVP build closes |
+| 12 | `ReflectionGpuBudgetMs` 3.0 and `ReflectionTargetBudgetMiB` 32 are proposed, not measured, and the capture's temporary buffers are uncounted. Measure them on the RTX 3070 Ti. | performance-analyst | Profiling before the MVP build closes |

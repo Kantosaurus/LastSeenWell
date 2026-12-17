@@ -1,6 +1,6 @@
 # Hidden Metric Bands
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (systems-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -514,8 +514,8 @@ fixtures injected. Criteria 2, 7 and 13 load the shipped files.
 | 3 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** add the proposed rows F8, F10 and F13 (+35 of steadying choices) and R4, R6, R7 and R9 (four more Maya triggers, two of them core), because the vault's examples fail Formula 2 (FMS tops out at 35, Maya at 78). Alternative: cut FMS's fixed costs (F2, F3, F7) instead; fewer new moments, but a softer squeeze in Act II. | User + narrative-director | Alpha chapter breakdown |
 | 4 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** the Metric Budget is the only home of deltas, and content names rows. Alternative: literal numbers in content, collected by a validator. This system then stays a leaf, but a playtest retune touches every chapter. | User + lead-programmer | First Alpha content |
 | 5 | FMS stays one bar with F and M tags (Canon; vault Open Question 16; Game State Open Question 8). Confirm. | User (creative) | Before Alpha |
-| 6 | Conflict: Game State Rule 10 has Chapter & Scene Flow request FixBands, but Chapter & Scene Flow's Rule 11 says this system watches `flow.beat` and fixes. This GDD follows Game State; amend Chapter & Scene Flow. | Chapter & Scene Flow author | Its `/design-review` |
-| 7 | Conflict: Game State's StartValue safe range ("≥ 10 from every edge") fails for RS Julian (72 against 70). Canon lists four starts only. Exempt RS Julian. | Game State author | Its `/design-review` |
+| 6 | Conflict: Game State Rule 10 has Chapter & Scene Flow request FixBands, but Chapter & Scene Flow's Rule 11 says this system watches `flow.beat` and fixes. This GDD follows Game State; amend Chapter & Scene Flow. | Chapter & Scene Flow author | Its design review |
+| 7 | Conflict: Game State's StartValue safe range ("≥ 10 from every edge") fails for RS Julian (72 against 70). Canon lists four starts only. Exempt RS Julian. | Game State author | Its design review |
 | 8 | CD's 30 edge has no tell. Proposed: Vance's grammar and inbox. Should the dry-run view also show the wipe's absence before 22:45? | narrative-director + game-designer | Alpha Chapter 15 |
 | 9 | A careful thief ends Strained (55): Theft costs Steady, not access; the vault's "usually Frayed" holds for a mixed run (25). Confirm. All numbers are placeholders; the archetype fixture is the paper playtest's baseline. | User + systems-designer | Paper playtest |
 | 10 | The budget's format and how validation runs in the editor and in CI → becomes an ADR. **NOT SOURCEABLE** — data-table and editor-validation APIs are not covered by `docs/engine-reference/unreal/`. | lead-programmer → technical-director | First Alpha content |

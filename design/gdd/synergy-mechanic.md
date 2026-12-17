@@ -1,6 +1,6 @@
 # Synergy Mechanic
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -475,7 +475,7 @@ state set; no level or device. [Manual] evidence is retained in
 | 2 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** the stamps cannot reach Maya's row (vault: row 19 in every run, M-0419 CONSISTENT-only, "She's not finished." ungradeable), so the mug has one cause, Vance's 08:14. Alternative: a Night Desk stamp decides whether row 19 is in the batch, a three-hand chain; contradicts the vault and blurs "what caused the one mug?" | User + narrative-director | MVP content lock |
 | 3 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** Rule B uses the FMS band at the moment Rhea raises the alert, stored as the day's terminal. Alternative (vault Tracker note): resolve at the start of Vance's chapter with the live band then, which can contradict the call the player just watched. | User | Hidden Metric Bands GDD |
 | 4 | Tracker before ch11 (vault model, current order) or after it (the kitchen lands cold)? The order is data; the playtest can run both. | Tracker author + producer | MVP playtest plan |
-| 5 | Game State: rename provisional `state.MayaPurged` to enum `state.Row19` (NotReached/Purged/Deferred); list Synergy as writer of `scene.<C>.Crossing.*`, `state.Terminal.Day<dd>`, `state.Keel.Uncaught`; declare `state.NightDesk.Stamp.*`, `state.Heist.Route`, `state.MedicalAlert.Day<dd>`, `state.Keel.SessionDay<dd>`. | Game State author | Its `/design-review` |
+| 5 | Game State: rename provisional `state.MayaPurged` to enum `state.Row19` (NotReached/Purged/Deferred); list Synergy as writer of `scene.<C>.Crossing.*`, `state.Terminal.Day<dd>`, `state.Keel.Uncaught`; declare `state.NightDesk.Stamp.*`, `state.Heist.Route`, `state.MedicalAlert.Day<dd>`, `state.Keel.SessionDay<dd>`. | Game State author | Its design review |
 | 6 | Chapter & Scene Flow needs a segment-ready event under the curtain when a braided chapter cuts to a later POV (Chapters 5, 12, 14, 16, 18). Provisional. | Chapter & Scene Flow author | Before VS (Chapter 5) |
 | 7 | How effect objects are marked in a level, and the crossing table's format → becomes an ADR. **NOT SOURCEABLE** — data-table and level-actor tagging APIs not verified against `docs/engine-reference/unreal/modules/`. | lead-programmer → technical-director | Before the MVP ch11 build |
 | 8 | "Within one rotation" vs the vault's "No fixed rotation" (*Narrative Architecture* rule 1): this GDD defines a rotation as 3 chapters. Does it fit the 22-chapter order? | narrative-director | Alpha chapter breakdown |

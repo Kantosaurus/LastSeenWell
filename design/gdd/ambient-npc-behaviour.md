@@ -1,6 +1,6 @@
 # Ambient NPC Behaviour
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -571,9 +571,9 @@ inject events and the clock, use no device, and use fixture data rows.
 | 2 | MAJOR — confirmed 2026-11-08 (user accepted the pick): at the stroke **the cat does nothing**: out of every shot, silent, absent from the glass (picked), so "nobody else" stays literal. The alternative is that the cat appears in the bathroom doorway in the floor shot as the one witness. That is memorable, but it softens "nobody else" and risks sentiment. | User + art-director | Before the stroke sequence is cut |
 | 3 | MAJOR — confirmed 2026-11-08 (user accepted the pick): the man's thanks are **wordless** (picked). Words are left to the optional conversation the player starts (Dialogue moment 1). The alternative is an Ambient thank-you line through Dialogue, which needs a voice or a subtitle before Voice exists. | User / narrative-director | Before the prologue evening build |
 | 4 | Conflict: Chapter & Scene Flow ends `pro.food` and cuts on FoodGiven. That leaves no window for Dialogue's optional after-food conversation, and may cut the man's nod. Options: a per-beat exit dwell, or an exit on "food given ∧ she leaves the stop". | Chapter & Scene Flow designer | Before the prologue evening build |
-| 5 | Conflict: Chapter & Scene Flow names the facts `pro.food_given` / `pro.pet_fed`. Exploration & Interaction and Game State name them `scene.Prologue.FoodGiven` / `PetFed`. This GDD uses the Game State form. | systems-designer | `/review-all-gdds` |
-| 6 | How short walks are driven: nav mesh moves through an AI controller (navigation.md documents `MoveToLocation` and the move-completed event), or authored splines with root motion → becomes an ADR. | ai-programmer / technical-director | `/create-architecture` |
-| 7 | NOT SOURCEABLE — quadruped rigs, retargeting a cat, and fur cost on an 8 GB GPU in 5.8 are not covered by `docs/engine-reference/unreal/modules/animation.md` (IK Rig is described for bipeds only). Source a cat asset and calibrate with `/perf-profile`. | technical-artist | Before the Flat blockout |
-| 8 | Character Performance Formula 1 has no animal tier. This GDD counts animals as Background (Formula 4). Confirm, or add an AnimalCost. | Character Performance owner | `/review-all-gdds` |
+| 5 | Conflict: Chapter & Scene Flow names the facts `pro.food_given` / `pro.pet_fed`. Exploration & Interaction and Game State name them `scene.Prologue.FoodGiven` / `PetFed`. This GDD uses the Game State form. | systems-designer | The cross-GDD review |
+| 6 | How short walks are driven: nav mesh moves through an AI controller (navigation.md documents `MoveToLocation` and the move-completed event), or authored splines with root motion → becomes an ADR. | ai-programmer / technical-director | The architecture pass |
+| 7 | NOT SOURCEABLE — quadruped rigs, retargeting a cat, and fur cost on an 8 GB GPU in 5.8 are not covered by `docs/engine-reference/unreal/modules/animation.md` (IK Rig is described for bipeds only). Source a cat asset and calibrate with profiling. | technical-artist | Before the Flat blockout |
+| 8 | Character Performance Formula 1 has no animal tier. This GDD counts animals as Background (Formula 4). Confirm, or add an AnimalCost. | Character Performance owner | The cross-GDD review |
 | 9 | Small-Hands contract (provisional): the give verb's reach, contact and cancel events, KettleOn, and whether the feed verb's end is the PetFed write. | Small-Hands designer | Small-Hands Interactions GDD |
 | 10 | Does the cat outlive the mother into Rhea's chapters? The vault has no pet. This is not designed and is not in the MVP. | narrative-director | Vertical Slice planning |

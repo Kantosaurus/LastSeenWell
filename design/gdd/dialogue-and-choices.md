@@ -1,6 +1,6 @@
 # Dialogue & Choices
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -479,7 +479,7 @@ starts) and Menus & Settings → Dialogue (settings) are also missing.
   timer in the same way.
 
 > **📌 UX Flag — Dialogue & Choices**: The line area, option column, hold fill
-> and timer rule need a screen spec before MVP build. Run /ux-design for
+> and timer rule need a screen spec before MVP build. Run the UX design pass for
 > `design/ux/dialogue-and-choices.md`, including the 08:14 Floor console as a
 > World surface.
 

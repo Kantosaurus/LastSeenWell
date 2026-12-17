@@ -3,7 +3,7 @@ LSW_KIT points at the extracted zip's GLB folder. Prints the size of every mesh 
 import os
 import unreal
 
-SRC = os.environ.get("LSW_KIT", "/tmp/claude-1000/s/718571098834/scratchpad/dl_vuena/ApartmentInteriorKit-FREE-Sample/GLB")
+SRC = os.environ.get("LSW_KIT", os.path.expanduser("~/Downloads/ApartmentInteriorKit-FREE-Sample/GLB"))
 DEST = "/Game/Fab/ApartmentKit"
 
 tasks = []

@@ -1,6 +1,6 @@
 # Small-Hands Interactions
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -415,7 +415,7 @@ Small-Hands as a soft upstream).
 - The draft field: drawn by Phone UI; Small-Hands supplies text and length.
 
 > **📌 UX Flag — Small-Hands Interactions**: the hold prompt and the booth
-> screen need a spec before the MVP build. Run /ux-design for
+> screen need a spec before the MVP build. Run the UX design pass for
 > `design/ux/small-hands-interactions.md`, covering the first-time hold prompt
 > on keyboard and gamepad and the greyed stamp state.
 

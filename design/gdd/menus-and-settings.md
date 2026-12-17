@@ -1,6 +1,6 @@
 # Menus & Settings
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -110,7 +110,7 @@ show progress, choices or endings. The system arrives with the Vertical Slice.
     in a confirm they pick the safe option; during key capture Pause cancels the
     capture.
 14. **Destructive actions confirm once, and the safe option has focus.** The
-    wording below is placeholder for `/ux-design`; what each confirm must say is
+    wording below is placeholder for the UX design pass; what each confirm must say is
     not.
 
     | Action | The confirm says | Options (safe one first, focused) |
@@ -420,7 +420,7 @@ lack Menus & Settings (the freeze); rows 19 (Audio) and 20 (Subtitles) lack Menu
 - **Motion:** fades only (`MenuFadeIn`, `MenuFadeOut`); nothing bounces, slides
   or loops.
 - **Typography** matches the chapter card and Save/Load's notices, so every
-  between-moments surface reads as one voice (art-director, with `/ux-design`).
+  between-moments surface reads as one voice (art-director, with the UX design pass).
 - **Audio:** world audio pauses under the menu and resumes from the same point,
   because the bath and her breathing must not carry on under a menu during the
   stroke. Menus make one quiet sound, on confirm; none on hover or focus move.
@@ -447,7 +447,7 @@ The pause menu must stay legible over the brightest and darkest frames of the
 prologue (the fluorescent bus stop and the dark bathroom floor).
 
 > **📌 UX Flag — Menus & Settings**: this system has UI requirements. In
-> Pre-Production, run `/ux-design` for the title screen, slot list, pause menu,
+> Pre-Production, run the UX design pass for the title screen, slot list, pause menu,
 > settings pages, confirms and brightness step, together with the chapter card
 > and Save/Load's notices, before writing epics.
 
@@ -553,7 +553,7 @@ need a look and a retained screenshot in `production/qa/evidence/`.
 | 2 | Pause mechanism → becomes an ADR: one game clock that stops under the Menu (global pause or time dilation), and retrofitting `SPhone`'s real-time Slate active timer and `PrologueDirector`'s Sequencer player to follow it. Menu on UMG or CommonUI → becomes an ADR. **NOT SOURCEABLE** — how 5.8's unified Enhanced Input and Common UI routes Menu input is not covered by `docs/engine-reference/unreal/modules/ui.md` or `modules/input.md` beyond the one-line note. | lead-programmer, ui-programmer | Before Menus epics |
 | 3 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** Vertical Slice rebinding covers keyboard keys only (one key for each of Use, Back, Erase and the four Move directions); mouse buttons and gamepad keep their defaults. Alternative: full rebinding of keys, mouse buttons and gamepad now, as Input Rule 11 allows. | user | Before VS sprint planning |
 | 4 | **Conflict with Input:** Input Rule 1's table lists neither Use nor Choose as live in Menu, yet its Interactions table says Menus reads Use, and Menus needs direction and confirm (plus Enter, Space and the arrow keys). Proposed: Input adds Use and Choose to Menu. | game-designer (Input owner) | Before Menus epics |
-| 5 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** the title backdrop is Rhea's chat list from the Vertical Slice on (canon), with the default list's text written by narrative (proposed from canon: her mother's thread). Alternative: a plain title until an ending exists, the chat list only after one. | user, narrative-director | Before `/ux-design` |
+| 5 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** the title backdrop is Rhea's chat list from the Vertical Slice on (canon), with the default list's text written by narrative (proposed from canon: her mother's thread). Alternative: a plain title until an ending exists, the chat list only after one. | user, narrative-director | Before the UX design pass |
 | 6 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** the Menu freezes timed-choice timers and leaves the options visible, so pausing to think is free. Alternative: hide the options under the Menu (no pause-to-read). | user | Before Dialogue & Choices GDD |
 | 7 | The backdrop for a Finished slot needs an ending id in the slot header (Full Vision); Save/Load's header has none today. | Save/Load owner | Full Vision |
 | 8 | `VramBudget` per preset, the frame limit default and what each preset changes are provisional. **NOT SOURCEABLE** — video-memory detection, scalability groups and a display-brightness hook are not covered by `docs/engine-reference/unreal/modules/ui.md` or `modules/input.md`; check the rendering reference → becomes the graphics-settings ADR. | technical-director, performance-analyst | Before VS performance pass |

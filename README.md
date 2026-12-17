@@ -16,7 +16,7 @@ Made in Unreal Engine 5.8 for SUTD 02.180DH Worldbuilding.
 | `design/` | Game design docs; `design/gameplan/` is the worldbuilding notes (story, canon, characters, world) |
 | `website/` | The site at lsw.wooainsley.com (Next.js static export) |
 | `poster/` | The A3 poster: `keyart.html`, rendered by `render.sh` into the final PDF |
-| `docs/`, `production/`, `.claude/` | Technical docs, production notes, and the Claude Code studio setup |
+| `docs/`, `production/` | Technical docs and production notes |
 
 `Content/` (about 20 GB of maps, MetaHumans and marketplace assets) is not in the repo: the MetaHuman and Fab licences don't allow redistributing those assets. Packaged builds go to GitHub Releases instead.
 

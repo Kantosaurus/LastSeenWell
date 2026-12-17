@@ -1,7 +1,7 @@
 # Architecture Decision Registry
 #
 # PURPOSE: Single source of truth for key architectural stances that all ADRs
-# must agree on. Skills check this before writing new ADRs to detect conflicts
+# must agree on. Check this before writing new ADRs to detect conflicts
 # at authoring time — before stories are created against contradictory decisions.
 #
 # RULES:
@@ -11,33 +11,18 @@
 #   - Never delete entries — set status: "superseded_by: ADR-NNNN" instead,
 #     quoted: unquoted, the second colon makes the file invalid YAML.
 #   - When a stance changes: update the entry, set revised: to today's date,
-#     add a comment with the old value, and run /architecture-review to check
+#     add a comment with the old value, and run architecture review to check
 #     what ADRs are now invalidated.
 #   - adr: is the authoritative source. All other ADRs that depend on this
 #     stance list themselves in referenced_by.
 #
-# WRITTEN BY: /architecture-decision (Phase 5 — after ADR is approved)
-# READ BY:    /architecture-decision (Step 2 — before authoring begins)
-#             /architecture-review (Phase 4 — cross-ADR conflict baseline)
-#             /create-stories (to embed architectural constraints in stories)
-#             /dev-story (to check implementation against accepted stances)
-#
-# SEARCH PATTERNS (for skills using Grep):
-#   All state owners:       Grep pattern="^  - state:" path="docs/registry/architecture.yaml"
-#   Who owns player_health: Grep pattern="state: player_health"
-#   All signal contracts:   Grep pattern="pattern: signal"
-#   Budget for combat:      Grep pattern="system: combat"
-#   All forbidden patterns: Grep pattern="^  - pattern:" (forbidden_patterns section)
-#   Superseded entries:     Grep pattern="superseded_by: ADR-"
-#
-# LAYOUT: the one shape .claude/scripts/registry.sh reads. Each section is a
+# LAYOUT: Each section is a
 #   key at column 0 holding a block list, or [] while it is empty. Each entry
 #   starts with its section's name key ("- state:", "- contract:", "- system:"
 #   or "- target_fps:" for the frame budget, "- purpose:", "- pattern:"), the
 #   dash at column 2 (or 0, the same for every entry of a section); its fields
 #   sit two columns past the dash. Quote a value that holds ": ", such as
-#   "superseded_by: ADR-NNNN". A line in any other shape is reported as
-#   unsupported layout, with its number.
+#   "superseded_by: ADR-NNNN".
 
 version: 1
 last_updated: ""
@@ -108,7 +93,7 @@ interfaces: []
 # Conflicts: allocations that sum to more than the total budget = unshippable.
 #
 # Register a budget when an ADR explicitly claims a frame time allocation.
-# The registry lets /architecture-review verify the total doesn't exceed the target.
+# The registry lets architecture review verify the total doesn't exceed the target.
 
 performance_budgets: []
 

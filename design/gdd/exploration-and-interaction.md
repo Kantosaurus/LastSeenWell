@@ -1,6 +1,6 @@
 # Exploration & Interaction
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -508,7 +508,7 @@ The interaction prompt is this system's only UI.
 
 > **📌 UX Flag — Exploration & Interaction**: The world-anchored prompt needs a
 > UX spec (placement in the Tight profile, legibility in dark scenes, localised
-> length, gamepad glyphs). Run `/ux-design` and add it to
+> length, gamepad glyphs). Run the UX design pass and add it to
 > `design/ux/interaction-patterns.md` before it is built.
 
 ## Cross-References
@@ -598,13 +598,13 @@ inject Move, Use and ViewCut, and use an injected clock.
 
 | # | Question | Owner | Resolve by |
 |---|----------|-------|------------|
-| 1 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** the prompt is a small glyph and verb anchored to the object, 0.5 s after the head turn. The alternative is no key prompt, with the head turn as the only cue: purer Small Hands, but players may miss the bowl. | user / ux-designer | `/ux-design` for the prompt |
+| 1 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** the prompt is a small glyph and verb anchored to the object, 0.5 s after the head turn. The alternative is no key prompt, with the head turn as the only cue: purer Small Hands, but players may miss the bowl. | user / ux-designer | The UX design pass for the prompt |
 | 2 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** sitting on the bath edge is the player's last act. It is an Act whose Outcome ends `pro.bath`, and the stroke starts as she sits. The alternative: turning the taps ends the beat, and the sit is authored into the stroke. The pick follows Pillar 4's test (an interactive beat over a cutscene). It needs Chapter & Scene Flow's `pro.bath` exit to become `scene.Prologue.SatOnBathEdge`. | user / game-designer | Before the prologue data is authored |
 | 3 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** she enters the flat under the curtain cut, placed in the hall with the door shut behind her. The alternative is a door interaction, which needs a corridor set (an exterior the concept defers) and a door that remembers being open. | user / level-designer | Before the Flat blockout |
 | 4 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** giving the food is a Small-Hands verb, `give`: she holds out the bag in Hands mode, in the hands shot Character Performance rule 1 asks for. The alternative is a scripted sequence inside the beat, in Watch, which spends the loss of control that 21:52 depends on. | user / Small-Hands designer | Small-Hands Interactions GDD |
-| 5 | Character movement: the engine's character movement or the 5.8 Mover/ChaosMover plugins (Experimental) → becomes an ADR. | technical-director | `/create-architecture` |
-| 6 | How interactables are authored (a placed marker with a data row, or a component) and how AvailableIf is stored → becomes an ADR. | lead-programmer | `/create-architecture` |
+| 5 | Character movement: the engine's character movement or the 5.8 Mover/ChaosMover plugins (Experimental) → becomes an ADR. | technical-director | The architecture pass |
+| 6 | How interactables are authored (a placed marker with a data row, or a component) and how AvailableIf is stored → becomes an ADR. | lead-programmer | The architecture pass |
 | 7 | Can the tea verb let her leave the kettle while it boils, using `KettleOn` and a second *Pour* row? | Small-Hands designer | Small-Hands Interactions GDD |
 | 8 | What is the pet? The vault does not say. Its size sets the bowl's look point and the keep-clear volumes. | user / narrative-director | Before the Flat blockout |
-| 9 | NOT SOURCEABLE — locomotion animation matched to WalkSpeed is not covered by `modules/physics.md`; settle it in Character Performance's ADR. | technical-director | `/create-architecture` |
-| 10 | Chapter & Scene Flow's placeholder keys (`pro.food_given`…) should become `scene.Prologue.FoodGiven`…. Its rule 5 has Exploration write facts; Game State rule 6 (followed here) has Chapter & Scene Flow apply them. | game-designer | `/design-review` of chapter-and-scene-flow |
+| 9 | NOT SOURCEABLE — locomotion animation matched to WalkSpeed is not covered by `modules/physics.md`; settle it in Character Performance's ADR. | technical-director | The architecture pass |
+| 10 | Chapter & Scene Flow's placeholder keys (`pro.food_given`…) should become `scene.Prologue.FoodGiven`…. Its rule 5 has Exploration write facts; Game State rule 6 (followed here) has Chapter & Scene Flow apply them. | game-designer | Design review of chapter-and-scene-flow |

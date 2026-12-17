@@ -1,6 +1,6 @@
 # Resonance Triggers
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -471,7 +471,7 @@ system as a dependent. Hidden Metric Bands correctly has no direct edge.
 - No trigger screen shows "Resonance", "RS" or "Fidelity".
 
 > **📌 UX Flag — Resonance Triggers**: The two Aegis app panels need a screen spec
-> before the VS build. Run /ux-design for `design/ux/aegis-prompt.md`, as a Phone
+> before the VS build. Run the UX design pass for `design/ux/aegis-prompt.md`, as a Phone
 > UI World surface.
 
 ## Cross-References

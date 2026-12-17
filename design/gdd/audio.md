@@ -1,6 +1,6 @@
 # Audio
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (audio-director)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08

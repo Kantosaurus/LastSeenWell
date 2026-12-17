@@ -9,7 +9,7 @@
 
 ## Overview
 
-All 22 GDDs drafted 2026-11-08 (pending /design-review); open MAJOR decisions are listed in each GDD's Open Questions.
+All 22 GDDs drafted 2026-11-08 (pending design review); open MAJOR decisions are listed in each GDD's Open Questions.
 
 *Last Seen Well* is a third-person narrative adventure with no combat and no fail
 state. Its mechanical scope is small verbs done with the hands, choices that cross
@@ -82,7 +82,7 @@ last chapter did this to them". This serves Pillar 1, *Intertwined Fates*.
 
 **Save/Load.** This saves the flag store at chapter boundaries. It is not in the
 MVP because the four MVP scenes play in one sitting. How branching state is saved
-needs an ADR in `/create-architecture`.
+needs an ADR in the architecture pass.
 
 **Resonance Triggers.** These are *Keep* or *Calibrate* on Aegis's own prompts;
 *Calibrate* deletes the fragment from the live lattice (vault:
@@ -184,8 +184,6 @@ Reflections & Black Glass), and the crossing that tests the core hypothesis (Gam
 State & Flags, Chapter & Scene Flow, Synergy Mechanic, Symbiosis Tracker). Phone UI,
 Scripted Sequences and Reflections & Black Glass already have prologue code.
 
-> TD-SYSTEM-BOUNDARY, PR-SCOPE and CD-SYSTEMS were skipped: review mode is Lean.
-
 ---
 
 ## Dependency Map
@@ -262,7 +260,7 @@ Accessibility. Phone UI is no longer a leaf (Resonance Triggers → Phone UI is 
 
 ## Recommended Design Order
 
-| Order | System | Priority | Layer | Agent(s) | Est. Effort |
+| Order | System | Priority | Layer | Owner(s) | Est. Effort |
 |-------|--------|----------|-------|----------|-------------|
 | 1 | Input | MVP | Foundation | game-designer, ux-designer, gameplay-programmer | S |
 | 2 | Camera | MVP | Core | game-designer, ux-designer, gameplay-programmer | S |
@@ -307,7 +305,7 @@ depends on.
   Flow; Resonance Triggers and Hidden Metric Bands (Bands reads Resonance Soft, and
   Resonance's GDD keeps no edge back).
 - **Claimed only in a downstream table.** These are not edges until the reading GDD
-  lists them upstream. Settle them in `/design-review`, because three would close
+  lists them upstream. Settle them in design review, because three would close
   Hard cycles:
   - Voice says Dialogue & Choices and Subtitles read it Hard (Voice ↔ Dialogue, Voice ↔ Subtitles);
   - Ambient says Exploration & Interaction relies on its keep-clear contract Hard (Exploration ↔ Ambient).
@@ -321,8 +319,8 @@ depends on.
 |--------|-----------|-----------------|------------|
 | Character Performance | Technical / Scope | Facial performance is hand-keyed on the control rig; 7 hours of it cannot be. Each MetaHuman also needs a cloud rig, textures, and VRAM on an 8 GB GPU. | Evaluate MetaHuman Animator with a phone or webcam before Act I. Cap the MetaHuman count per scene. |
 | Synergy Mechanic | Design | Players may not trace a consequence back to its cause while the metrics are hidden (Pillar 3 vs the anti-meter rule). | MVP playtest question: "can players say what caused the one mug?" |
-| Reflections & Black Glass | Technical | Scene captures cost GPU time on an 8 GB card. Planar reflection did not render with Lumen reflections off. | Keep scene captures, capture on demand rather than every frame (as the prologue's glass does), and profile in `/perf-profile`. |
-| Game State & Flags / Save/Load | Technical | Branching state across 22 chapters (flags, bands, ten keystones). | Write an ADR in `/create-architecture` before the Vertical Slice. |
+| Reflections & Black Glass | Technical | Scene captures cost GPU time on an 8 GB card. Planar reflection did not render with Lumen reflections off. | Keep scene captures, capture on demand rather than every frame (as the prologue's glass does), and profile it. |
+| Game State & Flags / Save/Load | Technical | Branching state across 22 chapters (flags, bands, ten keystones). | Write an ADR in the architecture pass before the Vertical Slice. |
 | Exploration & Interaction | Technical / Design | MetaHuman locomotion on the dev GPU. Interactions could become fetch quests (anti-pillar). | Prototype in the prologue evening first. Every interaction must be about someone. |
 
 ---
@@ -343,9 +341,9 @@ depends on.
 ## Next Steps
 
 - [ ] Review and approve this systems enumeration
-- [x] Design MVP-tier systems first (use `/design-system [system-name]`), starting with Input, Camera, then Exploration & Interaction (all 22 drafted 2026-11-08)
-- [ ] Run `/design-review` on each completed GDD
-- [ ] Settle the soft cycles and the downstream-only edges under Circular Dependencies (`/design-review`, then `/review-all-gdds`)
+- [x] Design MVP-tier systems first (one GDD per system), starting with Input, Camera, then Exploration & Interaction (all 22 drafted 2026-11-08)
+- [ ] Run design review on each completed GDD
+- [ ] Settle the soft cycles and the downstream-only edges under Circular Dependencies (design review, then the cross-GDD review)
 - [ ] Design Return Night (#23, Alpha; added 2026-11-08 by user decision): owns the ending selector that Hidden Metric Bands, Game State & Flags, Synergy Mechanic and Resonance Triggers name as unowned. Bands open options on Return Night; this system decides how the night plays out and which ending results.
-- [ ] Run `/gate-check technical-setup` when MVP systems are designed
-- [ ] Validate the highest-risk systems with `/vertical-slice` before committing to Production
+- [ ] Run the technical-setup gate check when MVP systems are designed
+- [ ] Validate the highest-risk systems with a vertical slice before committing to Production

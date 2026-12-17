@@ -1,6 +1,6 @@
 # Character Performance
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -294,7 +294,7 @@ Every value marked `data file` lives in the performance data, never in code.
 | HeroCost | int | default 4; safe 3–6 | data file | Relative GPU memory of a full close-up MetaHuman |
 | SupportCost | int | default 2; safe 1–3 | data file | Reduced detail, no extreme close-up |
 | BackgroundCost | int | default 1; safe 1–2 | data file | Background person (Rule 1) |
-| SceneBudget | int | default 12; safe 8–16 | data file | Calibrated by `/perf-profile` on the 8 GB dev GPU; the weights are provisional until then |
+| SceneBudget | int | default 12; safe 8–16 | data file | Calibrated by profiling on the 8 GB dev GPU; the weights are provisional until then |
 | MaxHeroInShot | int | default 2; safe 1–3 | data file | Faces in close-up at once |
 
 **Output Range:** 0 to unbounded. Pass if ≤ SceneBudget.
@@ -659,8 +659,8 @@ None. Character Performance draws no UI. Its affordance is the head turn
 | 3 | MAJOR — confirmed 2026-11-08 (user accepted the pick): phone in her left hand with the right hand failing, per the quick spec and Canon (picked), vs the built two-handed grip. | User | Before the prologue retrofit |
 | 4 | MAJOR — confirmed 2026-11-08 (user accepted the pick): no lip-sync before Voice, mouths at rest, listener framing (picked), vs generic jaw motion on text lines. | User + narrative-director | Before Dialogue & Choices GDD |
 | 5 | NOT SOURCEABLE — MetaHuman Animator in 5.8 (phone or webcam input, Linux editor support, output) is not covered by `docs/engine-reference/unreal/` (animation.md, PLUGINS.md). | technical-artist | Before the evaluation |
-| 6 | NOT SOURCEABLE — MetaHuman LODs, groom and texture memory per identity in 5.8 are not covered by `docs/engine-reference/unreal/`. Calibrate Formula 1 with `/perf-profile`. | technical-artist | Before Vertical Slice |
-| 7 | How background people are built (a shared low-detail body, or not MetaHuman at all), and how runtime look-at is driven on MetaHumans (Control Rig or anim graph) → becomes an ADR. | technical-director | `/create-architecture` |
+| 6 | NOT SOURCEABLE — MetaHuman LODs, groom and texture memory per identity in 5.8 are not covered by `docs/engine-reference/unreal/`. Calibrate Formula 1 with profiling. | technical-artist | Before Vertical Slice |
+| 7 | How background people are built (a shared low-detail body, or not MetaHuman at all), and how runtime look-at is driven on MetaHumans (Control Rig or anim graph) → becomes an ADR. | technical-director | The architecture pass |
 | 8 | The vault says the droop shows "on the left of the glass" (Act I scene 1). A true mirror seen over her shoulder shows her right side on the right. Change the text, or the camera? The droop itself stays on her right. | User / narrative-director | Before prologue lock |
 | 9 | On Day 16 Maya touches the left side of her face (vault scene). Is that a deliberate mirror-reversal, since she rebuilt it from reflections, or an error? | narrative-director | Before the Day 16 scene |
 | 10 | The clinical check of the droop shape and the failing right hand (vault Open Questions) is still pending. | User (paramedic consult) | Before prologue lock |

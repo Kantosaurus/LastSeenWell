@@ -1,6 +1,6 @@
 # Chapter & Scene Flow
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (systems-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -438,7 +438,7 @@ and the load notice (Visual/Audio Requirements). It has no screen the player
 navigates; the Tracker and the title screen are their own systems.
 
 > **📌 UX Flag — Chapter & Scene Flow**: this system has UI requirements. In
-> Pre-Production, run `/ux-design` to fix the card's typography and the load
+> Pre-Production, run the UX design pass to fix the card's typography and the load
 > notice alongside the Symbiosis Tracker and the title screen, so all three
 > between-chapter surfaces share one style.
 
@@ -571,10 +571,10 @@ navigates; the Tracker and the title screen are their own systems.
 | 2 | MAJOR — confirmed 2026-11-08 (user accepted the pick): location and POV change only under a curtain cut, so the prologue cuts from the bus stop to the flat. The alternative is seamless streaming while she walks home, which needs a Jacinto exterior the MVP defers. | User (creative) | Before the prologue evening build |
 | 3 | MAJOR — confirmed 2026-11-08 (user accepted the pick): chapter cards belong to this system as chapter data, and *The seventh month.* moves out of `SPhone`'s Title stage with the same timings. The alternative is to leave the card inside the stroke sequence and give other chapters none. | User + game-designer | Before the prologue retrofit story |
 | 4 | MAJOR — confirmed 2026-11-08 (user accepted the pick): the running order is fixed and there is no chapter replay before Full Vision (the vault's Open Question 18 leaves replay open). The alternative is replay of any played chapter from the Tracker, which rewrites every later chapter's state. | User (creative) | Before the Symbiosis Tracker GDD |
-| 5 | How is a chapter loaded and a location swapped: travel to one map per chapter, a persistent map with streamed sub-levels, or World Partition Data Layers? And which is the boot map? NOT SOURCEABLE — map travel, level streaming and async loading calls for 5.8 are not covered by `docs/engine-reference/unreal/` (only a World Partition summary in `current-best-practices.md`, and `deprecated-apis.md`'s note on `LoadStreamLevel`). → becomes an ADR | technical-director, gameplay-programmer | `/create-architecture`, before the prologue evening build |
+| 5 | How is a chapter loaded and a location swapped: travel to one map per chapter, a persistent map with streamed sub-levels, or World Partition Data Layers? And which is the boot map? NOT SOURCEABLE — map travel, level streaming and async loading calls for 5.8 are not covered by `docs/engine-reference/unreal/` (only a World Partition summary in `current-best-practices.md`, and `deprecated-apis.md`'s note on `LoadStreamLevel`). → becomes an ADR | technical-director, gameplay-programmer | The architecture pass, before the prologue evening build |
 | 6 | The vault still says the player types the prologue's message. That claim is in `Act I - The Inciting Incident.md` (Chapter 1, scene 1), `Story.md` (Chapter 1), `Canon.md` (Prologue, D44) and `Narrative Architecture.md` (the triptych; the chapter plan's "typed as the mother"). The user changed this on 2026-11-08: the message types itself, under Watch. The vault also lacks the playable evening (bus stop, the man, tea and the pet, the bath). | User (vault owner) | Next vault edit |
 | 7 | `Act I` and `Story.md` put the prologue inside Chapter 1 ("Rhea's mother, then Julian"). `Narrative Architecture.md`'s chapter plan lists it separately, and so does this GDD (entry 0). Confirm. | User (creative) | Before the Symbiosis Tracker GDD |
 | 8 | Input clarifications. Its States table lists no "Watch → Watch" return, which Rule 6 needs (a Sequence followed by a Sequence, a cut, or the chapter's end). Its Rule 3 does not name the Symbiosis Tracker or the title screen as Menu requesters, although both must take input between chapters while Watch is held. | game-designer (Input owner) | Before the Scripted Sequences and Symbiosis Tracker GDDs |
 | 9 | Where the Tracker appears in the MVP: after 08:14 only (as proposed), or also after the Night Desk? The vault proposes no Tracker after the prologue. | Symbiosis Tracker designer | Symbiosis Tracker GDD |
 | 10 | The concept's MVP defers "exteriors of Jacinto", but the playable evening starts at a bus stop. Is one small bus-stop set within the MVP's scope? | User + producer | Before the prologue evening build |
-| 11 | Align contract G1–G6 with `game-state-and-flags.md` when it lands: key names, snapshot contents, and whether change notification exists. | systems-designer | `/design-review` of both GDDs |
+| 11 | Align contract G1–G6 with `game-state-and-flags.md` when it lands: key names, snapshot contents, and whether change notification exists. | systems-designer | Design review of both GDDs |

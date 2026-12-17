@@ -1,6 +1,6 @@
 # Save/Load
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (systems-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -389,7 +389,7 @@ Save/Load supplies data; Menus & Settings draws every screen.
   until a later save succeeds.
 
 > **📌 UX Flag — Save/Load**: the slot list, the three confirms and the notice text
-> need a screen spec. In Pre-Production, run `/ux-design` for the title and Menu
+> need a screen spec. In Pre-Production, run the UX design pass for the title and Menu
 > screens (owned by Menus & Settings) and include them.
 
 ## Cross-References
@@ -480,10 +480,10 @@ Game State; no maps load.
 | 1 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** automatic saves only at chapter ends and New Game; no manual saves, no mid-chapter resume. Alternative: manual saves or beat checkpoints, which need `scene` keys, beat position and every system's working state saved (Game State OQ 3). | User | Before Vertical Slice planning |
 | 2 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** three slots of one run each; replay = new run in another slot; no slot history or chapter select before Full Vision. Alternatives: one slot (a second run erases the first), or chapter replay from saved boundaries now (vault Tracker future work; Chapter & Scene Flow OQ 4). | User (creative) | Before the Menus & Settings GDD |
 | 3 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** no anti-save-scum enforcement; a choice stands when its chapter ends, and quit/Restart mid-chapter discards the chapter. Alternative: ironman-style commit of each choice to disk as made, which needs mid-chapter resume and removes Restart. | User | Before the Dialogue & Choices GDD |
-| 4 | Storage format, location, atomic replace, integrity check, background write, exit hold on window close, Steam Cloud → becomes an ADR in `/create-architecture`. **NOT SOURCEABLE** — `USaveGame`, slot save/load calls, async saving and platform file I/O are not covered by `docs/engine-reference/unreal/` (no save API matches there). | gameplay-programmer → technical-director | Before the VS build of Save/Load |
-| 5 | Chapter & Scene Flow Rule 10 lists "Save/Load saves" among `ChapterCompleted` listeners; this GDD needs an explicit last call after `EndChapter` and Synergy's change sets. Amend Rule 10. | Chapter & Scene Flow author | Its `/design-review` |
-| 6 | Restart and quit-to-title mid-chapter need Game State to leave **In chapter** without completing it: its States table refuses Restore/Reset in a chapter, and `EndChapter` sets `run.Chapter`. Add `AbortChapter(id)` (clear `scene.<id>`, keep `run.Chapter`) then Restore, or let Restore abort. | Game State author | Its `/design-review` |
+| 4 | Storage format, location, atomic replace, integrity check, background write, exit hold on window close, Steam Cloud → becomes an ADR in the architecture pass. **NOT SOURCEABLE** — `USaveGame`, slot save/load calls, async saving and platform file I/O are not covered by `docs/engine-reference/unreal/` (no save API matches there). | gameplay-programmer → technical-director | Before the VS build of Save/Load |
+| 5 | Chapter & Scene Flow Rule 10 lists "Save/Load saves" among `ChapterCompleted` listeners; this GDD needs an explicit last call after `EndChapter` and Synergy's change sets. Amend Rule 10. | Chapter & Scene Flow author | Its design review |
+| 6 | Restart and quit-to-title mid-chapter need Game State to leave **In chapter** without completing it: its States table refuses Restore/Reset in a chapter, and `EndChapter` sets `run.Chapter`. Add `AbortChapter(id)` (clear `scene.<id>`, keep `run.Chapter`) then Restore, or let Restore abort. | Game State author | Its design review |
 | 7 | After a Tracker hand-off, *Continue* reopens the Tracker (F1); Chapter & Scene Flow's edge case says "resume starts the next entry". This GDD reads it as replaying the hand-off so the Tracker's payoff is not skipped. Confirm. | Symbiosis Tracker + Chapter & Scene Flow authors | Symbiosis Tracker GDD |
-| 8 | Chapter & Scene Flow writes `flow.chapter`, `flow.beat`, `flow.done.<id>`; Game State declares `run.Chapter` and no `flow` namespace. This GDD reads `run.Chapter` as LastDone. Reconcile. | systems-designer | `/design-review` of both |
+| 8 | Chapter & Scene Flow writes `flow.chapter`, `flow.beat`, `flow.done.<id>`; Game State declares `run.Chapter` and no `flow` namespace. This GDD reads `run.Chapter` as LastDone. Reconcile. | systems-designer | Design review of both |
 | 9 | The concept says "the player replays a chapter or the game to see another path"; before Full Vision only Restart of the current chapter and a new run exist. Confirm or reword the concept. | User (creative) | Next concept edit |
 | 10 | Where the settings store lives (format, location, cloud sync). Menus & Settings owns it; Save/Load holds none of it. | Menus & Settings author → ADR | Menus & Settings GDD |

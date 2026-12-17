@@ -375,7 +375,7 @@ Input has no screen of its own. It requires these from other systems:
   - hold-to-toggle (Accessibility).
 
 > **📌 UX Flag — Input**: this system has UI requirements. In Pre-Production, run
-> `/ux-design` for the controls screen and the prompt glyph set before writing
+> The UX design pass for the controls screen and the prompt glyph set before writing
 > epics.
 
 ## Cross-References
@@ -385,7 +385,7 @@ Input has no screen of its own. It requires these from other systems:
 | `design/gdd/game-concept.md`: Flow State Design, Core Mechanics 5 | Verbs taught in the scene that needs them; the small-hands verb list | Approved concept |
 | `design/quick-specs/prologue-stroke-sequence-2026-11-08.md` | Input swallowed during the stroke except Esc (becomes Watch) | Written |
 | `design/gdd/systems-index.md` | Dependency edges to the nine downstream systems | Draft |
-| `.claude/docs/technical-preferences.md`: Input & Platform | Keyboard and mouse first; partial gamepad for the core verbs | Configured |
+| Project technical preferences: Input & Platform | Keyboard and mouse first; partial gamepad for the core verbs | Configured |
 | `docs/engine-reference/unreal/modules/input.md` | Enhanced Input actions, contexts, triggers; `IgnoreHeldKeysOnFlush` | Verified 2026-10-17 |
 | Camera, Exploration & Interaction, Small-Hands Interactions, Dialogue & Choices, Scripted Sequences, Chapter & Scene Flow, Menus & Settings, Accessibility | Provisional contracts (Dependencies) | GDDs not written yet |
 
@@ -536,4 +536,4 @@ Drafted with `qa-lead` (2026-11-08).
 | 1 | The concept's Expression aesthetic promises "typed drafts … in the player's own phrasing", but the decision of 2026-11-08 is that players never compose text (Rule 7). Is Expression carried by choosing between drafts instead? | User (creative) | Before the Small-Hands Interactions GDD |
 | 2 | In 5.8, Enhanced Input and Common UI are unified, but the engine reference only summarises it. Does the Menu and Choice routing need any separate UI input assets? | ue-umg-specialist | Before Menus & Settings (Vertical Slice) |
 | 3 | The runtime rebinding API is placeholder code in the engine reference. What are the actual 5.8 calls for player-mappable keys? | gameplay-programmer | Before Menus & Settings (Vertical Slice) |
-| 4 | Should Typing's "any key" go through Enhanced Input, or through Slate key events as the prologue phone does now? | gameplay-programmer → ADR in `/create-architecture` | Before the Small-Hands Interactions build |
+| 4 | Should Typing's "any key" go through Enhanced Input, or through Slate key events as the prologue phone does now? | gameplay-programmer → ADR in the architecture pass | Before the Small-Hands Interactions build |

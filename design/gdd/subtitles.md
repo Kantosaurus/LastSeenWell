@@ -1,6 +1,6 @@
 # Subtitles
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -470,7 +470,7 @@ so that edge can be dropped.
   background.
 
 > **📌 UX Flag — Subtitles**: The stack, both zones, the box and the settings
-> sample need a screen spec before the Vertical Slice build. Run /ux-design for
+> sample need a screen spec before the Vertical Slice build. Run the UX design pass for
 > `design/ux/subtitles.md`, merged with or replacing the line-area part of
 > `design/ux/dialogue-and-choices.md`, and record the contrast target in
 > `design/accessibility-requirements.md`.

@@ -1,9 +1,10 @@
 """Import KitBash3D "City Cars - Sedan" (Envato Elements, licensed for Last Seen Well) into /Game/Envato/KB3D_Sedan:
 one GLB made from its OBJ by Blender (parts kept apart, only the glass blended). chapter_kit shapes take the folder.
 Prints each part's bounds and slots (the nose is where the front wheels are)."""
+import os
 import unreal
 
-SRC = "/tmp/claude-1000/s/718571098834/scratchpad/conv/out/KB3D_Sedan.glb"
+SRC = os.environ.get("LSW_SEDAN", os.path.expanduser("~/Downloads/KB3D_Sedan.glb"))
 DEST = "/Game/Envato/KB3D_Sedan"
 t = unreal.AssetImportTask()
 t.filename, t.destination_path, t.automated, t.replace_existing, t.save = SRC, DEST, True, True, True

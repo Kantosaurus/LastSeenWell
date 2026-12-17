@@ -1,6 +1,6 @@
 # Camera
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -542,11 +542,11 @@ would sit in Menus & Settings (Alpha), and is not built for the MVP.
 | 1 | MAJOR — confirmed 2026-11-08 (user accepted the pick): the follow camera orbits freely through 360° (pick: the player can look at the man, the pet and the mug, and no extra animation is needed). The alternative keeps the camera in an arc behind her and turns her in place, so the follow camera never shows her face directly and the face is first seen in a mirror or black glass (the anchor's design test). It needs turn-in-place from Character Performance. | User (creative) + art-director | Before the prologue evening build |
 | 2 | MAJOR — confirmed 2026-11-08 (user accepted the pick): walls push the camera in, and she is hidden from the view when it is pressed close (pick). The alternative fades or cuts away the walls between camera and her: every wall must be built to fade, and rooms read as a dollhouse. | User | Before the bathroom is rebuilt for the evening |
 | 3 | MAJOR — confirmed 2026-11-08 (user accepted the pick): hand-overs cut by default, and blend only when asked (pick: film editing, and 21:52 lands as a cut on the frame control is lost). The alternative blends by default: smoother, but the loss of control smears across the blend. | User | Before the Scripted Sequences GDD |
-| 4 | Build on the Gameplay Camera System plugin (Experimental in 5.8, activation API reworked in 5.8) or on a classic camera on the player's character with a probe? → becomes an ADR. NOT SOURCEABLE — the 5.8 status of the spring-arm component is not covered by `docs/engine-reference/unreal/plugins/gameplay-camera-system.md`, which lists it only as the legacy setup. | gameplay-programmer → ADR in `/create-architecture` | Before the Camera build |
+| 4 | Build on the Gameplay Camera System plugin (Experimental in 5.8, activation API reworked in 5.8) or on a classic camera on the player's character with a probe? → becomes an ADR. NOT SOURCEABLE — the 5.8 status of the spring-arm component is not covered by `docs/engine-reference/unreal/plugins/gameplay-camera-system.md`, which lists it only as the legacy setup. | gameplay-programmer → ADR in the architecture pass | Before the Camera build |
 | 5 | Sequencer's camera-cut track takes the view itself. How does it pass through Camera as the one owner (rule 1)? → becomes an ADR, with Scripted Sequences. | gameplay-programmer; Scripted Sequences GDD | Before the Scripted Sequences build |
 | 6 | The bathroom mirror's capture is fixed to `ShotCamera`. For the playable bathroom it must follow the view pose every frame (GPU cost on the 8 GB card). Add the edge Reflections & Black Glass → Camera to the systems index. | Reflections & Black Glass GDD; technical-artist | Before the prologue evening's bathroom |
 | 7 | NOT SOURCEABLE — keeping the vertical FOV across aspect ratios (Hor+), and the near-clip distance that `ProbeRadius` must exceed, are not covered by `docs/engine-reference/unreal/modules/rendering.md`. | gameplay-programmer | Before the Camera build |
 | 8 | NOT SOURCEABLE — hiding a MetaHuman's body, face and groom from the player's view only, while scene captures still see them, is not covered by `modules/rendering.md` or `modules/animation.md`. | technical-artist | Before the Camera build |
-| 9 | Camera reads Input's active mode (Edge Cases: Explore always shows the follow camera). `input.md` does not list this read; add it to its Interactions table. | game-designer (Input) | At `/design-review` of `input.md` |
+| 9 | Camera reads Input's active mode (Edge Cases: Explore always shows the follow camera). `input.md` does not list this read; add it to its Interactions table. | game-designer (Input) | At design review of `input.md` |
 | 10 | `PivotHeight` for Rhea, Julian and Vance, once their MetaHumans exist. 150 cm is for Rhea's mother. | game-designer + technical-artist | With each MVP scene |
 | 11 | Should a gamepad get an optional gentle recentre behind her while she walks? It is not in the MVP (rule 4). | ux-designer; Accessibility | Alpha |

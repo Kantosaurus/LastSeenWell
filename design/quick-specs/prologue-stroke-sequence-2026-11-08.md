@@ -17,7 +17,7 @@ square corners.
 Owner playtest, 2026-11-08: the player did not know what to type; after "I'll"
 nothing seemed to happen (the three taps were undiscoverable); the phone floated
 away from her hand; the glass image's corners spilled past the screen. With the
-playable evening coming first (separate `/design-system` work), losing control here
+playable evening coming first (separate design work), losing control here
 is the beat itself: her hand stops answering.
 
 ## Design Delta

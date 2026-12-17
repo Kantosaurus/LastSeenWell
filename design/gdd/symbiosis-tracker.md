@@ -1,6 +1,6 @@
 # Symbiosis Tracker
 
-> **Status**: Designed — pending /design-review
+> **Status**: Designed — pending design review
 > **Author**: user + Claude (game-designer)
 > **Last Updated**: 2026-11-08
 > **Last Verified**: 2026-11-08
@@ -422,7 +422,7 @@ A between-chapters screen, full-screen over the curtain, in Choice mode.
   threads route between them without crossing a label.
 
 > **📌 UX Flag — Symbiosis Tracker**: this system has UI requirements. In
-> Pre-Production, run `/ux-design` to specify the Tracker screen: the place
+> Pre-Production, run the UX design pass to specify the Tracker screen: the place
 > layout, focus order, the focus panel, the summary line, and the arrival and
 > landed styles, alongside Flow's card and the title screen so all three share one
 > style. Stories that touch it should cite `design/ux/symbiosis-tracker.md`, not
@@ -521,14 +521,14 @@ and a manual clock, and assert on the Tracker's view model; no level or device.
 | # | Question | Owner | Resolve by |
 |---|---|---|---|
 | 1 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** world first. Before its target chapter is played, a crossing shows only the thread and the object's outline and name; its new state appears on the Tracker after the target is played (Rule 5). Alternative (vault, *Mock-up*: "DOOR LAMP green > RED" before Vance's chapter): tell, then show, with the state on the Tracker before the receiving chapter. That is more legible, but it spoils the room, and the hypothesis would then test reading the screen. | User (creative) | Before the MVP Tracker story |
-| 2 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** a map of places, one room per POV with objects inside, and no lanes, chapter nodes or section columns. Alternative: the vault's lanes × sections graph with numbered chapter nodes, which sits close to the concept's anti-pillar *Not a flowchart: no on-screen branch map*. | User + art-director | `/ux-design` for the Tracker |
+| 2 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** a map of places, one room per POV with objects inside, and no lanes, chapter nodes or section columns. Alternative: the vault's lanes × sections graph with numbered chapter nodes, which sits close to the concept's anti-pillar *Not a flowchart: no on-screen branch map*. | User + art-director | The UX design pass for the Tracker |
 | 3 | **MAJOR — confirmed 2026-11-08 (user accepted the pick):** the Tracker requests Choice (Choose and Use; Pause opens Menu over it). Input needs to list it as a Choice requester that may replace Watch between chapters (Flow OQ 8). Alternative: Menu mode, which would need Input to define navigation inside Menu and a Menu over a Menu for Pause. | game-designer (Input owner) | Before the MVP Tracker story |
-| 4 | Flow amendment: the MVP order sets `ch11` After = Tracker (the final visit), and a Tracker entry with no next entry confirms with *Close* into the Title hand-off. | Chapter & Scene Flow author | Its `/design-review` |
-| 5 | Flow amendment: the edge case "quit after `ChapterCompleted` … resume starts the next entry" should read "replays the finished chapter's hand-off" (resolves Save/Load OQ 7). | Chapter & Scene Flow author | Its `/design-review` |
+| 4 | Flow amendment: the MVP order sets `ch11` After = Tracker (the final visit), and a Tracker entry with no next entry confirms with *Close* into the Title hand-off. | Chapter & Scene Flow author | Its design review |
+| 5 | Flow amendment: the edge case "quit after `ChapterCompleted` … resume starts the next entry" should read "replays the finished chapter's hand-off" (resolves Save/Load OQ 7). | Chapter & Scene Flow author | Its design review |
 | 6 | Hypothesis timing: Synergy AC 14 asks "after ch11". This GDD asks as the final visit's resolve beat ends, before focus moves, so the Look-closer line has not been read. Align the playtest plan. | producer + qa-lead | MVP playtest plan |
 | 7 | Index: add Symbiosis Tracker → Input (hard) and Menus & Settings → Symbiosis Tracker (soft, VS). | producer | Next index update |
 | 8 | Vance's place is his desk in the research wing, not a home. Canon gives him no home object. Is the place right? | narrative-director | Before VS art |
 | 9 | Waiting edges (VS) tell the player which upcoming chapter's choice reaches someone. Does that bias choices the way Rule 11 avoids in the MVP? Decide with the VS playtest. | game-designer | Vertical Slice playtest |
 | 10 | Can Flow load the next entry while the Tracker is open, to hide its load time (Rule 2 allows one resident chapter, and none is resident now)? → becomes an ADR (loading). | lead-programmer → technical-director | Loading ADR |
 | 11 | Widget framework (UMG or CommonUI) → becomes an ADR. **NOT SOURCEABLE** — 5.8 focus navigation and the "Enhanced Input and Common UI unified" change are not covered by `docs/engine-reference/unreal/plugins/common-ui.md`. | lead-programmer → technical-director | Before the MVP Tracker story |
-| 12 | The vault's accessibility section names arrow keys, but Input binds Choose to W A S D and the mouse only. Add the arrow keys as default Choose bindings? | game-designer (Input owner) | Input `/design-review` |
+| 12 | The vault's accessibility section names arrow keys, but Input binds Choose to W A S D and the mouse only. Add the arrow keys as default Choose bindings? | game-designer (Input owner) | Input design review |

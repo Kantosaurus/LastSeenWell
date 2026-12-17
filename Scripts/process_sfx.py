@@ -16,8 +16,8 @@ def write(name, x):
                    input=x.tobytes(), check=True)
 
 def lufs(x):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(x.shape[1]), "-i", "-", "/tmp/claude-1000/_m.wav"], input=x.astype(np.float32).tobytes(), check=True)
-    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", "/tmp/claude-1000/_m.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", str(x.shape[1]), "-i", "-", "/tmp/lsw_m.wav"], input=x.astype(np.float32).tobytes(), check=True)
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", "/tmp/lsw_m.wav", "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", err)[-1])
 
 def cut(x, a, b): return x[int(a * SR):int(b * SR)].copy()
@@ -112,7 +112,7 @@ S["sfx_feed"] = lambda: peak(fade(load("sfx_feed", 1), 0.005, 0.15), -14)
 S["sfx_send"] = lambda: peak(fade(cut(load("sfx_send", 1), 0, 0.8), 0.002, 0.1), -20)
 S["sfx_tick"] = lambda: peak(fade(load("sfx_tick", 1), 0.001, 0.02), -21)
 S["sfx_buzz"] = lambda: peak(fade(cut(load("sfx_buzz", 1), 6.9, 7.9), 0.01, 0.1), -22)
-# what her hands touch (chapter_kit.use_sound picks one by verb and material; licensed 2026-12-16 via the Envato MCP)
+# what her hands touch (chapter_kit.use_sound picks one by verb and material; licensed 2026-12-16 from Envato)
 S["sfx_door"] = lambda: peak(fade(cut(load("sfx_door", 1), 0.05, 1.86), 0.005, 0.3), -11)
 S["sfx_paper"] = lambda: peak(fade(cut(load("sfx_paper", 1), 0.0, 1.2), 0.01, 0.3), -15)
 S["sfx_sit"] = lambda: peak(fade(load("sfx_sit", 1), 0.01, 0.15), -13)

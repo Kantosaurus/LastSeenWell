@@ -199,7 +199,7 @@ pillar says we choose the interactive beat.
 
 ## Visual Identity Anchor: Black Glass
 
-*Proposed in /brainstorm (art-director gate skipped in lean review mode); seeds `/art-bible`.*
+*Proposed during brainstorming; seeds the art bible.*
 
 **Visual rule**: Each scene is lit by one practical source, and the truth is seen in a reflection.
 
@@ -249,7 +249,7 @@ world), Curtis (the leaderless network), and *A Dark Room* as procedural rhetori
 
 | Consideration | Assessment |
 | ---- | ---- |
-| **Recommended Engine** | Unreal Engine 5.8 (decided; configured by `/setup-engine`): MetaHuman faces in close-up, Sequencer, Lumen |
+| **Recommended Engine** | Unreal Engine 5.8 (decided; configured in engine setup): MetaHuman faces in close-up, Sequencer, Lumen |
 | **Key Technical Challenges** | MetaHuman cost (cloud rig and textures per character; 8 GB VRAM on the dev GPU); facial performance without capture; mirror reflections of skinned meshes; branching state across 22 chapters |
 | **Art Style** | 3D realistic |
 | **Art Pipeline Complexity** | High (custom 3D, MetaHumans) |
@@ -289,7 +289,7 @@ world), Curtis (the leaderless network), and *A Dark Room* as procedural rhetori
 
 - Do players feel agency when the metrics are hidden? Answer with the MVP playtest: can players say what caused the one mug?
 - What is the facial performance pipeline? Evaluate MetaHuman Animator (installed with the engine) with a phone or webcam before Act I.
-- How is branching state saved and loaded? Answer in `/create-architecture` with an ADR.
+- How is branching state saved and loaded? Answer in the architecture pass with an ADR.
 - The vault's `Open Questions.md` lists the story-level decisions still pending.
 
 ---
@@ -325,11 +325,11 @@ character's home, makes players feel "my last chapter did this to them."
 
 ## Next Steps
 
-- [x] Fill in CLAUDE.md technology stack based on engine choice (`/setup-engine`)
-- [ ] `/art-bible`: visual identity from the Black Glass anchor (standard: needed once visual-asset stories exist)
-- [ ] `/design-review design/gdd/game-concept.md`: check the concept is complete
-- [ ] `creative-director` agent: refine the pillars
-- [ ] `/map-systems`: decompose into systems and their dependencies
-- [ ] `/design-system [system]`: one GDD per system, retrofitting from the vault notes
-- [ ] `/create-architecture`, then `/architecture-decision` per required ADR
-- [ ] `/architecture-review`, then `/gate-check`
+- [x] Set the technology stack for the chosen engine
+- [ ] The art bible: visual identity from the Black Glass anchor (standard: needed once visual-asset stories exist)
+- [ ] Design review of `design/gdd/game-concept.md`: check the concept is complete
+- [ ] Refine the pillars
+- [ ] Systems mapping: decompose into systems and their dependencies
+- [ ] Per-system design: one GDD per system, retrofitting from the vault notes
+- [ ] The architecture pass, then one ADR per required decision
+- [ ] Architecture review, then the gate check
