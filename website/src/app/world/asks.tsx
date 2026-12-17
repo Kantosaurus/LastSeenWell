@@ -19,9 +19,9 @@ import ch22_08 from "@/assets/story/ch22_08.jpg";
 import { inline, load } from "./md";
 
 /*
-  Part 05, What it asks: Details variation 04 "Rail as index" (details-variations/asks-sons-monument/04), Sons &
-  Daughters' opening and items inside Monument's body. Full width, so it sits between the two halves of the contents
-  sidebar; its own rail is its index.
+  Part 04, What it asks: Details variation 04 "Rail as index" (details-variations/asks-sons-monument/04), Sons &
+  Daughters' opening and items inside Monument's body. Full width, between Part 03 and Part 05; its own rail is its
+  index.
   1. S&D's opening: the part's title fitted edge to edge as a wordmark, then a pinned stage where a narrow crop of the
      prologue's mirror still opens to full bleed while the question and the first intro line leave. The rest of the
      intro follows in S&D's narrow column.

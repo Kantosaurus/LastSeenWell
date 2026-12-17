@@ -711,7 +711,8 @@
 /* ---------- Part 04, What it asks: Details variation 04 "Rail as index" ----------
    details-variations/asks-sons-monument/04 (04.css): Sons & Daughters' opening and items (reference-sons.css, its
    467d… and 4f70… citations kept) inside Monument's rail and boxes (reference-monument.css, its main.css citations
-   kept). asks.tsx is the markup, motion.tsx moves it (asks()). Full width, between Part 03 and Part 05. The view's class names are kept, under .ask. Its tokens are the site's: --ink, --paper and --ember are
+   kept). asks.tsx is the markup, motion.tsx moves it (asks()). Full width, between Part 03 and Part 05. The view's
+   class names are kept, under .ask. Its tokens are the site's: --ink, --paper and --ember are
    --color-*, --display is --font-anton, --sans the body's font; --soft, --text and --line are mixed from --color-paper
    as .jx mixes them. Its serif stays the view's system stack (Georgia), in which its lines were set. The base rules are
    the still page that reduced motion and no script get; the pinned stage and its crop need [data-js].

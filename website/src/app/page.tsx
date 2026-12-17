@@ -80,12 +80,12 @@ const controls = [
   ["Pause", "Esc", "Start / Options"],
 ];
 
-// The Windows rows are the engine's defaults until the build session confirms them (RHI, minimum GPU, prerequisites).
+// Windows: DirectX 12 only (no Vulkan), checked by self-play on Windows 11; sizes in GiB, shown as GB like the downloads.
 const specs = [
   ["OS", "64-bit Linux, or 64-bit Windows 10 or 11"],
-  ["Graphics", "A recent GPU: Vulkan drivers on Linux, DirectX 12 on Windows. Tested on an NVIDIA RTX 3070 Ti."],
+  ["Graphics", "Linux: a recent GPU with Vulkan drivers, tested on an NVIDIA RTX 3070 Ti. Windows: a DirectX 12 GPU with Shader Model 6, tested on an RTX 4050 Laptop GPU."],
   ["Memory", "Tested with 32 GB RAM"],
-  ["Disk space", "Twice the download free while unpacking on Linux, three times on Windows (the parts and the joined zip sit beside the game). Delete them afterwards."],
+  ["Disk space", "About 5 GB installed on Linux, 5.4 GB on Windows. Unpacking needs twice the download free on Linux and three times on Windows (the parts and the joined zip sit beside the game); delete them afterwards."],
 ];
 
 /** The two other pages, linked from the home page so they're reachable on mobile too (the nav hides them there). */
@@ -197,6 +197,10 @@ export default function Home() {
                     <code className={code}>LastSeenWell\LastSeenWell.exe</code>.
                   </li>
                 </ol>
+                <p className="mt-4 text-sm leading-relaxed text-paper/60">
+                  On first start the game may ask permission to install the Visual C++ runtime it ships with. The game isn’t signed, so Windows SmartScreen may warn you:
+                  choose More info, then Run anyway.
+                </p>
               </Panel>
             ),
           },
