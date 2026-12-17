@@ -85,7 +85,7 @@ const specs = [
   ["OS", "64-bit Linux, or 64-bit Windows 10 or 11"],
   ["Graphics", "Linux: a recent GPU with Vulkan drivers, tested on an NVIDIA RTX 3070 Ti. Windows: a DirectX 12 GPU with Shader Model 6, tested on an RTX 4050 Laptop GPU."],
   ["Memory", "Tested with 32 GB RAM"],
-  ["Disk space", "About 5 GB installed on Linux, 5.4 GB on Windows. Unpacking needs twice the download free on Linux and three times on Windows (the parts and the joined zip sit beside the game); delete them afterwards."],
+  ["Disk space", "About 5.5 GB installed on Linux, 5.4 GB on Windows. Unpacking needs twice the download free on Linux and three times on Windows (the parts and the joined zip sit beside the game); delete them afterwards."],
 ];
 
 /** The two other pages, linked from the home page so they're reachable on mobile too (the nav hides them there). */
